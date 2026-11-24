@@ -1,5 +1,6 @@
 using ChatTwo.Code;
 using NUnit.Framework;
+using TidyChat.Pipeline;
 namespace TidyChat.Tests;
 
 [TestFixture]

@@ -55,7 +55,7 @@ public sealed partial class TidyChatPlugin
         }
 
         _captureConfig = string.Empty;
-        _logSync.Expired = (id, blocked, text) => WriteCapture(new
+        _chat._logSync.Expired = (id, blocked, text) => WriteCapture(new
         {
             k = "unclaimed",
             f = Framework.LastUpdateUTC.Ticks,
@@ -98,7 +98,7 @@ public sealed partial class TidyChatPlugin
             return;
         }
 
-        _logSync.Expired = null;
+        _chat._logSync.Expired = null;
         _captureWriter.Dispose();
         _captureWriter = null;
         // names learned later in the session still need scrubbing from earlier lines
@@ -179,7 +179,7 @@ public sealed partial class TidyChatPlugin
     [Conditional("DEBUG")]
     private void CaptureChatEnd(IHandleableChatMessage message)
     {
-        var chatType = FromDalamud(message.LogKind);
+        var chatType = ChatPipeline.FromDalamud(message.LogKind);
         if (_captureWriter is null || _captureChatInput is null ||
             LogMessageHelper.IsPlayerAuthoredChannel(chatType) || chatType is ChatType.Echo)
         {
@@ -219,7 +219,7 @@ public sealed partial class TidyChatPlugin
             text = ScrubCaptureText(_captureChatInput.TextValue),
             extracted = ScrubCaptureText(_captureChatExtracted),
             output = ScrubCaptureText(message.Message.TextValue),
-            loginWindow = DateTime.UtcNow < _serverAnnouncementLoginGraceEnd,
+            loginWindow = DateTime.UtcNow < _chat._serverAnnouncementLoginGraceEnd,
             handledBefore = _captureChatHandledBefore,
             hidden = message.IsHandled
         });

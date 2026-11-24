@@ -21,7 +21,7 @@ public sealed partial class TidyChatPlugin
             InstanceDtrBarUpdate(Configuration);
         }
         _setPlayerNameRetries = 0;
-        _serverAnnouncementLoginGraceEnd = DateTime.UtcNow.AddSeconds(ServerAnnouncementLoginGraceSeconds);
+        _chat._serverAnnouncementLoginGraceEnd = DateTime.UtcNow.AddSeconds(ServerAnnouncementLoginGraceSeconds);
         SetPlayerName();
     }
 
@@ -110,7 +110,7 @@ public sealed partial class TidyChatPlugin
 
     private void FlushBlockedMessageCount(bool persist)
     {
-        Configuration.TtlMessagesBlocked += (ulong)Interlocked.Exchange(ref _sessionBlockedMessages, 0);
+        Configuration.TtlMessagesBlocked += (ulong)Interlocked.Exchange(ref _chat._sessionBlockedMessages, 0);
         if (persist)
         {
             Configuration.FlushToDisk();

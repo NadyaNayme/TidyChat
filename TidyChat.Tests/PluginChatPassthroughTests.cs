@@ -2,6 +2,7 @@ using ChatTwo.Code;
 using Dalamud.Game.Text;
 using NUnit.Framework;
 using TidyChat.Data;
+using TidyChat.Pipeline;
 namespace TidyChat.Tests;
 
 [TestFixture]

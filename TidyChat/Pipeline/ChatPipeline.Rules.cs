@@ -4,9 +4,10 @@ using Dalamud.Game.Text.SeStringHandling.Payloads;
 using System.Text;
 using System.Threading;
 using TidyChat.Data;
-namespace TidyChat;
+using static TidyChat.TidyChatPlugin;
+namespace TidyChat.Pipeline;
 
-public sealed partial class TidyChatPlugin
+internal sealed partial class ChatPipeline
 {
     private static void TrackMatchedRule(List<string> matchedRules, string ruleName)
     {
@@ -444,7 +445,7 @@ public sealed partial class TidyChatPlugin
         return stringBuilder.BuiltString;
     }
 
-    private static void MigrateLegacyHighlightColors(IList<ChatHighlight> highlights)
+    internal static void MigrateLegacyHighlightColors(IList<ChatHighlight> highlights)
     {
         foreach (var highlight in highlights)
         {

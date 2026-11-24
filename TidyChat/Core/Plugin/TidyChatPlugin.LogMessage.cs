@@ -28,7 +28,7 @@ public sealed partial class TidyChatPlugin
         CaptureLogMessageVerdict(verdict);
         var id = message.LogMessageId;
         // the hook never hides a line itself: the chat side does, so sounds and flytext survive and custom Allow filters get the last word
-        RememberLogMessageVerdict(id, text, verdict);
+        _chat.RememberLogMessageVerdict(id, text, verdict);
 
         switch (verdict)
         {
@@ -63,29 +63,6 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    // the corpus replay calls this for recorded hook rows, so it must stay free of game side effects
-    internal void RememberLogMessageVerdict(uint id, string? text, LogMessageVerdict verdict)
-    {
-        switch (verdict)
-        {
-            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
-                _logSync.RememberBlock(id, text, $"CustomFilter ({verdict.Rule})", Configuration, fromRules: false);
-                break;
-            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
-                _logSync.RememberAllow(id, text, customFilter: true, Configuration);
-                break;
-            case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
-                _logSync.RememberBlock(id, text, verdict.Rule, Configuration, fromRules: false);
-                break;
-            case { Action: VerdictAction.Block }:
-                _logSync.RememberBlock(id, text, verdict.Rule, Configuration);
-                break;
-            case { Action: VerdictAction.Allow }:
-                _logSync.RememberAllow(id, text, customFilter: false, Configuration);
-                break;
-        }
-    }
-
     private void PrintBetterNoviceNetworkMessage(uint logMessageId)
     {
         if (!Configuration.BetterNoviceNetworkMessage || Configuration.EnableDebugMode)
@@ -110,5 +87,5 @@ public sealed partial class TidyChatPlugin
         return string.IsNullOrEmpty(matchDetail) ? line : $"{line} | {matchDetail}";
     }
 
-    public static void ClearPendingLogMessageAllows() => Instance?._logSync.Clear();
+    public static void ClearPendingLogMessageAllows() => Instance?._chat._logSync.Clear();
 }

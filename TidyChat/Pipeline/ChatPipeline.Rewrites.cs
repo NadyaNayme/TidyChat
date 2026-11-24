@@ -1,7 +1,8 @@
 using System.Threading;
-namespace TidyChat;
+using static TidyChat.TidyChatPlugin;
+namespace TidyChat.Pipeline;
 
-public sealed partial class TidyChatPlugin
+internal sealed partial class ChatPipeline
 {
     private const int SystemFilterPauseMs = 1000;
 

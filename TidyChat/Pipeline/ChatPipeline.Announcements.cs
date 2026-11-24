@@ -1,4 +1,5 @@
-namespace TidyChat;
+using static TidyChat.TidyChatPlugin;
+namespace TidyChat.Pipeline;
 
 internal enum ServerAnnouncementChatAction : byte
 {
@@ -7,7 +8,7 @@ internal enum ServerAnnouncementChatAction : byte
     Hide = 2
 }
 
-public sealed partial class TidyChatPlugin
+internal sealed partial class ChatPipeline
 {
     // callers must still run FinishChatHandling so custom Allow/Block filters can override
     private ServerAnnouncementChatAction HandleServerAnnouncements(IHandleableChatMessage message, ChatType chatType,

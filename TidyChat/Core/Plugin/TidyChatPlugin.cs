@@ -18,12 +18,8 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     private const int MaxSetPlayerNameRetries = 10;
     private const int SetPlayerNameRetrySeconds = 5;
     private const int ServerAnnouncementLoginGraceSeconds = 20;
-    private const string EchoPassthroughRuleName = "Echo passthrough";
 
-    internal readonly LogMessageChatSync _logSync = new(() => Clock.NowMs());
-
-    private readonly Queue<(string Message, long ExpiresAtTicks)> _chatHistory = new();
-    private readonly Lock _chatHistoryLock = new();
+    internal readonly ChatPipeline _chat = new();
 
     private readonly HashSet<uint> _loggedUnmatchedLogMessageIds = [];
 
@@ -33,9 +29,6 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     private bool _commendationBaselineSynced;
     private bool _configInitialized;
 
-    internal DateTime _serverAnnouncementLoginGraceEnd = DateTime.MinValue;
-
-    private long _sessionBlockedMessages;
     private int _setPlayerNameRetries;
     [PluginService] public static IDataManager DataManager { get; set; } = null!;
     [PluginService] public static IDtrBar DtrBar { get; set; } = null!;
@@ -55,22 +48,11 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
 
     public static IReadOnlySet<string> FishingFlavorMessages { get; internal set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-    internal Configuration Configuration { get; set; } = null!;
-
-    // the corpus replay swaps these for recorded party rows and to skip the unsafe UIState read
-    internal Func<IReadOnlyList<string>> PartyNames { get; set; } =
-        static () => [.. PartyList.Select(member => member.Name.TextValue)];
-
-    internal Func<SeString, Configuration, SeString> RewriteInstanceMessage { get; set; } =
-        static (message, configuration) =>
-        {
-            var rewritten = Better.Instances(message, configuration);
-            if (configuration.InstanceInDtrBar)
-            {
-                InstanceDtrBarUpdate(configuration);
-            }
-            return rewritten;
-        };
+    internal Configuration Configuration
+    {
+        get => _chat.Configuration;
+        set => _chat.Configuration = value;
+    }
     private PluginUI? PluginUi { get; set; }
 
     public ValueTask DisposeAsync()
@@ -182,7 +164,11 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
 
     public static TidyChatPlugin? Instance { get; private set; }
 
-    public TidyChatPlugin() => Instance = this;
+    public TidyChatPlugin()
+    {
+        Instance = this;
+        _chat.EmitBlockedXllog = EmitBlockedXllog;
+    }
 
     public async Task LoadAsync(CancellationToken cancellationToken)
     {
@@ -196,7 +182,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
         Configuration.ApplyPendingMigrations();
         _configInitialized = true;
 
-        MigrateLegacyHighlightColors(Configuration.ChatHighlights);
+        ChatPipeline.MigrateLegacyHighlightColors(Configuration.ChatHighlights);
 
         cancellationToken.ThrowIfCancellationRequested();
         ReloadGameDataCaches(validateRuleIds: true);

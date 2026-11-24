@@ -250,7 +250,7 @@ public class CorpusReplayTests
         TreasureDungeonHelper.Reset();
         EnemyCastLogHelper.Clear();
         IReadOnlyList<string> party = [];
-        TidyChatPlugin? plugin = null;
+        ChatPipeline? plugin = null;
         var lineNumber = 0;
         foreach (var line in File.ReadLines(path))
         {
@@ -259,7 +259,7 @@ public class CorpusReplayTests
             var kind = (string)row["k"]!;
             if (kind == "cfg")
             {
-                plugin ??= new TidyChatPlugin
+                plugin ??= new ChatPipeline
                 {
                     PartyNames = () => party,
                     RewriteInstanceMessage = static (message, _) => message

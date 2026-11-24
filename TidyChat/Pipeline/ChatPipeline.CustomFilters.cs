@@ -2,9 +2,10 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using Flags = TidyChat.Utility.ChatFlags;
 
-namespace TidyChat;
+using static TidyChat.TidyChatPlugin;
+namespace TidyChat.Pipeline;
 
-public sealed partial class TidyChatPlugin
+internal sealed partial class ChatPipeline
 {
     private void ApplyWhitelist(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText, ref bool isHandled)

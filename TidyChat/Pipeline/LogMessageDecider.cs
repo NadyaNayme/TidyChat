@@ -136,7 +136,7 @@ internal static class LogMessageDecider
             foreach (var entry in config.Whitelist)
             {
                 if (!entry.IsLogMessageId && entry.AllowMessage == allow &&
-                    TidyChatPlugin.CustomFilterMatchesLogMessageText(entry, chatType, text, text, normalized))
+                    ChatPipeline.CustomFilterMatchesLogMessageText(entry, chatType, text, text, normalized))
                 {
                     return new(allow ? VerdictAction.Allow : VerdictAction.Block, VerdictSource.CustomFilterText,
                         entry.FirstName);
