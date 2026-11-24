@@ -144,7 +144,7 @@ public sealed partial class TidyChatPlugin
                 continue;
             }
 
-            if (rule.ShouldBlock)
+            if (rule.ShouldBlock(Configuration))
             {
                 continue;
             }
@@ -207,18 +207,13 @@ public sealed partial class TidyChatPlugin
         List<string>? rulesFailed = Configuration.EnableDebugMode ? [] : null;
         foreach (var rule in rules)
         {
-            if (rule.Error is not null)
-            {
-                Log.Error($"Error: {rule.Error}");
-            }
-
             if (FilterMasterAccessors.IsDisabledByMasterToggle(rule, Configuration))
             {
                 rulesSkipped?.Add(rule.Name);
                 continue;
             }
 
-            if (!rule.IsActive && !rule.BlockWhenActive && rule.LogMessageIds is { Length: > 0 } &&
+            if (!rule.Setting(Configuration) && !rule.IsHide && rule.LogMessageIds is { Length: > 0 } &&
                 LogMessageCatalog.IsLoaded &&
                 LogMessageCatalog.RuleAppliesOnChannel(rule, chatType, normalizedText) &&
                 RuleMatcher.MatchesText(rule, normalizedText, out _) &&
@@ -241,8 +236,8 @@ public sealed partial class TidyChatPlugin
                 continue;
             }
 
-            if (rule.IsActive == showEverythingElse &&
-                !(chatType is ChatType.LootNotice && !rule.BlockWhenActive))
+            if (rule.Setting(Configuration) == showEverythingElse &&
+                !(chatType is ChatType.LootNotice && !rule.IsHide))
             {
                 if (Configuration.EnableDebugMode)
                 {
@@ -289,16 +284,16 @@ public sealed partial class TidyChatPlugin
                 TrackMatchedRule(matchedRules, rule.Name);
                 if (errorChannelOnlyHideRules)
                 {
-                    if (rule.BlockWhenActive && rule.IsActive)
+                    if (rule.IsHide && rule.Setting(Configuration))
                     {
                         isBlocked = true;
                     }
                 }
-                else if (chatType is ChatType.LootNotice && !rule.BlockWhenActive)
+                else if (chatType is ChatType.LootNotice && !rule.IsHide)
                 {
-                    isBlocked = rule.IsActive;
+                    isBlocked = rule.Setting(Configuration);
                 }
-                else if (rule.BlockWhenActive)
+                else if (rule.IsHide)
                 {
                     isBlocked = chatType is not ChatType.LootNotice || !defaultBlocked;
                 }

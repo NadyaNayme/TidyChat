@@ -140,108 +140,61 @@ internal static class RuleMatcher
             return true;
         }
 
-        LocalizedStrings? markerFallback = rule.StringChecks is { Count: > 0 } ? rule.StringChecks[0] : null;
-        if (markerFallback is null && rule.ObtainMarkerAnySeal)
+        LocalizedStrings? markerFallback = rule.StringChecks is { Count: > 0 } ? rule.StringChecks[0] : rule.ObtainMarker switch
         {
-            markerFallback = ChatStrings.ObtainSealsMarker;
-        }
-        else if (markerFallback is null && rule.ObtainMarkerClustersOnly)
-        {
-            markerFallback = ChatStrings.ObtainClusterMarker;
-        }
-        else if (markerFallback is null && rule.ObtainMarkerMaterials)
-        {
-            markerFallback = ChatStrings.ObtainMaterialsMarker;
-        }
-        else if (markerFallback is null && rule.ObtainMarkerOtherPlayer)
-        {
-            markerFallback = ChatStrings.OtherObtainMarker;
-        }
+            ObtainMarker.Seal => ChatStrings.ObtainSealsMarker,
+            ObtainMarker.Clusters => ChatStrings.ObtainClusterMarker,
+            ObtainMarker.Materials => ChatStrings.ObtainMaterialsMarker,
+            ObtainMarker.OtherPlayer => ChatStrings.OtherObtainMarker,
+            _ => null
+        };
 
-        if (rule.ObtainMarkerOtherPlayer)
+        switch (rule.ObtainMarker)
         {
-            matched = LogMessageCatalog.MatchesOtherPlayerObtain(normalizedText, markerFallback);
-            if (matched)
-            {
+            case ObtainMarker.OtherPlayer:
+                matched = LogMessageCatalog.MatchesOtherPlayerObtain(normalizedText, markerFallback);
                 matchDetail = "LUMINA other-player obtain marker";
-            }
-            return true;
-        }
-
-        if (rule.ObtainMarkerMaterials)
-        {
-            matched = LogMessageCatalog.MatchesMaterialsObtain(
-                normalizedText, markerFallback, rule.ObtainMarkerRequireSharedTemplate);
-            if (matched)
-            {
+                break;
+            case ObtainMarker.Materials:
+                matched = LogMessageCatalog.MatchesMaterialsObtain(
+                    normalizedText, markerFallback, rule.ObtainMarkerRequireSharedTemplate);
                 matchDetail = "LUMINA materials obtain marker";
-            }
-            return true;
-        }
-
-        if (rule.ObtainMarkerAnyElemental)
-        {
-            matched = LogMessageCatalog.MatchesSharedObtainElemental(
-                normalizedText, rule.ObtainMarkerClustersOnly, markerFallback, rule.ObtainMarkerRequireSharedTemplate);
-            if (matched)
-            {
-                matchDetail = rule.ObtainMarkerClustersOnly
-                    ? "LUMINA cluster obtain marker"
-                    : "LUMINA elemental obtain marker";
-            }
-            return true;
-        }
-
-        if (rule.ObtainMarkerAnyTribal)
-        {
-            matched = LogMessageCatalog.MatchesSharedObtainTribal(normalizedText, markerFallback);
-            if (matched)
-            {
+                break;
+            case ObtainMarker.Elemental or ObtainMarker.Clusters:
+                var clustersOnly = rule.ObtainMarker is ObtainMarker.Clusters;
+                matched = LogMessageCatalog.MatchesSharedObtainElemental(
+                    normalizedText, clustersOnly, markerFallback, rule.ObtainMarkerRequireSharedTemplate);
+                matchDetail = clustersOnly ? "LUMINA cluster obtain marker" : "LUMINA elemental obtain marker";
+                break;
+            case ObtainMarker.Tribal:
+                matched = LogMessageCatalog.MatchesSharedObtainTribal(normalizedText, markerFallback);
                 matchDetail = "LUMINA tribal currency obtain marker";
-            }
-            return true;
-        }
-
-        if (rule.ObtainMarkerAnySeal)
-        {
-            matched = LogMessageCatalog.MatchesGrandCompanySealObtain(normalizedText);
-            if (matched)
-            {
-                matchDetail = LogMessageCatalog.Matches(1300, normalizedText)
+                break;
+            case ObtainMarker.Seal:
+                matched = LogMessageCatalog.MatchesGrandCompanySealObtain(normalizedText);
+                matchDetail = matched && LogMessageCatalog.Matches(1300, normalizedText)
                     ? "LUMINA 1300 + GC seal marker"
                     : "LUMINA shared obtain + GC seal marker";
-            }
-            return true;
-        }
-
-        if (rule.ObtainMarkerGil)
-        {
-            matched = LogMessageCatalog.MatchesSharedObtainGil(normalizedText, markerFallback);
-            if (matched)
-            {
+                break;
+            case ObtainMarker.Gil:
+                matched = LogMessageCatalog.MatchesSharedObtainGil(normalizedText, markerFallback);
                 matchDetail = "LUMINA shared obtain + gil marker";
-            }
-            return true;
-        }
-
-        if (rule.ObtainMarkerMgp)
-        {
-            matched = LogMessageCatalog.MatchesSharedObtainMgp(normalizedText, markerFallback);
-            if (matched)
-            {
+                break;
+            case ObtainMarker.Mgp:
+                matched = LogMessageCatalog.MatchesSharedObtainMgp(normalizedText, markerFallback);
                 matchDetail = "LUMINA shared obtain + MGP marker";
-            }
-            return true;
+                break;
+            default:
+                var itemId = rule.ObtainMarkerItemId!.Value;
+                var shared = LogMessageCatalog.MatchesSharedObtain(normalizedText, itemId, markerFallback);
+                matched = shared || ItemMarkerCatalog.Matches(itemId, normalizedText, markerFallback);
+                matchDetail = shared ? "LUMINA shared obtain + item marker" : "dedicated obtain + item marker";
+                break;
         }
 
-        var itemId = rule.ObtainMarkerItemId!.Value;
-        matched = LogMessageCatalog.MatchesSharedObtain(normalizedText, itemId, markerFallback)
-                  || ItemMarkerCatalog.Matches(itemId, normalizedText, markerFallback);
-        if (matched)
+        if (!matched)
         {
-            matchDetail = LogMessageCatalog.MatchesSharedObtain(normalizedText, itemId, markerFallback)
-                ? "LUMINA shared obtain + item marker"
-                : "dedicated obtain + item marker";
+            matchDetail = null;
         }
         return true;
     }

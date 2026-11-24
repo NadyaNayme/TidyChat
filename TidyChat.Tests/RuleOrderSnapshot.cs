@@ -18,6 +18,6 @@ internal static class RuleOrderSnapshot
     private static string Format(LocalizedFilterRule rule)
     {
         var id = rule.LogMessageIds is { Length: > 0 } ids ? ids[0] : 0u;
-        return $"{rule.Name}|{rule.SettingsTab}|{(int)rule.Channel}|{id}|{rule.BlockWhenActive}|{(int)rule.Pattern}";
+        return $"{rule.Name}|{rule.SettingsTab}|{(int)rule.Channel}|{id}|{rule.IsHide}|{(int)rule.Pattern}";
     }
 }

@@ -9,7 +9,7 @@ public static partial class Rules
             Name = "FilterEmoteChannel",
             SettingsTab = "Emotes",
             Channel = ChatType.StandardEmote,
-            IsActive = true,
+            Setting = c => c.FilterEmoteChannel,
             RegexChecks = [ChatStrings.ContainsPlayerName],
             Pattern = PatternKind.RegexMatch
         },
@@ -18,7 +18,7 @@ public static partial class Rules
             Name = "ShowOtherCustomEmotes",
             SettingsTab = "Emotes",
             Channel = ChatType.CustomEmote,
-            IsActive = true,
+            Setting = c => c.ShowOtherCustomEmotes,
             RegexChecks = [ChatStrings.PlayerTargetedEmote],
             Pattern = PatternKind.RegexMatch
         }

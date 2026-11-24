@@ -1,4 +1,4 @@
-﻿global using Dalamud.Bindings.ImGui;
+global using Dalamud.Bindings.ImGui;
 using Dalamud.Game.Gui.Dtr;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
@@ -100,10 +100,18 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
         ClientState.Login -= OnLogin;
         ClientState.Logout -= OnLogout;
         DisposeLogMessageDebugDedup();
+        StopCapture();
         return ValueTask.CompletedTask;
     }
     private void OnCommand(string command, string args)
     {
+#if DEBUG
+        if (string.Equals(args.Trim(), "capture", StringComparison.OrdinalIgnoreCase))
+        {
+            ToggleCapture();
+            return;
+        }
+#endif
         switch (TidyChatCommandParser.Parse(args, out var debugEnabled))
         {
             case TidyChatCommandParser.ActionKind.OpenSettings:
@@ -182,7 +190,6 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
         Configuration.ApplyPendingMigrations();
         _configInitialized = true;
 
-        Rules.UpdateIsActiveStates(Configuration);
         MigrateLegacyHighlightColors(Configuration.ChatHighlights);
 
         cancellationToken.ThrowIfCancellationRequested();

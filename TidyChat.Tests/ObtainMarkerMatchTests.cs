@@ -74,12 +74,12 @@ public class ObtainMarkerMatchTests
         var shardRule = Rules.AllRules.FirstOrDefault(rule =>
             string.Equals(rule.Name, "HideObtainedShards", StringComparison.Ordinal) &&
             rule.Channel == ChatTwo.Code.ChatType.LootNotice &&
-            rule.ObtainMarkerAnyElemental &&
+            rule.ObtainMarker is ObtainMarker.Elemental &&
             rule.LogMessageIds?.SequenceEqual(gatheringObtainIds) == true);
 
         Assert.That(shardRule, Is.Not.Null,
             "HideObtainedShards must cover the gathering obtain templates 3538/1049/1050/1053/1054.");
-        Assert.That(shardRule!.BlockWhenActive, Is.True);
+        Assert.That(shardRule!.IsHide, Is.True);
 
         foreach (var id in gatheringObtainIds)
         {
@@ -118,8 +118,8 @@ public class ObtainMarkerMatchTests
         bool obtainMarkerMgp = false, uint? obtainMarkerItemId = null) =>
         Rules.AllRules.First(rule =>
             string.Equals(rule.Name, name, StringComparison.Ordinal) &&
-            rule.ObtainMarkerGil == obtainMarkerGil &&
-            rule.ObtainMarkerMgp == obtainMarkerMgp &&
+            (rule.ObtainMarker is ObtainMarker.Gil) == obtainMarkerGil &&
+            (rule.ObtainMarker is ObtainMarker.Mgp) == obtainMarkerMgp &&
             rule.ObtainMarkerItemId == obtainMarkerItemId &&
             rule.LogMessageIds?.SequenceEqual(LogMessageCatalog.SharedObtainTemplateIds) == true);
 }

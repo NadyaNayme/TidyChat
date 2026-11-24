@@ -5,6 +5,7 @@ public sealed partial class TidyChatPlugin
 {
     private void OnLogMessage(ILogMessage message)
     {
+        CaptureLogMessageStart(message);
         try
         {
             OnLogMessageInner(message);
@@ -13,6 +14,7 @@ public sealed partial class TidyChatPlugin
         {
             Log.Warning(ex, "TidyChat failed to handle LogMessage {LogMessageId}", message.LogMessageId);
         }
+        CaptureLogMessageEnd(message);
     }
 
     private void OnLogMessageInner(ILogMessage message)
@@ -137,7 +139,7 @@ public sealed partial class TidyChatPlugin
             {
                 ApplyLogMessageBlock(message, idOnlyRuleName, idOnlyMatchDetail);
             }
-            else if (ShouldDefaultBlockDedicatedShowLogMessage(message.LogMessageId, matchingRules))
+            else if (ShouldDefaultBlockDedicatedShowLogMessage(message.LogMessageId, matchingRules, Configuration))
             {
                 ApplyLogMessageBlock(message, "Show rule off (ID-only)");
             }
@@ -147,7 +149,7 @@ public sealed partial class TidyChatPlugin
         if (!TryResolveLogMessageAllow(message.LogMessageId, normalizedLogText, matchingRules,
                 out var shouldAllow, out var decidingRuleName, out var decidingMatchDetail))
         {
-            if (ShouldDefaultBlockDedicatedShowLogMessage(message.LogMessageId, matchingRules))
+            if (ShouldDefaultBlockDedicatedShowLogMessage(message.LogMessageId, matchingRules, Configuration))
             {
                 ApplyLogMessageBlock(message, matchingRules[0].Name);
             }
@@ -256,14 +258,14 @@ public sealed partial class TidyChatPlugin
                 continue;
             }
 
-            if (!LogMessageRuleApplies(logMessageId, normalizedText, rule, out var ruleMatchDetail))
+            if (!LogMessageRuleApplies(logMessageId, normalizedText, rule, configuration, out var ruleMatchDetail))
             {
                 continue;
             }
 
-            if (rule.BlockWhenActive)
+            if (rule.IsHide)
             {
-                if (!rule.IsActive)
+                if (!rule.Setting(configuration))
                 {
                     continue;
                 }
@@ -274,7 +276,7 @@ public sealed partial class TidyChatPlugin
                     activeHideMatchDetail = ruleMatchDetail;
                 }
             }
-            else if (rule.IsActive)
+            else if (rule.Setting(configuration))
             {
                 activeShowMatch = true;
                 if (activeShowRule is null)
@@ -348,10 +350,10 @@ public sealed partial class TidyChatPlugin
             return true;
         }
 
-        if (ShouldDefaultBlockDedicatedShowLogMessage(logMessageId, matchingRules))
+        if (ShouldDefaultBlockDedicatedShowLogMessage(logMessageId, matchingRules, configuration))
         {
             shouldAllow = false;
-            decidingRuleName = matchingRules.FirstOrDefault(r => r.ShouldBlock && !r.BlockWhenActive)?.Name ??
+            decidingRuleName = matchingRules.FirstOrDefault(r => r.ShouldBlock(configuration) && !r.IsHide)?.Name ??
                                matchingRules[0].Name;
             return true;
         }
@@ -410,7 +412,7 @@ public sealed partial class TidyChatPlugin
     {
         foreach (var rule in matchingRules)
         {
-            if (rule.BlockWhenActive)
+            if (rule.IsHide)
             {
                 continue;
             }
@@ -424,12 +426,12 @@ public sealed partial class TidyChatPlugin
     }
 
     private static bool ShouldDefaultBlockDedicatedShowLogMessage(uint logMessageId,
-        IReadOnlyList<LocalizedFilterRule> matchingRules)
+        IReadOnlyList<LocalizedFilterRule> matchingRules, Configuration configuration)
     {
         var hasDedicatedShowRule = false;
         foreach (var rule in matchingRules)
         {
-            if (rule.BlockWhenActive)
+            if (rule.IsHide)
             {
                 continue;
             }
@@ -438,7 +440,7 @@ public sealed partial class TidyChatPlugin
                 continue;
             }
             hasDedicatedShowRule = true;
-            if (!rule.ShouldBlock)
+            if (!rule.ShouldBlock(configuration))
             {
                 return false;
             }
@@ -468,7 +470,7 @@ public sealed partial class TidyChatPlugin
     }
 
     private static bool LogMessageRuleApplies(uint logMessageId, string normalizedText, LocalizedFilterRule rule,
-        out string? matchDetail)
+        Configuration configuration, out string? matchDetail)
     {
         matchDetail = null;
 
@@ -492,7 +494,7 @@ public sealed partial class TidyChatPlugin
         var idMatches = rule.LogMessageIds?.Contains(logMessageId) == true;
         var obtainMarkerRule = ObtainCurrencyHelper.HasObtainMarkerConstraint(rule);
 
-        if (idMatches && rule.ShouldBlock && !obtainMarkerRule && !RuleUsesTextChecks(rule))
+        if (idMatches && rule.ShouldBlock(configuration) && !obtainMarkerRule && !RuleUsesTextChecks(rule))
         {
             if (LogMessageCatalog.IsLoaded && LogMessageCatalog.HasTemplate(logMessageId))
             {
@@ -507,7 +509,7 @@ public sealed partial class TidyChatPlugin
 
         if (normalizedText.Length == 0)
         {
-            return rule.ShouldBlock && idMatches &&
+            return rule.ShouldBlock(configuration) && idMatches &&
                    LogMessageCatalog.IsLoaded && LogMessageCatalog.HasTemplate(logMessageId);
         }
 

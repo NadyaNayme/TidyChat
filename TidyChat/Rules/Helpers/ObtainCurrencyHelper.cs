@@ -147,15 +147,7 @@ internal static class ObtainCurrencyHelper
         return hideTribalCurrencyById.TryGetValue(currency.RowId, out var hide) && hide;
     }
 
-    public static bool HasObtainMarkerConstraint(LocalizedFilterRule rule) =>
-        rule.ObtainMarkerItemId is not null ||
-        rule.ObtainMarkerAnySeal ||
-        rule.ObtainMarkerAnyElemental ||
-        rule.ObtainMarkerAnyTribal ||
-        rule.ObtainMarkerMaterials ||
-        rule.ObtainMarkerOtherPlayer ||
-        rule.ObtainMarkerGil ||
-        rule.ObtainMarkerMgp;
+    public static bool HasObtainMarkerConstraint(LocalizedFilterRule rule) => rule.ObtainMarker is not ObtainMarker.None;
 
     public static bool ShouldExcludeGenericObtainShowRule(LocalizedFilterRule rule, string normalizedText) =>
         GenericObtainShowRuleNames.Contains(rule.Name) && HasDedicatedObtainType(normalizedText);
@@ -467,7 +459,7 @@ internal static class ObtainCurrencyHelper
             return true;
         }
 
-        if (rule.ObtainMarkerGil || rule.ObtainMarkerMgp || HasObtainMarkerConstraint(rule))
+        if (HasObtainMarkerConstraint(rule))
         {
             return false;
         }

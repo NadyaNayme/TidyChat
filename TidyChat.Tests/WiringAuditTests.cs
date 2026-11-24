@@ -54,22 +54,8 @@ public class WiringAuditTests
         "Glamour", "Deep Dungeons", "General", "Emotes", "Party", "Duty", "Free Company", "Economy"
     ];
 
-    private static Dictionary<string, Func<Configuration, bool>> GetConfigAccessors()
-    {
-        var field = typeof(Rules).GetField("ConfigAccessors", BindingFlags.NonPublic | BindingFlags.Static);
-        Assert.That(field, Is.Not.Null, "Rules.ConfigAccessors field not found (renamed?)");
-        return (Dictionary<string, Func<Configuration, bool>>)field!.GetValue(null)!;
-    }
-
     private static bool HasObtainMarkerConstraint(LocalizedFilterRule rule) =>
-        rule.ObtainMarkerItemId is not null ||
-        rule.ObtainMarkerAnySeal ||
-        rule.ObtainMarkerAnyElemental ||
-        rule.ObtainMarkerAnyTribal ||
-        rule.ObtainMarkerMaterials ||
-        rule.ObtainMarkerOtherPlayer ||
-        rule.ObtainMarkerGil ||
-        rule.ObtainMarkerMgp;
+        rule.ObtainMarker is not ObtainMarker.None;
 
     private static IEnumerable<(string FieldName, LocalizedStrings Strings)> AllChatStringFields() =>
         typeof(ChatStrings)
@@ -82,28 +68,6 @@ public class WiringAuditTests
             .GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(f => f.FieldType == typeof(LocalizedRegex))
             .Select(f => (f.Name, (LocalizedRegex)f.GetValue(null)!));
-
-    [Test]
-    public void Every_rule_name_has_a_config_accessor()
-    {
-        var accessors = GetConfigAccessors();
-        var missing = Rules.AllRules
-            .Select(r => r.Name)
-            .Distinct(StringComparer.Ordinal)
-            .Where(name => !accessors.ContainsKey(name))
-            .ToList();
-        Assert.That(missing, Is.Empty,
-            $"Rules without a ConfigAccessors entry (their setting checkbox does nothing): {string.Join(", ", missing)}");
-    }
-
-    [Test]
-    public void Every_config_accessor_maps_to_at_least_one_rule()
-    {
-        var ruleNames = Rules.AllRules.Select(r => r.Name).ToHashSet(StringComparer.Ordinal);
-        var orphans = GetConfigAccessors().Keys.Where(key => !ruleNames.Contains(key)).ToList();
-        Assert.That(orphans, Is.Empty,
-            $"ConfigAccessors entries with no rule (dead wiring): {string.Join(", ", orphans)}");
-    }
 
     [Test]
     public void Rule_names_match_config_properties_or_known_aliases()
@@ -123,11 +87,11 @@ public class WiringAuditTests
     [Test]
     public void Accessors_track_their_same_named_config_property()
     {
-        var accessors = GetConfigAccessors();
         var failures = new List<string>();
 
-        foreach (var name in Rules.AllRules.Select(r => r.Name).Distinct(StringComparer.Ordinal))
+        foreach (var rule in Rules.AllRules)
         {
+            var name = rule.Name;
             var property = typeof(Configuration).GetProperty(name);
             if (property is null || property.PropertyType != typeof(bool))
             {
@@ -145,7 +109,7 @@ public class WiringAuditTests
                 typeof(Configuration).GetProperty(master)!.SetValue(config, true);
             }
 
-            var accessor = accessors[name];
+            var accessor = rule.Setting;
             property.SetValue(config, true);
             var whenTrue = accessor(config);
             property.SetValue(config, false);

@@ -8,6 +8,26 @@ public enum PatternKind
     RegexMatch
 }
 
+public enum RuleKind
+{
+    Show,
+    Hide
+}
+
+public enum ObtainMarker
+{
+    None,
+    Item,
+    Gil,
+    Mgp,
+    Seal,
+    Tribal,
+    Materials,
+    Elemental,
+    Clusters,
+    OtherPlayer
+}
+
 public class LocalizedFilterRule
 {
     public required string Name { get; set; }
@@ -16,38 +36,24 @@ public class LocalizedFilterRule
     public IList<LocalizedRegex>? RegexChecks { get; set; }
     public IList<LocalizedStrings>? StringChecks { get; set; }
     public PatternKind Pattern { get; set; } = PatternKind.None;
-    public required bool IsActive { get; set; }
-    public string? Error { get; set; }
+    public required Func<Configuration, bool> Setting { get; init; }
+    public RuleKind Kind { get; init; }
     public uint[]? LogMessageIds { get; set; }
-
-    public bool BlockWhenActive { get; set; }
 
     public bool PreferLogMessageCatalog { get; set; }
 
     // hide in chat only, no PreventOriginal, so other plugins (and SFX) still see the event
     public bool SoftHideLogMessage { get; set; }
 
+    public ObtainMarker ObtainMarker { get; init; }
+
     public uint? ObtainMarkerItemId { get; set; }
-
-    public bool ObtainMarkerAnySeal { get; set; }
-
-    public bool ObtainMarkerAnyElemental { get; set; }
-
-    public bool ObtainMarkerClustersOnly { get; set; }
-
-    public bool ObtainMarkerAnyTribal { get; set; }
-
-    public bool ObtainMarkerMaterials { get; set; }
-
-    public bool ObtainMarkerOtherPlayer { get; set; }
 
     public bool ExcludePlayerObtain { get; set; }
 
     public bool ObtainMarkerRequireSharedTemplate { get; set; } = true;
 
-    public bool ObtainMarkerGil { get; set; }
+    public bool IsHide => Kind is RuleKind.Hide;
 
-    public bool ObtainMarkerMgp { get; set; }
-
-    public bool ShouldBlock => BlockWhenActive ? IsActive : !IsActive;
+    public bool ShouldBlock(Configuration config) => IsHide ? Setting(config) : !Setting(config);
 }

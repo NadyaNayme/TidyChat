@@ -11,7 +11,7 @@ public static partial class Rules
             Name = "ShowDutyEndedMessage",
             SettingsTab = "Duty",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.DutyEndedMessage,
             LogMessageIds = [1534],
             StringChecks = [ChatStrings.DutyEnded],
             Pattern = PatternKind.StringMatch,
@@ -22,7 +22,7 @@ public static partial class Rules
             Name = "ShowGuildhestEndedMessage",
             SettingsTab = "Duty",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.GuildhestEndedMessage,
             LogMessageIds = [1530],
             StringChecks = [ChatStrings.GuildhestEnded],
             Pattern = PatternKind.StringMatch,
@@ -33,7 +33,7 @@ public static partial class Rules
             Name = "ShowLevelNoLongerSynced",
             SettingsTab = "Duty",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.LevelNoLongerSynced,
             LogMessageIds = [619],
             StringChecks = [ChatStrings.LevelNoLongerSynced],
             Pattern = PatternKind.StringMatch,
@@ -48,7 +48,7 @@ public static partial class Rules
             Name = "ShowRelicBookStep",
             SettingsTab = "Progress",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowRelicBookStep,
             LogMessageIds = [4402],
             StringChecks = [ChatStrings.RelicBookStep],
             Pattern = PatternKind.StringMatch,
@@ -59,7 +59,7 @@ public static partial class Rules
             Name = "ShowRelicBookComplete",
             SettingsTab = "Progress",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowRelicBookComplete,
             LogMessageIds = [4400],
             StringChecks = [ChatStrings.RelicBookComplete],
             Pattern = PatternKind.StringMatch,
@@ -70,7 +70,7 @@ public static partial class Rules
             Name = "ShowQuestEquipmentRequirement",
             SettingsTab = "Progress",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = _ => true,
             RegexChecks = [ChatStrings.QuestEquipmentRequirementRegex],
             Pattern = PatternKind.RegexMatch
         },
@@ -79,7 +79,7 @@ public static partial class Rules
             Name = "ShowOnlineStatus",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowOnlineStatus,
             LogMessageIds = [97]
         },
         new()
@@ -87,7 +87,7 @@ public static partial class Rules
             Name = "ShowAttachToMail",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowAttachToMail,
             LogMessageIds = [672, 673]
         }
     ];
@@ -99,7 +99,7 @@ public static partial class Rules
             Name = "ShowPersonalMessageBook",
             SettingsTab = "System",
             Channel = ChatType.MessageBook,
-            IsActive = true,
+            Setting = c => c.ShowPersonalMessageBook,
             LogMessageIds = [6066]
         }
     ];
@@ -111,7 +111,7 @@ public static partial class Rules
             Name = "ShowVolumeControlMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowVolumeControlMessages,
             LogMessageIds =
             [
                 3850, 3851, 3852, 3853, 3854, 3855, 3856, 3857, 3858, 3859,
@@ -125,7 +125,7 @@ public static partial class Rules
             Name = "ShowVolumeControlMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowVolumeControlMessages,
             LogMessageIds =
             [
                 3850, 3851, 3852, 3853, 3854, 3855, 3856, 3857, 3858, 3859,
@@ -144,7 +144,7 @@ public static partial class Rules
             Name = "ShowConfigChangeMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowConfigChangeMessages,
             LogMessageIds = [801, 802, 4242],
             Pattern = PatternKind.None,
             PreferLogMessageCatalog = true
@@ -154,7 +154,7 @@ public static partial class Rules
             Name = "ShowConfigChangeMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowConfigChangeMessages,
             LogMessageIds = [801],
             StringChecks = [ChatStrings.ChangesSaved],
             Pattern = PatternKind.StringMatch,
@@ -165,7 +165,7 @@ public static partial class Rules
             Name = "ShowConfigChangeMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowConfigChangeMessages,
             LogMessageIds = [802],
             StringChecks = [ChatStrings.ChangesLost],
             Pattern = PatternKind.StringMatch,
@@ -176,7 +176,7 @@ public static partial class Rules
             Name = "ShowConfigChangeMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowConfigChangeMessages,
             LogMessageIds = [4242],
             StringChecks = [ChatStrings.ChangesDiscarded],
             Pattern = PatternKind.StringMatch,
@@ -191,7 +191,7 @@ public static partial class Rules
             Name = "ShowFriendListMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowFriendListMessages,
             LogMessageIds = [10, 78, 81, 7487],
             Pattern = PatternKind.None,
             PreferLogMessageCatalog = true
@@ -201,7 +201,7 @@ public static partial class Rules
             Name = "ShowFriendListMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowFriendListMessages,
             LogMessageIds = [10, 7487],
             RegexChecks = [ChatStrings.FriendRequestSentRegex],
             Pattern = PatternKind.RegexMatch,
@@ -212,7 +212,7 @@ public static partial class Rules
             Name = "ShowFriendListMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowFriendListMessages,
             LogMessageIds = [78],
             RegexChecks = [ChatStrings.FriendListAddedRegex],
             Pattern = PatternKind.RegexMatch,
@@ -223,7 +223,7 @@ public static partial class Rules
             Name = "ShowFriendListMessages",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowFriendListMessages,
             LogMessageIds = [81],
             StringChecks = [ChatStrings.FriendListUpdated],
             Pattern = PatternKind.StringMatch,
@@ -238,7 +238,7 @@ public static partial class Rules
             Name = "ShowItemSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.ItemSearchResults,
             LogMessageIds = [1629, 1630, 1631]
         },
         new()
@@ -246,7 +246,7 @@ public static partial class Rules
             Name = "ShowItemSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.ItemSearchResults,
             LogMessageIds = [1629, 1630],
             StringChecks = [ChatStrings.ItemSearchResults],
             Pattern = PatternKind.StringMatch,
@@ -257,7 +257,7 @@ public static partial class Rules
             Name = "ShowItemSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.ItemSearchResults,
             LogMessageIds = [1631],
             StringChecks = [ChatStrings.ItemSearchResultLine],
             Pattern = PatternKind.StringMatch,
@@ -268,7 +268,7 @@ public static partial class Rules
             Name = "ShowLocationSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.LocationSearchResults,
             LogMessageIds =
             [
                 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449,
@@ -280,7 +280,7 @@ public static partial class Rules
             Name = "ShowLocationSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.LocationSearchResults,
             LogMessageIds =
             [
                 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449,
@@ -295,7 +295,7 @@ public static partial class Rules
             Name = "ShowLocationSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.LocationSearchResults,
             LogMessageIds =
             [
                 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449,
@@ -310,7 +310,7 @@ public static partial class Rules
             Name = "ShowLocationSearchResults",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = FilterMasterAccessors.LocationSearchResults,
             LogMessageIds =
             [
                 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449,
@@ -325,7 +325,7 @@ public static partial class Rules
             Name = "ShowPlaytime",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowPlaytime,
             LogMessageIds = [859],
             Pattern = PatternKind.None,
             PreferLogMessageCatalog = true
@@ -335,7 +335,7 @@ public static partial class Rules
             Name = "ShowPlaytime",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowPlaytime,
             LogMessageIds = [859],
             StringChecks = [ChatStrings.TotalPlayTime],
             Pattern = PatternKind.StringMatch,
@@ -346,7 +346,7 @@ public static partial class Rules
             Name = "ShowAetheryteTicket",
             SettingsTab = "System",
             Channel = ChatType.Item,
-            IsActive = true,
+            Setting = c => c.ShowAetheryteTicket,
             LogMessageIds = [503],
             StringChecks = [ChatStrings.AetheryteTicketReady],
             Pattern = PatternKind.StringMatch,
@@ -357,7 +357,7 @@ public static partial class Rules
             Name = "ShowAetheryteTicket",
             SettingsTab = "System",
             Channel = ChatType.Item,
-            IsActive = true,
+            Setting = c => c.ShowAetheryteTicket,
             LogMessageIds = [535],
             StringChecks = [ChatStrings.AetheryteTicketUsed],
             Pattern = PatternKind.StringMatch,
@@ -368,7 +368,7 @@ public static partial class Rules
             Name = "ShowAetheryteTicket",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowAetheryteTicket,
             LogMessageIds = [4591],
             StringChecks = [ChatStrings.AetheryteTicketUsed],
             Pattern = PatternKind.StringMatch,
@@ -379,8 +379,8 @@ public static partial class Rules
             Name = "BetterNoviceNetworkMessage",
             SettingsTab = "System",
             Channel = ChatType.NoviceNetworkSystem,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.BetterNoviceNetworkMessage,
+            Kind = RuleKind.Hide,
             LogMessageIds = [7025]
         },
         new()
@@ -388,8 +388,8 @@ public static partial class Rules
             Name = "BetterNoviceNetworkMessage",
             SettingsTab = "System",
             Channel = ChatType.NoviceNetworkSystem,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.BetterNoviceNetworkMessage,
+            Kind = RuleKind.Hide,
             LogMessageIds = [7011, 7027]
         },
         new()
@@ -397,8 +397,8 @@ public static partial class Rules
             Name = "BetterNoviceNetworkMessage",
             SettingsTab = "System",
             Channel = ChatType.NoviceNetworkSystem,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.BetterNoviceNetworkMessage,
+            Kind = RuleKind.Hide,
             LogMessageIds = [7030]
         }
     ];
@@ -446,8 +446,8 @@ public static partial class Rules
             Name = "HideFateLevelSync",
             SettingsTab = "System",
             Channel = ChatType.Error,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideFateLevelSync,
+            Kind = RuleKind.Hide,
             LogMessageIds = [2070, 2166],
             RegexChecks = [ChatStrings.FateLevelSyncOrTooHighRegex],
             Pattern = PatternKind.RegexMatch,
@@ -458,7 +458,7 @@ public static partial class Rules
             Name = "ShowActiveHelpEntry",
             SettingsTab = "System",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowActiveHelpEntry,
             LogMessageIds = [1286],
             StringChecks = [ChatStrings.ActiveHelpEntryAdded],
             Pattern = PatternKind.StringMatch,
@@ -469,7 +469,7 @@ public static partial class Rules
             Name = "ShowInvalidCommandError",
             SettingsTab = "System",
             Channel = ChatType.Error,
-            IsActive = true,
+            Setting = c => c.ShowInvalidCommandError,
             LogMessageIds = [725],
             Pattern = PatternKind.None,
             PreferLogMessageCatalog = true
@@ -483,8 +483,8 @@ public static partial class Rules
             Name = "HideOrchestrionPlaying",
             SettingsTab = "System",
             Channel = ChatType.Orchestrion,
-            IsActive = false,
-            BlockWhenActive = true,
+            Setting = c => c.HideOrchestrionPlaying,
+            Kind = RuleKind.Hide,
             LogMessageIds = [3433]
         }
     ];

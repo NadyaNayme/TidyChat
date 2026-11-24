@@ -16,7 +16,7 @@ public static partial class Rules
             Name = "ShowLootRoll",
             SettingsTab = "Party",
             Channel = ChatType.LootRoll,
-            IsActive = true,
+            Setting = c => c.ShowLootRoll,
             LogMessageIds = [1231],
             StringChecks = [ChatStrings.LootRoll],
             Pattern = PatternKind.StringMatch,
@@ -27,7 +27,7 @@ public static partial class Rules
             Name = "ShowCastLot",
             SettingsTab = "Party",
             Channel = ChatType.LootRoll,
-            IsActive = true,
+            Setting = c => c.ShowCastLot,
             LogMessageIds = [5180],
             StringChecks = [ChatStrings.CastLot],
             Pattern = PatternKind.StringMatch,
@@ -42,7 +42,7 @@ public static partial class Rules
             Name = "ShowOthersLootRoll",
             SettingsTab = "Party",
             Channel = ChatType.LootRoll,
-            IsActive = true,
+            Setting = c => c.ShowOthersLootRoll,
             LogMessageIds = [1231],
             RegexChecks = [ChatStrings.NotStartWithYou, ChatStrings.OthersRollNeedOrGreed],
             Pattern = PatternKind.RegexMatch
@@ -52,7 +52,7 @@ public static partial class Rules
             Name = "ShowOthersCastLot",
             SettingsTab = "Party",
             Channel = ChatType.LootRoll,
-            IsActive = true,
+            Setting = c => c.ShowOthersCastLot,
             LogMessageIds = [5180],
             RegexChecks = [ChatStrings.OthersCastLot],
             Pattern = PatternKind.RegexMatch
@@ -62,11 +62,11 @@ public static partial class Rules
             Name = "HideOthersObtain",
             SettingsTab = "Party",
             Channel = ChatType.LootRoll,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideOthersObtain,
+            Kind = RuleKind.Hide,
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerOtherPlayer = true,
+            ObtainMarker = ObtainMarker.OtherPlayer,
             ExcludePlayerObtain = true,
             StringChecks = [ChatStrings.OtherObtainMarker]
         },
@@ -75,12 +75,12 @@ public static partial class Rules
             Name = "HideOthersObtain",
             SettingsTab = "Party",
             Channel = ChatType.LootNotice,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideOthersObtain,
+            Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerOtherPlayer = true,
+            ObtainMarker = ObtainMarker.OtherPlayer,
             ExcludePlayerObtain = true,
             StringChecks = [ChatStrings.OtherObtainMarker]
         },
@@ -89,13 +89,13 @@ public static partial class Rules
             Name = "HideOthersObtain",
             SettingsTab = "Party",
             Channel = ChatType.LootNotice,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideOthersObtain,
+            Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
             StringChecks = [ChatStrings.ObtainMaterialsMarker],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerMaterials = true,
+            ObtainMarker = ObtainMarker.Materials,
             ExcludePlayerObtain = true
         }
     ];
@@ -107,11 +107,11 @@ public static partial class Rules
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.Gathering,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true,
+            ObtainMarker = ObtainMarker.Elemental,
             ObtainMarkerRequireSharedTemplate = false
         },
         new()
@@ -119,35 +119,35 @@ public static partial class Rules
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.LootRoll,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true
+            ObtainMarker = ObtainMarker.Elemental
         },
         new()
         {
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true
+            ObtainMarker = ObtainMarker.Elemental
         },
         new()
         {
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             LogMessageIds = [1233],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true,
+            ObtainMarker = ObtainMarker.Elemental,
             ObtainMarkerRequireSharedTemplate = false
         },
         new()
@@ -155,12 +155,12 @@ public static partial class Rules
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             LogMessageIds = [1606, 1607, 750, 751],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true,
+            ObtainMarker = ObtainMarker.Elemental,
             ObtainMarkerRequireSharedTemplate = false
         },
         new()
@@ -169,12 +169,12 @@ public static partial class Rules
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             LogMessageIds = [3538, 1049, 1050, 1053, 1054],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true,
+            ObtainMarker = ObtainMarker.Elemental,
             ObtainMarkerRequireSharedTemplate = false
         },
         new()
@@ -182,12 +182,12 @@ public static partial class Rules
             Name = "HideObtainedShards",
             SettingsTab = "Gathering",
             Channel = ChatType.System,
-            IsActive = true,
-            BlockWhenActive = true,
+            Setting = c => c.HideObtainedShards,
+            Kind = RuleKind.Hide,
             LogMessageIds = [4322, 4323],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true,
-            ObtainMarkerAnyElemental = true,
+            ObtainMarker = ObtainMarker.Elemental,
             ObtainMarkerRequireSharedTemplate = false
         }
     ];

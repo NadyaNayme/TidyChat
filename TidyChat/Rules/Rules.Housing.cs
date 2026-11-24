@@ -9,7 +9,7 @@ public static partial class Rules
             Name = "ShowSanctuaryMessage",
             SettingsTab = "Housing",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowSanctuaryMessage,
             LogMessageIds = [732, 733],
             StringChecks = [ChatStrings.SanctuaryMessage],
             Pattern = PatternKind.StringMatch,
@@ -20,7 +20,7 @@ public static partial class Rules
             Name = "ShowHousingWardMessage",
             SettingsTab = "Housing",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowHousingWardMessage,
             LogMessageIds = [3379],
             RegexChecks = [ChatStrings.HousingWardEntryRegex],
             Pattern = PatternKind.RegexMatch
@@ -30,7 +30,7 @@ public static partial class Rules
             Name = "ShowHousingLotteryMessage",
             SettingsTab = "Housing",
             Channel = ChatType.System,
-            IsActive = true,
+            Setting = c => c.ShowHousingLotteryMessage,
             RegexChecks = [ChatStrings.HousingLotteryMessageRegex],
             Pattern = PatternKind.RegexMatch
         }
