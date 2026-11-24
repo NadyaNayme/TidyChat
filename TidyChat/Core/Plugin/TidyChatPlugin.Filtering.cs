@@ -16,68 +16,6 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private LogMessageChatSyncResult ResolveLogMessageChatEffect(ChatType chatType, string rawTextValue,
-        string extractedTextValue, string normalizedText)
-    {
-        string[] textCandidates = [rawTextValue, extractedTextValue, normalizedText];
-
-        bool wasAllowedByLog;
-        lock (_logMessageLock)
-        {
-            wasAllowedByLog = _allowedByLogMessage.Count > 0 &&
-                              TryRemoveFromLogMessageSet(_allowedByLogMessage, textCandidates);
-            if (wasAllowedByLog)
-            {
-                // the exact text already claimed this line; drop its pending id so it can't claim a later one
-                TryConsumePendingLogMessageAllowFrom(_pendingAllowedLogMessageIds, chatType, normalizedText, false);
-            }
-        }
-        if (wasAllowedByLog)
-        {
-            return new(LogMessageChatEffect.PreserveVisible, "LogMessage");
-        }
-
-        bool wasBlockedByLog;
-        string? blockedByRuleName = null;
-        lock (_logMessageLock)
-        {
-            wasBlockedByLog = _blockedByLogMessage.Count > 0 &&
-                              TryRemoveFromLogMessageSet(_blockedByLogMessage, textCandidates,
-                                  _logMessageBlockRuleByText, out blockedByRuleName);
-            if (wasBlockedByLog)
-            {
-                TryConsumePendingLogMessageBlockFrom(_pendingBlockedLogMessageIds, chatType, normalizedText, false,
-                    out _);
-            }
-        }
-        if (wasBlockedByLog)
-        {
-            if (Configuration.ShowObtainedItems && ObtainCurrencyHelper.IsGenericItemObtainLine(normalizedText))
-            {
-                return new(LogMessageChatEffect.None, null);
-            }
-
-            return new(LogMessageChatEffect.PreserveHidden, blockedByRuleName ?? "LogMessage");
-        }
-
-        if (TryConsumeInventoryAddedLogMessageBlock(normalizedText, out var inventoryRuleName))
-        {
-            return new(LogMessageChatEffect.PreserveHidden, inventoryRuleName);
-        }
-
-        if (TryConsumePendingLogMessageAllow(chatType, normalizedText))
-        {
-            return new(LogMessageChatEffect.PreserveVisible, "LogMessage");
-        }
-
-        if (TryConsumePendingLogMessageBlock(chatType, normalizedText, out var pendingBlockRuleName))
-        {
-            return new(LogMessageChatEffect.PreserveHidden, pendingBlockRuleName);
-        }
-
-        return new(LogMessageChatEffect.None, null);
-    }
-
     private static List<string> LogMessageDebugRules(string? ruleName) =>
         string.IsNullOrEmpty(ruleName) ? ["LogMessage"] : [ruleName];
 
@@ -598,15 +536,6 @@ public sealed partial class TidyChatPlugin
         msg.EncodeWithNullTerminator();
         return msg;
     }
-
-    private enum LogMessageChatEffect
-    {
-        None,
-        PreserveVisible,
-        PreserveHidden
-    }
-
-    private readonly record struct LogMessageChatSyncResult(LogMessageChatEffect Effect, string? DecidingRuleName);
 
     private static SeString BuildDebugString(ChatType chatType, SeString message, List<string> rulesMatched, bool debugIncludeChannel, bool isBlocked)
     {

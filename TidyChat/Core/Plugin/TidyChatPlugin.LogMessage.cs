@@ -24,374 +24,81 @@ public sealed partial class TidyChatPlugin
             return;
         }
 
-        if (Configuration.Whitelist.Count > 0)
+        var text = LogMessageHelper.TryExtractText(message, out var extracted) ? extracted : null;
+        var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
+        CaptureLogMessageVerdict(verdict);
+        var id = message.LogMessageId;
+        switch (verdict)
         {
-            foreach (var entry in Configuration.Whitelist)
-            {
-                if (!entry.IsLogMessageId)
+            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
+                if (text is not null)
                 {
-                    continue;
+                    _logSync.RememberBlockText(text, $"CustomFilter ({verdict.Rule})", Configuration);
                 }
-                var ids = entry.GetLogMessageIds();
-                if (ids.Length == 0)
+                _logSync.RememberBlock(id);
+                EmitBlockedXllog($"[LogMessage] BLOCKED by custom filter \"{verdict.Rule}\" (ID: {id})");
+                PreventLogMessage(message);
+                break;
+            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
+                if (text is not null)
                 {
-                    continue;
+                    _logSync.RememberAllowText(text, Configuration);
                 }
-                var idMatches = false;
-                foreach (var id in ids)
+                _logSync.RememberCustomFilterAllow(id);
+                EmitDebugXllog($"[LogMessage] ALLOWED by custom filter \"{verdict.Rule}\" (ID: {id})");
+                break;
+            case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
+                if (text is not null)
                 {
-                    if (id == message.LogMessageId)
-                    {
-                        idMatches = true;
-                        break;
-                    }
+                    _logSync.RememberBlockText(text, verdict.Rule, Configuration);
                 }
-                if (!idMatches)
+                if (verdict.Source is VerdictSource.HiddenTribalCurrency)
                 {
-                    continue;
+                    EmitBlockedXllog($"[LogMessage] BLOCKED by allied society currency hide (ID: {id})");
                 }
-
-                if (!entry.AllowMessage)
+                PreventLogMessage(message);
+                break;
+            case { Action: VerdictAction.Block }:
+                ApplyLogMessageBlock(message, text, verdict);
+                if (verdict.Source is VerdictSource.Rule && !string.IsNullOrEmpty(text))
                 {
-                    if (LogMessageHelper.TryExtractText(message, out var blockedText))
-                    {
-                        RememberLogMessageChatMatchTexts(_blockedByLogMessage, blockedText, _logMessageBlockRuleByText,
-                            $"CustomFilter ({entry.FirstName})");
-                    }
-                    RememberLogMessageBlock(message.LogMessageId);
-                    EmitBlockedXllog(
-                        $"[LogMessage] BLOCKED by custom filter \"{entry.FirstName}\" (ID: {message.LogMessageId})");
-                    if (Configuration.EnableDebugMode)
-                    {
-                        return;
-                    }
-                    message.PreventOriginal();
-                    Interlocked.Increment(ref _sessionBlockedMessages);
-                    return;
+                    PrintBetterNoviceNetworkMessage(id);
                 }
-                if (LogMessageHelper.TryExtractText(message, out var allowedText))
+                break;
+            case { Action: VerdictAction.Allow }:
+                if (text is not null)
                 {
-                    RememberLogMessageChatMatchTexts(_allowedByLogMessage, allowedText);
+                    _logSync.RememberAllowText(text, Configuration);
                 }
-                RememberCustomFilterLogMessageAllow(message.LogMessageId);
-                EmitDebugXllog(
-                    $"[LogMessage] ALLOWED by custom filter \"{entry.FirstName}\" (ID: {message.LogMessageId})");
-                return;
-            }
-        }
-
-        if (TryApplyLogMessageTextCustomFilters(message))
-        {
-            return;
-        }
-
-        // an allowed 926 arrives PreserveVisible and skips HandleBetterMessages, so hide it here
-        if (ShouldHideCommendationForSummary(message.LogMessageId, Configuration))
-        {
-            ApplyLogMessageBlock(message, nameof(Configuration.BetterCommendationMessage));
-            return;
-        }
-
-        if (TryGetNormalizedLogMessageText(message, out var normalizedTomestoneText) &&
-            ObtainCurrencyHelper.TryResolveTomestoneLogMessage(normalizedTomestoneText, Tomestones,
-                Configuration.HideTomestoneById, out var tomestoneAllow, out var tomestoneRule))
-        {
-            if (tomestoneAllow)
-            {
-                RememberLogMessageAllowDecision(message, tomestoneRule);
-            }
-            else
-            {
-                ApplyLogMessageBlock(message, tomestoneRule);
-            }
-
-            return;
-        }
-
-        if (!Rules.LogMessageIdToRules.TryGetValue(message.LogMessageId, out var matchingRules))
-        {
-            if (TryBlockHiddenTomestoneLogMessage(message) || TryBlockHiddenTribalCurrencyLogMessage(message))
-            {
-                return;
-            }
-
-            if (Configuration.EnableDebugMode && _loggedUnmatchedLogMessageIds.Add(message.LogMessageId))
-            {
-                if (LogMessageHelper.TryExtractText(message, out var unmatchedText))
-                {
-                    Log.Debug(
-                        $"[LogMessage] Unmatched ID: {message.LogMessageId} | Params: {message.ParameterCount} | Text: {unmatchedText}");
-                }
-                else
-                {
-                    Log.Debug($"[LogMessage] Unmatched ID: {message.LogMessageId} | Params: {message.ParameterCount}");
-                }
-            }
-
-            return;
-        }
-
-        if (!TryGetNormalizedLogMessageText(message, out var normalizedLogText))
-        {
-            if (TryResolveLogMessageAllow(message.LogMessageId, string.Empty, matchingRules,
-                    out var idOnlyShouldAllow, out var idOnlyRuleName, out var idOnlyMatchDetail) &&
-                !idOnlyShouldAllow)
-            {
-                ApplyLogMessageBlock(message, idOnlyRuleName, idOnlyMatchDetail);
-            }
-            else if (ShouldDefaultBlockDedicatedShowLogMessage(message.LogMessageId, matchingRules, Configuration))
-            {
-                ApplyLogMessageBlock(message, "Show rule off (ID-only)");
-            }
-            return;
-        }
-
-        if (!TryResolveLogMessageAllow(message.LogMessageId, normalizedLogText, matchingRules,
-                out var shouldAllow, out var decidingRuleName, out var decidingMatchDetail))
-        {
-            if (ShouldDefaultBlockDedicatedShowLogMessage(message.LogMessageId, matchingRules, Configuration))
-            {
-                ApplyLogMessageBlock(message, matchingRules[0].Name);
-            }
-            return;
-        }
-
-        if (shouldAllow)
-        {
-            if (TryBlockHiddenTomestoneLogMessage(message) || TryBlockHiddenTribalCurrencyLogMessage(message))
-            {
-                return;
-            }
-
-            RememberLogMessageAllowDecision(message, decidingRuleName, decidingMatchDetail);
-            return;
-        }
-
-        ApplyLogMessageBlock(message, decidingRuleName, decidingMatchDetail);
-        if (Configuration.BetterNoviceNetworkMessage && !Configuration.EnableDebugMode)
-        {
-            if (message.LogMessageId is 7027 or 7011)
-            {
-                ChatGui.Print(Better.NoviceNetworkJoinMessage(Configuration));
-            }
-            else if (message.LogMessageId == 7030)
-            {
-                ChatGui.Print(Better.NoviceNetworkLeaveMessage(Configuration));
-            }
+                _logSync.RememberAllow(id);
+                EmitDebugXllog(FormatLogMessageDecision("ALLOWED", verdict.Rule, id, verdict.Detail));
+                break;
+            case { Source: VerdictSource.NoRules } when Configuration.EnableDebugMode &&
+                                                       _loggedUnmatchedLogMessageIds.Add(id):
+                Log.Debug(text is null
+                    ? $"[LogMessage] Unmatched ID: {id} | Params: {message.ParameterCount}"
+                    : $"[LogMessage] Unmatched ID: {id} | Params: {message.ParameterCount} | Text: {text}");
+                break;
         }
     }
 
-    private bool TryResolveLogMessageAllow(
-        uint logMessageId,
-        string normalizedText,
-        IReadOnlyList<LocalizedFilterRule> matchingRules,
-        out bool shouldAllow,
-        out string? decidingRuleName,
-        out string? decidingMatchDetail) =>
-        TryResolveLogMessageAllow(logMessageId, normalizedText, matchingRules, Configuration, out shouldAllow,
-            out decidingRuleName, out decidingMatchDetail);
-
-    private static bool TryResolveLogMessageAllow(
-        uint logMessageId,
-        string normalizedText,
-        IReadOnlyList<LocalizedFilterRule> matchingRules,
-        Configuration configuration,
-        out bool shouldAllow,
-        out string? decidingRuleName,
-        out string? decidingMatchDetail)
+    private void ApplyLogMessageBlock(ILogMessage message, string? text, LogMessageVerdict verdict)
     {
-        shouldAllow = false;
-        decidingRuleName = null;
-        decidingMatchDetail = null;
-
-        if (CosmicExplorationFilterHelper.GetActiveCosmicRuleName(configuration, normalizedText) is { } cosmicRule)
+        if (text is not null)
         {
-            shouldAllow = true;
-            decidingRuleName = cosmicRule;
-            return true;
+            _logSync.RememberBlockText(text, verdict.Rule, Configuration);
         }
 
-        if (CosmicExplorationFilterHelper.IsGpRecoveryLogMessageAllowed(configuration, logMessageId, normalizedText))
+        _logSync.RememberBlock(message.LogMessageId);
+        EmitBlockedXllog(FormatLogMessageDecision("BLOCKED", verdict.Rule, message.LogMessageId, verdict.Detail));
+        if (!verdict.Soft)
         {
-            shouldAllow = true;
-            decidingRuleName = "ShowStellarGpRecovery";
-            return true;
+            PreventLogMessage(message);
         }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerObtain(configuration,
-                LogMessageCatalog.GetChatTypeForId(logMessageId), normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "HideOthersObtain";
-            decidingMatchDetail = "other-player obtain (show on)";
-            return true;
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerLootRoll(configuration, logMessageId, normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "ShowOthersLootRoll";
-            return true;
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerCastLot(configuration, logMessageId, normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "ShowOthersCastLot";
-            return true;
-        }
-
-        var activeHideMatch = false;
-        string? activeHideRule = null;
-        string? activeHideMatchDetail = null;
-        var activeShowMatch = false;
-        string? activeShowRule = null;
-        string? activeShowMatchDetail = null;
-        var inactiveShowMatch = false;
-        string? inactiveShowRule = null;
-        string? inactiveShowMatchDetail = null;
-
-        foreach (var rule in matchingRules)
-        {
-            if (FilterMasterAccessors.IsDisabledByMasterToggle(rule, configuration))
-            {
-                continue;
-            }
-
-            if (!LogMessageRuleApplies(logMessageId, normalizedText, rule, configuration, out var ruleMatchDetail))
-            {
-                continue;
-            }
-
-            if (rule.IsHide)
-            {
-                if (!rule.Setting(configuration))
-                {
-                    continue;
-                }
-                activeHideMatch = true;
-                if (activeHideRule is null)
-                {
-                    activeHideRule = rule.Name;
-                    activeHideMatchDetail = ruleMatchDetail;
-                }
-            }
-            else if (rule.Setting(configuration))
-            {
-                activeShowMatch = true;
-                if (activeShowRule is null)
-                {
-                    activeShowRule = rule.Name;
-                    activeShowMatchDetail = ruleMatchDetail;
-                }
-            }
-            else
-            {
-                inactiveShowMatch = true;
-                if (inactiveShowRule is null)
-                {
-                    inactiveShowRule = rule.Name;
-                    inactiveShowMatchDetail = ruleMatchDetail;
-                }
-            }
-        }
-
-        if (activeHideMatch)
-        {
-            shouldAllow = false;
-            decidingRuleName = activeHideRule;
-            decidingMatchDetail = activeHideMatchDetail;
-            return true;
-        }
-
-        if (activeShowMatch)
-        {
-            shouldAllow = true;
-            decidingRuleName = activeShowRule;
-            decidingMatchDetail = activeShowMatchDetail;
-            return true;
-        }
-
-        if (inactiveShowMatch)
-        {
-            // Generic error lines stay visible; dedicated show toggles still block when off.
-            if (LogMessageCatalog.GetChatTypeForId(logMessageId) is ChatType.Error &&
-                !HasDedicatedShowRuleForLogMessageId(logMessageId, matchingRules))
-            {
-                shouldAllow = true;
-                decidingRuleName = inactiveShowRule;
-                decidingMatchDetail = inactiveShowMatchDetail;
-                return true;
-            }
-
-            if (LogMessageCatalog.GetChatTypeForId(logMessageId) is ChatType.LootNotice &&
-                ObtainCurrencyHelper.ShouldAllowLootNoticeObtain(configuration, normalizedText,
-                    Tomestones, configuration.HideTomestoneById, TribalCurrencies,
-                    configuration.HideTribalCurrencyById))
-            {
-                shouldAllow = true;
-                decidingRuleName = "ObtainCurrency (hide off)";
-                return true;
-            }
-
-            if (configuration.ShowObtainedItems &&
-                ObtainCurrencyHelper.IsGenericItemObtainLine(normalizedText) &&
-                inactiveShowRule is not null &&
-                ObtainCurrencyHelper.DefersObtainRuleToGeneral(inactiveShowRule))
-            {
-                shouldAllow = true;
-                decidingRuleName = "ShowObtainedItems";
-                return true;
-            }
-
-            shouldAllow = false;
-            decidingRuleName = inactiveShowRule;
-            decidingMatchDetail = inactiveShowMatchDetail;
-            return true;
-        }
-
-        if (ShouldDefaultBlockDedicatedShowLogMessage(logMessageId, matchingRules, configuration))
-        {
-            shouldAllow = false;
-            decidingRuleName = matchingRules.FirstOrDefault(r => r.ShouldBlock(configuration) && !r.IsHide)?.Name ??
-                               matchingRules[0].Name;
-            return true;
-        }
-
-        if (ObtainCurrencyHelper.ShouldAllowLootNoticeObtain(configuration, normalizedText,
-                Tomestones, configuration.HideTomestoneById, TribalCurrencies,
-                configuration.HideTribalCurrencyById))
-        {
-            shouldAllow = true;
-            decidingRuleName = "ObtainCurrency (hide off)";
-            return true;
-        }
-
-        return false;
     }
 
-    internal static bool ShouldHideCommendationForSummary(uint logMessageId, Configuration configuration) =>
-        configuration.BetterCommendationMessage &&
-        logMessageId == LogMessageHelper.PlayerCommendationLogMessageId;
-
-    private void ApplyLogMessageBlock(ILogMessage message, string? decidingRuleName, string? matchDetail = null)
+    private void PreventLogMessage(ILogMessage message)
     {
-        if (LogMessageHelper.TryExtractText(message, out var blockedText))
-        {
-            RememberLogMessageChatMatchTexts(_blockedByLogMessage, blockedText, _logMessageBlockRuleByText,
-                decidingRuleName);
-        }
-
-        RememberLogMessageBlock(message.LogMessageId);
-
-        EmitBlockedXllog(
-            FormatLogMessageDecision("BLOCKED", decidingRuleName, message.LogMessageId, matchDetail));
-
-        if (RuleUsesSoftLogMessageHide(decidingRuleName) || ShouldDeferBlockToChatAllowFilter(message))
-        {
-            return;
-        }
-
         if (Configuration.EnableDebugMode)
         {
             return;
@@ -401,65 +108,21 @@ public sealed partial class TidyChatPlugin
         Interlocked.Increment(ref _sessionBlockedMessages);
     }
 
-    private static readonly HashSet<string> SoftHideRuleNames =
-        Rules.AllRules.Where(rule => rule.SoftHideLogMessage).Select(rule => rule.Name).ToHashSet(StringComparer.Ordinal);
-
-    private static bool RuleUsesSoftLogMessageHide(string? decidingRuleName) =>
-        !string.IsNullOrEmpty(decidingRuleName) && SoftHideRuleNames.Contains(decidingRuleName);
-
-    private static bool HasDedicatedShowRuleForLogMessageId(uint logMessageId,
-        IReadOnlyList<LocalizedFilterRule> matchingRules)
+    private void PrintBetterNoviceNetworkMessage(uint logMessageId)
     {
-        foreach (var rule in matchingRules)
+        if (!Configuration.BetterNoviceNetworkMessage || Configuration.EnableDebugMode)
         {
-            if (rule.IsHide)
-            {
-                continue;
-            }
-            if (rule.LogMessageIds?.Contains(logMessageId) == true)
-            {
-                return true;
-            }
+            return;
         }
 
-        return false;
-    }
-
-    private static bool ShouldDefaultBlockDedicatedShowLogMessage(uint logMessageId,
-        IReadOnlyList<LocalizedFilterRule> matchingRules, Configuration configuration)
-    {
-        var hasDedicatedShowRule = false;
-        foreach (var rule in matchingRules)
+        if (logMessageId is 7027 or 7011)
         {
-            if (rule.IsHide)
-            {
-                continue;
-            }
-            if (rule.LogMessageIds?.Contains(logMessageId) != true)
-            {
-                continue;
-            }
-            hasDedicatedShowRule = true;
-            if (!rule.ShouldBlock(configuration))
-            {
-                return false;
-            }
+            ChatGui.Print(Better.NoviceNetworkJoinMessage(Configuration));
         }
-
-        return hasDedicatedShowRule;
-    }
-
-    private void RememberLogMessageAllowDecision(ILogMessage message, string? decidingRuleName,
-        string? matchDetail = null)
-    {
-        if (LogMessageHelper.TryExtractText(message, out var allowedText))
+        else if (logMessageId == 7030)
         {
-            RememberLogMessageChatMatchTexts(_allowedByLogMessage, allowedText);
+            ChatGui.Print(Better.NoviceNetworkLeaveMessage(Configuration));
         }
-        RememberLogMessageAllow(message.LogMessageId);
-
-        EmitDebugXllog(
-            FormatLogMessageDecision("ALLOWED", decidingRuleName, message.LogMessageId, matchDetail));
     }
 
     private static string FormatLogMessageDecision(string verb, string? ruleName, uint logMessageId,
@@ -469,427 +132,5 @@ public sealed partial class TidyChatPlugin
         return string.IsNullOrEmpty(matchDetail) ? line : $"{line} | {matchDetail}";
     }
 
-    private static bool LogMessageRuleApplies(uint logMessageId, string normalizedText, LocalizedFilterRule rule,
-        Configuration configuration, out string? matchDetail)
-    {
-        matchDetail = null;
-
-        if (LootFilterHelper.ShouldDeferSelfLootRollOrCastLotRule(normalizedText, rule) ||
-            LootFilterHelper.ShouldDeferGenericObtainShowRule(normalizedText, rule))
-        {
-            return false;
-        }
-
-        if (rule.Pattern == PatternKind.None)
-        {
-            if (rule.LogMessageIds?.Contains(logMessageId) == true)
-            {
-                matchDetail = "ID match";
-                return true;
-            }
-
-            return false;
-        }
-
-        var idMatches = rule.LogMessageIds?.Contains(logMessageId) == true;
-        var obtainMarkerRule = ObtainCurrencyHelper.HasObtainMarkerConstraint(rule);
-
-        if (idMatches && rule.ShouldBlock(configuration) && !obtainMarkerRule && !RuleUsesTextChecks(rule))
-        {
-            if (LogMessageCatalog.IsLoaded && LogMessageCatalog.HasTemplate(logMessageId))
-            {
-                matchDetail = "LUMINA template";
-                return true;
-            }
-            if (normalizedText.Length == 0)
-            {
-                return true;
-            }
-        }
-
-        if (normalizedText.Length == 0)
-        {
-            return rule.ShouldBlock(configuration) && idMatches &&
-                   LogMessageCatalog.IsLoaded && LogMessageCatalog.HasTemplate(logMessageId);
-        }
-
-        if (LogMessageCatalog.IsLoaded && idMatches && !obtainMarkerRule &&
-            LogMessageCatalog.Matches(logMessageId, normalizedText) &&
-            !RuleUsesTextChecks(rule))
-        {
-            matchDetail = "LUMINA catalog";
-            return true;
-        }
-
-        return RuleMatcher.MatchesText(rule, normalizedText, out matchDetail);
-    }
-
-    private static bool RuleUsesTextChecks(LocalizedFilterRule rule) =>
-        rule.Pattern switch
-        {
-            PatternKind.StringMatch => rule.StringChecks is { Count: > 0 },
-            PatternKind.RegexMatch => rule.RegexChecks is { Count: > 0 },
-            _ => false
-        };
-    private void RememberLogMessageTexts(HashSet<string> target, string text,
-        Dictionary<string, string>? ruleNameByText = null, string? ruleName = null)
-    {
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return;
-        }
-
-        lock (_logMessageLock)
-        {
-            if (target.Count >= MaxLogMessageSetSize)
-            {
-                target.Clear();
-                if (ReferenceEquals(target, _blockedByLogMessage))
-                {
-                    _logMessageBlockRuleByText.Clear();
-                }
-            }
-
-            RememberLogMessageTextVariant(target, text, ruleNameByText, ruleName);
-            var trimmed = text.Trim();
-            if (trimmed.Length > 0)
-            {
-                RememberLogMessageTextVariant(target, trimmed, ruleNameByText, ruleName);
-            }
-
-            var lower = trimmed.ToLower(CultureInfo.CurrentCulture);
-            if (lower.Length > 0)
-            {
-                RememberLogMessageTextVariant(target, lower, ruleNameByText, ruleName);
-            }
-        }
-    }
-
-    private static void RememberLogMessageTextVariant(HashSet<string> target, string text,
-        Dictionary<string, string>? ruleNameByText, string? ruleName)
-    {
-        target.Add(text);
-        if (ruleNameByText is not null && !string.IsNullOrEmpty(ruleName))
-        {
-            ruleNameByText[text] = ruleName;
-        }
-    }
-
-    private void RememberLogMessageChatMatchTexts(HashSet<string> target, string text,
-        Dictionary<string, string>? ruleNameByText = null, string? ruleName = null)
-    {
-        RememberLogMessageTexts(target, text, ruleNameByText, ruleName);
-        if (string.IsNullOrWhiteSpace(Configuration.PlayerName))
-        {
-            return;
-        }
-
-        var lower = text.Trim().ToLower(CultureInfo.CurrentCulture);
-        if (lower.Length == 0)
-        {
-            return;
-        }
-
-        RememberLogMessageTexts(target, NormalizeInput.ReplaceName(lower, Configuration), ruleNameByText, ruleName);
-    }
-
-    private void RememberCustomFilterLogMessageAllow(uint logMessageId)
-    {
-        lock (_logMessageLock)
-        {
-            _pendingCustomFilterLogMessageIds.Add(logMessageId);
-        }
-    }
-
-    public static void ClearPendingLogMessageAllows()
-    {
-        if (Instance is not { } plugin)
-        {
-            return;
-        }
-        lock (plugin._logMessageLock)
-        {
-            plugin._pendingAllowedLogMessageIds.Clear();
-            plugin._pendingBlockedLogMessageIds.Clear();
-            plugin._pendingCustomFilterLogMessageIds.Clear();
-            plugin._allowedByLogMessage.Clear();
-            plugin._blockedByLogMessage.Clear();
-            plugin._logMessageBlockRuleByText.Clear();
-        }
-    }
-
-    private void RememberLogMessageBlock(uint logMessageId)
-    {
-        lock (_logMessageLock)
-        {
-            _pendingBlockedLogMessageIds.Add(logMessageId);
-        }
-    }
-
-    private void RememberLogMessageAllow(uint logMessageId)
-    {
-        lock (_logMessageLock)
-        {
-            _pendingAllowedLogMessageIds.Add(logMessageId);
-        }
-    }
-
-    private bool TryConsumePendingLogMessageAllow(ChatType chatType, string normalizedText)
-    {
-        if (string.IsNullOrWhiteSpace(normalizedText))
-        {
-            return false;
-        }
-
-        lock (_logMessageLock)
-        {
-            if (TryConsumePendingLogMessageAllowFrom(_pendingCustomFilterLogMessageIds, chatType, normalizedText,
-                    false))
-            {
-                return true;
-            }
-
-            return TryConsumePendingLogMessageAllowFrom(_pendingAllowedLogMessageIds, chatType, normalizedText,
-                true);
-        }
-    }
-
-    private bool TryConsumePendingLogMessageBlock(ChatType chatType, string normalizedText,
-        out string? decidingRuleName)
-    {
-        decidingRuleName = null;
-        if (string.IsNullOrWhiteSpace(normalizedText))
-        {
-            return false;
-        }
-
-        lock (_logMessageLock)
-        {
-            if (!TryConsumePendingLogMessageBlockFrom(_pendingBlockedLogMessageIds, chatType, normalizedText,
-                    true, out var logMessageId))
-            {
-                return false;
-            }
-
-            decidingRuleName = ResolvePendingLogMessageBlockRule(logMessageId, normalizedText);
-            return true;
-        }
-    }
-
-    private string? ResolvePendingLogMessageBlockRule(uint logMessageId, string normalizedText)
-    {
-        if (logMessageId == LogMessageHelper.InventoryItemAddedLogMessageId)
-        {
-            return nameof(Configuration.HideInventoryItemAdded);
-        }
-
-        if (Rules.LogMessageIdToRules.TryGetValue(logMessageId, out var pendingRules) &&
-            TryResolveLogMessageAllow(logMessageId, normalizedText, pendingRules, Configuration, out var shouldAllow,
-                out var ruleName, out _) &&
-            !shouldAllow)
-        {
-            return ruleName;
-        }
-
-        return "LogMessage";
-    }
-
-    private bool TryConsumePendingLogMessageBlockFrom(PendingLogMessageIds pendingById, ChatType chatType,
-        string normalizedText, bool requireShowRuleStillBlock, out uint matchedLogMessageId)
-    {
-        matchedLogMessageId = 0;
-        if (pendingById.Count == 0)
-        {
-            return false;
-        }
-
-        var pendingIds = pendingById.ActiveIds();
-        foreach (var id in pendingIds)
-        {
-            if (!LogMessageHelper.PendingTextMatchesOnChannel(id, chatType, normalizedText))
-            {
-                continue;
-            }
-            if (requireShowRuleStillBlock &&
-                (!Rules.LogMessageIdToRules.TryGetValue(id, out var pendingRules) ||
-                 !TryResolveLogMessageAllow(id, normalizedText, pendingRules, Configuration, out var shouldAllow,
-                     out _, out _) ||
-                 shouldAllow))
-            {
-                continue;
-            }
-
-            pendingById.TryConsume(id);
-            matchedLogMessageId = id;
-            return true;
-        }
-
-        return false;
-    }
-
-    private bool TryConsumePendingLogMessageAllowFrom(PendingLogMessageIds pendingById, ChatType chatType,
-        string normalizedText, bool requireShowRuleAllow)
-    {
-        if (pendingById.Count == 0)
-        {
-            return false;
-        }
-
-        var pendingIds = pendingById.ActiveIds();
-        foreach (var id in pendingIds)
-        {
-            if (!LogMessageHelper.PendingTextMatchesOnChannel(id, chatType, normalizedText))
-            {
-                continue;
-            }
-            if (requireShowRuleAllow &&
-                (!Rules.LogMessageIdToRules.TryGetValue(id, out var pendingRules) ||
-                 !TryResolveLogMessageAllow(id, normalizedText, pendingRules, Configuration, out var stillAllow,
-                     out _, out _) ||
-                 !stillAllow))
-            {
-                continue;
-            }
-
-            pendingById.TryConsume(id);
-            return true;
-        }
-
-        return false;
-    }
-
-    private bool TryConsumeInventoryAddedLogMessageBlock(string normalizedText, out string? decidingRuleName)
-    {
-        decidingRuleName = null;
-        if (!Configuration.HideInventoryItemAdded ||
-            !LogMessageHelper.MatchesInventoryAddedLine(normalizedText))
-        {
-            return false;
-        }
-
-        lock (_logMessageLock)
-        {
-            if (!_pendingBlockedLogMessageIds.TryConsume(
-                    LogMessageHelper.InventoryItemAddedLogMessageId))
-            {
-                return false;
-            }
-        }
-
-        decidingRuleName = nameof(Configuration.HideInventoryItemAdded);
-        return true;
-    }
-
-    private static bool TryRemoveFromLogMessageSet(HashSet<string> target, IReadOnlyList<string> candidates)
-    {
-        return TryRemoveFromLogMessageSet(target, candidates, null, out _);
-    }
-
-    private static bool TryRemoveFromLogMessageSet(HashSet<string> target, IReadOnlyList<string> candidates,
-        Dictionary<string, string>? ruleNameByText, out string? decidingRuleName)
-    {
-        decidingRuleName = null;
-        foreach (var candidate in candidates)
-        {
-            if (string.IsNullOrWhiteSpace(candidate))
-            {
-                continue;
-            }
-
-            if (TryRemoveLogMessageTextKey(target, ruleNameByText, candidate, out decidingRuleName))
-            {
-                return true;
-            }
-
-            var trimmed = candidate.Trim();
-            if (trimmed.Length > 0 && TryRemoveLogMessageTextKey(target, ruleNameByText, trimmed, out decidingRuleName))
-            {
-                return true;
-            }
-
-            var lower = trimmed.ToLower(CultureInfo.CurrentCulture);
-            if (lower.Length > 0 && TryRemoveLogMessageTextKey(target, ruleNameByText, lower, out decidingRuleName))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool TryRemoveLogMessageTextKey(HashSet<string> target, Dictionary<string, string>? ruleNameByText,
-        string key, out string? decidingRuleName)
-    {
-        decidingRuleName = null;
-        if (!target.Remove(key))
-        {
-            return false;
-        }
-
-        if (ruleNameByText is not null && ruleNameByText.Remove(key, out var ruleName))
-        {
-            decidingRuleName = ruleName;
-        }
-
-        return true;
-    }
-    private static bool TryGetNormalizedLogMessageText(ILogMessage message, out string normalizedText) =>
-        LogMessageHelper.TryExtractNormalizedText(message, out normalizedText);
-
-    private bool TryBlockHiddenTomestoneLogMessage(ILogMessage message)
-    {
-        if (!TryGetNormalizedLogMessageText(message, out var normalizedText))
-        {
-            return false;
-        }
-        if (!ObtainCurrencyHelper.ShouldHideTomestone(normalizedText, Tomestones, Configuration.HideTomestoneById))
-        {
-            return false;
-        }
-
-        if (LogMessageHelper.TryExtractText(message, out var blockedText))
-        {
-            RememberLogMessageChatMatchTexts(_blockedByLogMessage, blockedText, _logMessageBlockRuleByText,
-                "HideTomestone");
-        }
-        if (Configuration.EnableDebugMode)
-        {
-            return true;
-        }
-
-        message.PreventOriginal();
-        Interlocked.Increment(ref _sessionBlockedMessages);
-        return true;
-    }
-
-    private bool TryBlockHiddenTribalCurrencyLogMessage(ILogMessage message)
-    {
-        if (!TryGetNormalizedLogMessageText(message, out var normalizedText))
-        {
-            return false;
-        }
-
-        if (!ObtainCurrencyHelper.ShouldHideTribalCurrency(Configuration, normalizedText, TribalCurrencies,
-                Configuration.HideTribalCurrencyById))
-        {
-            return false;
-        }
-
-        if (LogMessageHelper.TryExtractText(message, out var blockedText))
-        {
-            RememberLogMessageChatMatchTexts(_blockedByLogMessage, blockedText, _logMessageBlockRuleByText,
-                "HideTribalCurrency");
-        }
-
-        EmitBlockedXllog(
-            $"[LogMessage] BLOCKED by allied society currency hide (ID: {message.LogMessageId})");
-        if (Configuration.EnableDebugMode)
-        {
-            return true;
-        }
-
-        message.PreventOriginal();
-        Interlocked.Increment(ref _sessionBlockedMessages);
-        return true;
-    }
+    public static void ClearPendingLogMessageAllows() => Instance?._logSync.Clear();
 }

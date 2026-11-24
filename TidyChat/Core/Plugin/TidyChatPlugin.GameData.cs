@@ -66,8 +66,8 @@ public sealed partial class TidyChatPlugin
 
     private void ReloadGameDataCaches(bool validateRuleIds)
     {
-        LoadTomestones();
-        LoadTribalCurrencies();
+        LoadTomestones(DataManager.GetExcelSheet<TomestonesItem>());
+        LoadTribalCurrencies(DataManager.GetExcelSheet<Item>());
         LoadFishingFlavorMessages();
         LogMessageCatalog.Load(DataManager, Log);
         ItemMarkerCatalog.Load(DataManager, Log);
@@ -80,13 +80,13 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private static void LoadTomestones()
+    internal static void LoadTomestones(Lumina.Excel.ExcelSheet<TomestonesItem> sheet)
     {
         List<TomestoneInfo> tomestones = [];
         try
         {
             Dictionary<uint, (uint RowId, string Name)> bestPerSlot = [];
-            foreach (var row in DataManager.GetExcelSheet<TomestonesItem>())
+            foreach (var row in sheet)
             {
                 var slotId = row.Tomestones.RowId;
                 if (slotId == 0)
@@ -116,12 +116,11 @@ public sealed partial class TidyChatPlugin
         Log.Information($"Loaded {Tomestones.Count} tomestones: {string.Join(", ", Tomestones.Select(t => t.Name))}");
     }
 
-    private static void LoadTribalCurrencies()
+    internal static void LoadTribalCurrencies(Lumina.Excel.ExcelSheet<Item> sheet)
     {
         List<TomestoneInfo> currencies = [];
         try
         {
-            var sheet = DataManager.GetExcelSheet<Item>();
             foreach (var itemId in ItemMarkerCatalog.Items.TribalCurrency)
             {
                 var row = sheet.GetRow(itemId);

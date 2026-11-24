@@ -37,7 +37,7 @@ public sealed partial class TidyChatPlugin
         TryRewriteMarketBoardSaleMessage(message, chatType, normalizedText);
 
         var logSync = LogMessageHelper.ParticipatesInLogMessageChatSync(chatType)
-            ? ResolveLogMessageChatEffect(chatType, rawTextValue, extractedTextValue, normalizedText)
+            ? _logSync.Resolve(chatType, rawTextValue, extractedTextValue, normalizedText, Configuration)
             : new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
         if (logSync.Effect == LogMessageChatEffect.PreserveHidden)
         {

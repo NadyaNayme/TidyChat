@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using TidyChat.Pipeline;
 using TidyChat.Settings;
 namespace TidyChat.Tests;
 
@@ -11,7 +12,7 @@ public class CommendationSummaryTests
         // ShowCommendations used to allow 926 on the hook, so the summary printed next to every original
         var configuration = new Configuration { BetterCommendationMessage = true, ShowCommendations = true };
 
-        Assert.That(TidyChatPlugin.ShouldHideCommendationForSummary(926, configuration), Is.True);
+        Assert.That(LogMessageDecider.ShouldHideCommendationForSummary(926, configuration), Is.True);
     }
 
     [Test]
@@ -19,7 +20,7 @@ public class CommendationSummaryTests
     {
         var configuration = new Configuration { BetterCommendationMessage = false, ShowCommendations = true };
 
-        Assert.That(TidyChatPlugin.ShouldHideCommendationForSummary(926, configuration), Is.False);
+        Assert.That(LogMessageDecider.ShouldHideCommendationForSummary(926, configuration), Is.False);
     }
 
     [Test]
@@ -27,6 +28,6 @@ public class CommendationSummaryTests
     {
         var configuration = new Configuration { BetterCommendationMessage = true };
 
-        Assert.That(TidyChatPlugin.ShouldHideCommendationForSummary(925, configuration), Is.False);
+        Assert.That(LogMessageDecider.ShouldHideCommendationForSummary(925, configuration), Is.False);
     }
 }

@@ -68,7 +68,9 @@ public static class LogMessageCatalog
         IsLoaded = templates.Count > 0;
     }
 
-    public static void Load(IDataManager dataManager, IPluginLog log)
+    public static void Load(IDataManager dataManager, IPluginLog log) => Load(dataManager.GetExcelSheet<LogMessage>(), log);
+
+    internal static void Load(Lumina.Excel.ExcelSheet<LogMessage> sheet, IPluginLog log)
     {
         WordTokensById.Clear();
         TemplateTokensById.Clear();
@@ -79,7 +81,7 @@ public static class LogMessageCatalog
 
         try
         {
-            foreach (var row in dataManager.GetExcelSheet<LogMessage>())
+            foreach (var row in sheet)
             {
                 LogKindById[row.RowId] = (byte)row.LogKind.RowId;
 

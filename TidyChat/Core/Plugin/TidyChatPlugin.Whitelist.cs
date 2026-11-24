@@ -92,7 +92,7 @@ public sealed partial class TidyChatPlugin
 
         return messageText.Contains(entry.FirstName, StringComparison.Ordinal);
     }
-    private bool CustomFilterMatches(SeString sender, SeString message, PlayerName entry, ChatType chatType,
+    internal static bool CustomFilterMatches(SeString sender, SeString message, PlayerName entry, ChatType chatType,
         string rawTextValue, string extractedTextValue, string normalizedText)
     {
         if (string.IsNullOrWhiteSpace(entry.FirstName))
@@ -207,107 +207,6 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private bool TryApplyLogMessageTextCustomFilters(ILogMessage message)
-    {
-        if (Configuration.Whitelist.Count == 0)
-        {
-            return false;
-        }
-
-        if (!LogMessageHelper.TryExtractText(message, out var extractedTextValue))
-        {
-            return false;
-        }
-
-        if (string.IsNullOrWhiteSpace(extractedTextValue))
-        {
-            return false;
-        }
-
-        var rawTextValue = extractedTextValue;
-        var normalizedText = extractedTextValue.ToLower(CultureInfo.CurrentCulture);
-        if (Configuration.PlayerName != "")
-        {
-            normalizedText = NormalizeInput.ReplaceName(normalizedText, Configuration);
-        }
-
-        var chatType = LogMessageCatalog.GetChatTypeForId(message.LogMessageId) ?? ChatType.System;
-
-        // Allow before Block, matching ApplyWhitelist on the chat path
-        foreach (var entry in Configuration.Whitelist)
-        {
-            if (entry.IsLogMessageId || !entry.AllowMessage)
-            {
-                continue;
-            }
-
-            if (!CustomFilterMatchesLogMessageText(entry, chatType, rawTextValue, extractedTextValue, normalizedText))
-            {
-                continue;
-            }
-
-            try
-            {
-                RememberLogMessageChatMatchTexts(_allowedByLogMessage, extractedTextValue);
-                RememberCustomFilterLogMessageAllow(message.LogMessageId);
-            }
-            catch
-            { }
-
-            EmitDebugXllog(
-                $"[LogMessage] ALLOWED by custom filter \"{entry.FirstName}\" (ID: {message.LogMessageId})");
-
-            return true;
-        }
-
-        foreach (var entry in Configuration.Whitelist)
-        {
-            if (entry.IsLogMessageId || entry.AllowMessage)
-            {
-                continue;
-            }
-
-            if (!CustomFilterMatchesLogMessageText(entry, chatType, rawTextValue, extractedTextValue, normalizedText))
-            {
-                continue;
-            }
-
-            EmitBlockedXllog(
-                $"[LogMessage] BLOCKED by custom filter \"{entry.FirstName}\" (ID: {message.LogMessageId})");
-            try
-            {
-                RememberLogMessageChatMatchTexts(_blockedByLogMessage, extractedTextValue, _logMessageBlockRuleByText,
-                    $"CustomFilter ({entry.FirstName})");
-            }
-            catch
-            { }
-
-            RememberLogMessageBlock(message.LogMessageId);
-            if (Configuration.EnableDebugMode)
-            {
-                return true;
-            }
-
-            message.PreventOriginal();
-            Interlocked.Increment(ref _sessionBlockedMessages);
-            return true;
-        }
-
-        return false;
-    }
-
-    // hook text can differ from the printed line ("you have gone offline"), so let a text Allow filter decide on chat (#133)
-    private bool ShouldDeferBlockToChatAllowFilter(ILogMessage message)
-    {
-        if (message.ParameterCount == 0 || Configuration.Whitelist.Count == 0)
-        {
-            return false;
-        }
-
-        var chatType = LogMessageCatalog.GetChatTypeForId(message.LogMessageId) ?? ChatType.System;
-        return HasTextAllowCustomFilterFor(Configuration.Whitelist, chatType);
-    }
-
     internal static bool HasTextAllowCustomFilterFor(IEnumerable<PlayerName> whitelist, ChatType chatType) =>
         whitelist.Any(entry =>
             entry.AllowMessage &&
@@ -315,7 +214,7 @@ public sealed partial class TidyChatPlugin
             !string.IsNullOrWhiteSpace(entry.FirstName) &&
             Flags.CheckFlags(entry.WhitelistedChannels, chatType));
 
-    private bool CustomFilterMatchesLogMessageText(PlayerName entry, ChatType chatType, string rawTextValue,
+    internal static bool CustomFilterMatchesLogMessageText(PlayerName entry, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText)
     {
         var empty = new SeString();

@@ -8,6 +8,7 @@ global using System.Collections.Generic;
 global using System.Globalization;
 global using System.Linq;
 global using TidyChat.Data;
+global using TidyChat.Pipeline;
 global using TidyChat.Localization.Resources;
 global using TidyChat.Settings;
 global using TidyChat.Settings.UI;

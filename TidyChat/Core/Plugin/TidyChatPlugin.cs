@@ -15,28 +15,18 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     private const string SettingsCommand = TidyStrings.SettingsCommand;
     private const string ShorthandCommand = TidyStrings.ShorthandCommand;
 
-    private const int MaxLogMessageSetSize = 1000;
     private const int MaxSetPlayerNameRetries = 10;
     private const int SetPlayerNameRetrySeconds = 5;
     private const int ServerAnnouncementLoginGraceSeconds = 20;
     private const string EchoPassthroughRuleName = "Echo passthrough";
 
-    private readonly HashSet<string> _allowedByLogMessage = new(StringComparer.OrdinalIgnoreCase);
-
-    private readonly HashSet<string> _blockedByLogMessage = new(StringComparer.OrdinalIgnoreCase);
-
-    private readonly Dictionary<string, string> _logMessageBlockRuleByText =
-        new(StringComparer.OrdinalIgnoreCase);
+    private readonly LogMessageChatSync _logSync = new();
 
     private readonly Queue<(string Message, long ExpiresAtTicks)> _chatHistory = new();
     private readonly Lock _chatHistoryLock = new();
 
     private readonly HashSet<uint> _loggedUnmatchedLogMessageIds = [];
-    private readonly Lock _logMessageLock = new();
 
-    private readonly PendingLogMessageIds _pendingAllowedLogMessageIds = new();
-    private readonly PendingLogMessageIds _pendingBlockedLogMessageIds = new();
-    private readonly PendingLogMessageIds _pendingCustomFilterLogMessageIds = new();
     private readonly WindowSystem _windowSystem = new("TidyChat");
 
     private byte _lastTerritoryExclusiveType;
@@ -59,8 +49,8 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     [PluginService] public static IFramework Framework { get; set; } = null!;
     private static IDtrBarEntry? DtrEntry { get; set; }
 
-    public static IReadOnlyList<TomestoneInfo> Tomestones { get; private set; } = [];
-    public static IReadOnlyList<TomestoneInfo> TribalCurrencies { get; private set; } = [];
+    public static IReadOnlyList<TomestoneInfo> Tomestones { get; internal set; } = [];
+    public static IReadOnlyList<TomestoneInfo> TribalCurrencies { get; internal set; } = [];
 
     public static IReadOnlySet<string> FishingFlavorMessages { get; private set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 

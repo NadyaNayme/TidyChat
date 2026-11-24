@@ -9,7 +9,15 @@ public static class ItemMarkerCatalog
 
     public static bool IsLoaded { get; private set; }
 
-    public static void Load(IDataManager dataManager, IPluginLog log)
+    internal static void ResetForTests()
+    {
+        MarkersByItemId.Clear();
+        IsLoaded = false;
+    }
+
+    public static void Load(IDataManager dataManager, IPluginLog log) => Load(dataManager.GetExcelSheet<Item>(), log);
+
+    internal static void Load(Lumina.Excel.ExcelSheet<Item> sheet, IPluginLog log)
     {
         MarkersByItemId.Clear();
         IsLoaded = false;
@@ -17,7 +25,7 @@ public static class ItemMarkerCatalog
         try
         {
             var tracked = new HashSet<uint>(Items.AllTracked);
-            foreach (var row in dataManager.GetExcelSheet<Item>())
+            foreach (var row in sheet)
             {
                 if (!tracked.Contains(row.RowId))
                 {
