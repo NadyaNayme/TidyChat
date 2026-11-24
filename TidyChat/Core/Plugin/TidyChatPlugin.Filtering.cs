@@ -295,11 +295,8 @@ public sealed partial class TidyChatPlugin
             Configuration.ShowOthersLootRoll && Configuration.ShowOnlyPartyMemberRolls &&
             PartyNames() is { Count: > 0 } party)
         {
-            var isPlayerMessage = normalizedText.StartsWith("you ", StringComparison.Ordinal);
-            var isPartyMember = isPlayerMessage || party.Any(name =>
-                normalizedText.StartsWith(name.ToLower(CultureInfo.InvariantCulture) + " ",
-                    StringComparison.Ordinal));
-            if (!isPartyMember)
+            if (!normalizedText.StartsWith("you ", StringComparison.Ordinal) &&
+                !LootFilterHelper.StartsWithPartyMember(normalizedText, party))
             {
                 TrackMatchedRule(rulesMatched, "OnlyPartyMemberLootRolls");
                 isHandled = true;

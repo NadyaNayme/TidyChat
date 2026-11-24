@@ -27,6 +27,22 @@ internal static class LootFilterHelper
         configuration.ShowOthersCastLot && logMessageId == 5180 &&
         L10N.Get(ChatStrings.OthersCastLot).IsMatch(normalizedText);
 
+    // chat writes names in the player's display style ("Erin Foo", "Erin F.", "E. Foo", "E. F.") and glues a cross-world home world on
+    public static bool StartsWithPartyMember(string normalizedText, IEnumerable<string> partyNames) =>
+        partyNames.Any(name => NameForms(name.ToLower(CultureInfo.InvariantCulture))
+            .Any(form => normalizedText.StartsWith(form, StringComparison.Ordinal)));
+
+    private static IEnumerable<string> NameForms(string name)
+    {
+        yield return name;
+        if (name.Split(' ') is [{ Length: > 0 } first, { Length: > 0 } last])
+        {
+            yield return $"{first} {last[0]}.";
+            yield return $"{first[0]}. {last}";
+            yield return $"{first[0]}. {last[0]}.";
+        }
+    }
+
     public static bool ShouldDeferSelfLootRollOrCastLotRule(string normalizedText, LocalizedFilterRule rule) =>
         rule.Name is "ShowLootRoll" or "ShowCastLot" &&
         normalizedText.Length > 0 &&

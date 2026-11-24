@@ -207,13 +207,6 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    internal static bool HasTextAllowCustomFilterFor(IEnumerable<PlayerName> whitelist, ChatType chatType) =>
-        whitelist.Any(entry =>
-            entry.AllowMessage &&
-            !entry.IsLogMessageId &&
-            !string.IsNullOrWhiteSpace(entry.FirstName) &&
-            Flags.CheckFlags(entry.WhitelistedChannels, chatType));
-
     internal static bool CustomFilterMatchesLogMessageText(PlayerName entry, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText)
     {

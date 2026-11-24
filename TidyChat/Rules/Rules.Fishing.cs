@@ -178,8 +178,7 @@ public static partial class Rules
             Setting = c => c.ShowCurrentFishingHole,
             LogMessageIds = [1110],
             Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -190,8 +189,7 @@ public static partial class Rules
             LogMessageIds = [1110],
             RegexChecks = [ChatStrings.CurrentFishingHoleRegex],
             Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {

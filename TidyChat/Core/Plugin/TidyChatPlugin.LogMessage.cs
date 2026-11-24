@@ -1,4 +1,3 @@
-using System.Threading;
 namespace TidyChat;
 
 public sealed partial class TidyChatPlugin
@@ -28,12 +27,13 @@ public sealed partial class TidyChatPlugin
         var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
         CaptureLogMessageVerdict(verdict);
         var id = message.LogMessageId;
+        // the hook never hides a line itself: the chat side does, so sounds and flytext survive and custom Allow filters get the last word
         RememberLogMessageVerdict(id, text, verdict);
+
         switch (verdict)
         {
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
                 EmitBlockedXllog($"[LogMessage] BLOCKED by custom filter \"{verdict.Rule}\" (ID: {id})");
-                PreventLogMessage(message);
                 break;
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
                 EmitDebugXllog($"[LogMessage] ALLOWED by custom filter \"{verdict.Rule}\" (ID: {id})");
@@ -43,10 +43,9 @@ public sealed partial class TidyChatPlugin
                 {
                     EmitBlockedXllog($"[LogMessage] BLOCKED by allied society currency hide (ID: {id})");
                 }
-                PreventLogMessage(message);
                 break;
             case { Action: VerdictAction.Block }:
-                ApplyLogMessageBlock(message, verdict);
+                EmitBlockedXllog(FormatLogMessageDecision("BLOCKED", verdict.Rule, id, verdict.Detail));
                 if (verdict.Source is VerdictSource.Rule && !string.IsNullOrEmpty(text))
                 {
                     PrintBetterNoviceNetworkMessage(id);
@@ -70,60 +69,21 @@ public sealed partial class TidyChatPlugin
         switch (verdict)
         {
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
-                if (text is not null)
-                {
-                    _logSync.RememberBlockText(text, $"CustomFilter ({verdict.Rule})", Configuration);
-                }
-                _logSync.RememberBlock(id);
+                _logSync.RememberBlock(id, text, $"CustomFilter ({verdict.Rule})", Configuration, fromRules: false);
                 break;
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
-                if (text is not null)
-                {
-                    _logSync.RememberAllowText(text, Configuration);
-                }
-                _logSync.RememberCustomFilterAllow(id);
+                _logSync.RememberAllow(id, text, customFilter: true, Configuration);
                 break;
             case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
-                if (text is not null)
-                {
-                    _logSync.RememberBlockText(text, verdict.Rule, Configuration);
-                }
+                _logSync.RememberBlock(id, text, verdict.Rule, Configuration, fromRules: false);
                 break;
             case { Action: VerdictAction.Block }:
-                if (text is not null)
-                {
-                    _logSync.RememberBlockText(text, verdict.Rule, Configuration);
-                }
-                _logSync.RememberBlock(id);
+                _logSync.RememberBlock(id, text, verdict.Rule, Configuration);
                 break;
             case { Action: VerdictAction.Allow }:
-                if (text is not null)
-                {
-                    _logSync.RememberAllowText(text, Configuration);
-                }
-                _logSync.RememberAllow(id);
+                _logSync.RememberAllow(id, text, customFilter: false, Configuration);
                 break;
         }
-    }
-
-    private void ApplyLogMessageBlock(ILogMessage message, LogMessageVerdict verdict)
-    {
-        EmitBlockedXllog(FormatLogMessageDecision("BLOCKED", verdict.Rule, message.LogMessageId, verdict.Detail));
-        if (!verdict.Soft)
-        {
-            PreventLogMessage(message);
-        }
-    }
-
-    private void PreventLogMessage(ILogMessage message)
-    {
-        if (Configuration.EnableDebugMode)
-        {
-            return;
-        }
-
-        message.PreventOriginal();
-        Interlocked.Increment(ref _sessionBlockedMessages);
     }
 
     private void PrintBetterNoviceNetworkMessage(uint logMessageId)

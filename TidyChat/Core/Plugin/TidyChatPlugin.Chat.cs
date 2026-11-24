@@ -46,7 +46,8 @@ public sealed partial class TidyChatPlugin
             : new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
         if (logSync.Effect == LogMessageChatEffect.PreserveHidden)
         {
-            if (ChannelFilterPolicy.IsCombatLogChannel(chatType) || chatType is ChatType.Echo ||
+            // hook decisions apply on combat channels too (buff gain 603, aetheryte ticket 503/535); only chat-side rules skip them
+            if (chatType is ChatType.Echo ||
                 IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText))
             {

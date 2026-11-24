@@ -69,4 +69,17 @@ public class PartyLootFilterTests
 
         Assert.That(LootFilterHelper.ShouldDeferGenericObtainShowRule(text, rule), Is.True);
     }
+
+    [TestCase("erin foo rolls greed on the cuirass. 59!")]
+    [TestCase("erin f. rolls greed on the cuirass. 59!")]
+    [TestCase("e. foo rolls greed on the cuirass. 59!")]
+    [TestCase("e. f. casts her lot for the cuirass.")]
+    [TestCase("e. f.jenova casts her lot for the cuirass.")]
+    public void Party_member_matches_in_every_name_display_style(string text) =>
+        Assert.That(LootFilterHelper.StartsWithPartyMember(text, ["Erin Foo"]), Is.True);
+
+    [Test]
+    public void Non_member_with_other_initials_is_not_a_party_member() =>
+        Assert.That(LootFilterHelper.StartsWithPartyMember("y. w.leviathan casts his lot for the cuirass.", ["Erin Foo"]),
+            Is.False);
 }

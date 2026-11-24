@@ -43,7 +43,6 @@ public class LocalizedFilterRule
     public bool PreferLogMessageCatalog { get; set; }
 
     // hide in chat only, no PreventOriginal, so other plugins (and SFX) still see the event
-    public bool SoftHideLogMessage { get; set; }
 
     public ObtainMarker ObtainMarker { get; init; }
 

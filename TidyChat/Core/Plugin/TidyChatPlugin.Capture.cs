@@ -55,6 +55,14 @@ public sealed partial class TidyChatPlugin
         }
 
         _captureConfig = string.Empty;
+        _logSync.Expired = (id, blocked, text) => WriteCapture(new
+        {
+            k = "unclaimed",
+            f = Framework.LastUpdateUTC.Ticks,
+            id,
+            blocked,
+            text = text is null ? null : ScrubCaptureText(text)
+        });
         CaptureConfigIfChanged();
         PrintCommandFeedback($"Capture started: {_capturePath}");
     }
@@ -90,6 +98,7 @@ public sealed partial class TidyChatPlugin
             return;
         }
 
+        _logSync.Expired = null;
         _captureWriter.Dispose();
         _captureWriter = null;
         // names learned later in the session still need scrubbing from earlier lines
@@ -151,8 +160,7 @@ public sealed partial class TidyChatPlugin
                 {
                     action = v.Action.ToString(),
                     source = v.Source.ToString(),
-                    rule = v.Rule is null ? null : ScrubCaptureText(v.Rule),
-                    soft = v.Soft
+                    rule = v.Rule is null ? null : ScrubCaptureText(v.Rule)
                 }
                 : null
         });

@@ -1,3 +1,4 @@
+using ChatTwo.Code;
 using Dalamud.Game;
 using Dalamud.Game.Chat;
 using Dalamud.Game.Text;
@@ -110,9 +111,9 @@ public class CorpusReplayTests
                 var id = (uint)row["id"]!;
                 var text = (string?)row["text"];
                 var verdict = LogMessageDecider.Decide(id, row["p"]!.AsArray().Count, text, config);
-                var prevented = verdict is { Action: VerdictAction.Block, Soft: false };
                 checkedRows++;
-                if (prevented != (bool)row["prevented"]!)
+                // older captures hard-blocked on the hook: every line they prevented must still be a block
+                if ((bool)row["prevented"]! && verdict.Action is not VerdictAction.Block)
                 {
                     diffs.Add($"{Path.GetFileName(path)} id={id} recorded={(bool)row["prevented"]!} new={verdict} text={text}");
                 }
@@ -120,8 +121,7 @@ public class CorpusReplayTests
                 else if (row["verdict"] is JsonObject recorded &&
                          ((string)recorded["action"]! != verdict.Action.ToString() ||
                           (string)recorded["source"]! != verdict.Source.ToString() ||
-                          (string?)recorded["rule"] != verdict.Rule ||
-                          (bool)recorded["soft"]! != verdict.Soft))
+                          (string?)recorded["rule"] != verdict.Rule))
                 {
                     diffs.Add($"{Path.GetFileName(path)} id={id} recorded={recorded.ToJsonString()} new={verdict} text={text}");
                 }
@@ -213,16 +213,24 @@ public class CorpusReplayTests
             foreach (var path in CorpusFiles())
             {
                 var file = Path.GetFileName(path);
+                var current = 0;
                 ReplayChat(path, tweak,
                     (_, line, message) => writer.WriteLine(
                         $"{file}:{line} chat hidden={message.IsHandled} out={message.Message.TextValue}"),
-                    (_, line, verdict) => writer.WriteLine($"{file}:{line} lm {verdict}"));
+                    (_, line, verdict) =>
+                    {
+                        current = line;
+                        writer.WriteLine($"{file}:{line} lm {verdict}");
+                    },
+                    (id, blocked, text) => writer.WriteLine(
+                        $"{file}:{current} unclaimed id={id} blocked={blocked} text={text?.ReplaceLineEndings(" ")}"));
             }
         }
     }
 
     private static void ReplayChat(string path, Action<Configuration>? tweak,
-        Action<JsonObject, int, FakeChatMessage> onChat, Action<JsonObject, int, LogMessageVerdict>? onLogMessage = null)
+        Action<JsonObject, int, FakeChatMessage> onChat, Action<JsonObject, int, LogMessageVerdict>? onLogMessage = null,
+        Action<uint?, bool, string?>? onUnclaimed = null)
     {
         long frameMs = 0;
         Clock.NowMs = () => frameMs;
@@ -243,6 +251,7 @@ public class CorpusReplayTests
                     PartyNames = () => party,
                     RewriteInstanceMessage = static (message, _) => message
                 };
+                plugin._logSync.Expired = onUnclaimed;
                 var config = row["config"].Deserialize<Configuration>(CaptureJson)!;
                 tweak?.Invoke(config);
                 plugin.Configuration = config;
@@ -257,7 +266,8 @@ public class CorpusReplayTests
                 party = row["names"].Deserialize<List<string>>()!;
                 continue;
             }
-            if (plugin is null || !plugin.Configuration.Enabled || (bool)row["handledBefore"]!)
+            if (kind is not ("lm" or "chat") || plugin is null || !plugin.Configuration.Enabled ||
+                (bool)row["handledBefore"]!)
             {
                 continue;
             }
@@ -267,7 +277,11 @@ public class CorpusReplayTests
                 var id = (uint)row["id"]!;
                 var lmText = (string?)row["text"];
                 var verdict = LogMessageDecider.Decide(id, row["p"]!.AsArray().Count, lmText, plugin.Configuration);
-                plugin.RememberLogMessageVerdict(id, lmText, verdict);
+                // older captures hard-blocked this line, so no chat line follows to claim the verdict
+                if (!(bool)row["prevented"]!)
+                {
+                    plugin.RememberLogMessageVerdict(id, lmText, verdict);
+                }
                 onLogMessage?.Invoke(row, lineNumber, verdict);
                 continue;
             }
@@ -286,9 +300,10 @@ public class CorpusReplayTests
                 Sender = sender.Length > 0 ? new SeString(new TextPayload(sender)) : new SeString(),
                 Message = new SeString(new TextPayload(text))
             };
+            var extracted = (string?)row["extracted"] ?? text;
             plugin._serverAnnouncementLoginGraceEnd =
                 (bool?)row["loginWindow"] == true ? DateTime.MaxValue : DateTime.MinValue;
-            plugin.HandleChat(message, text, (string?)row["extracted"] ?? text);
+            plugin.HandleChat(message, text, extracted);
             onChat(row, lineNumber, message);
         }
     }

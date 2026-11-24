@@ -23,8 +23,7 @@ public readonly record struct LogMessageVerdict(
     VerdictAction Action,
     VerdictSource Source,
     string? Rule = null,
-    string? Detail = null,
-    bool Soft = false);
+    string? Detail = null);
 
 internal static class LogMessageDecider
 {
@@ -48,7 +47,7 @@ internal static class LogMessageDecider
 
         if (ShouldHideCommendationForSummary(logMessageId, config))
         {
-            return Block(logMessageId, parameterCount, config, nameof(Configuration.BetterCommendationMessage));
+            return Block(nameof(Configuration.BetterCommendationMessage));
         }
 
         var normalized = text?.ToLower(CultureInfo.CurrentCulture) is { Length: > 0 } lowered ? lowered : null;
@@ -58,7 +57,7 @@ internal static class LogMessageDecider
         {
             return tomestoneAllow
                 ? Allow(tomestoneRule)
-                : Block(logMessageId, parameterCount, config, tomestoneRule);
+                : Block(tomestoneRule);
         }
 
         if (!Rules.LogMessageIdToRules.TryGetValue(logMessageId, out var matchingRules))
@@ -71,11 +70,11 @@ internal static class LogMessageDecider
             if (TryResolveLogMessageAllow(logMessageId, string.Empty, matchingRules, config,
                     out var idOnlyAllow, out var idOnlyRule, out var idOnlyDetail) && !idOnlyAllow)
             {
-                return Block(logMessageId, parameterCount, config, idOnlyRule, idOnlyDetail);
+                return Block(idOnlyRule, idOnlyDetail);
             }
 
             return ShouldDefaultBlockDedicatedShowLogMessage(logMessageId, matchingRules, config)
-                ? Block(logMessageId, parameterCount, config, "Show rule off (ID-only)", source: VerdictSource.DefaultBlock)
+                ? Block("Show rule off (ID-only)", source: VerdictSource.DefaultBlock)
                 : default;
         }
 
@@ -83,28 +82,21 @@ internal static class LogMessageDecider
                 out var shouldAllow, out var decidingRule, out var decidingDetail))
         {
             return ShouldDefaultBlockDedicatedShowLogMessage(logMessageId, matchingRules, config)
-                ? Block(logMessageId, parameterCount, config, matchingRules[0].Name, source: VerdictSource.DefaultBlock)
+                ? Block(matchingRules[0].Name, source: VerdictSource.DefaultBlock)
                 : default;
         }
 
         return shouldAllow
             ? HiddenCurrency(normalized, config) ?? Allow(decidingRule, decidingDetail)
-            : Block(logMessageId, parameterCount, config, decidingRule, decidingDetail);
+            : Block(decidingRule, decidingDetail);
     }
 
     private static LogMessageVerdict Allow(string? rule, string? detail = null) =>
         new(VerdictAction.Allow, VerdictSource.Rule, rule, detail);
 
-    private static LogMessageVerdict Block(uint logMessageId, int parameterCount, Configuration config,
-        string? rule, string? detail = null, VerdictSource source = VerdictSource.Rule) =>
-        new(VerdictAction.Block, source, rule, detail,
-            RuleUsesSoftLogMessageHide(rule) || DefersBlockToChatAllowFilter(logMessageId, parameterCount, config));
-
-    // hook text can differ from the printed line ("you have gone offline"), so let a text Allow filter decide on chat (#133)
-    private static bool DefersBlockToChatAllowFilter(uint logMessageId, int parameterCount, Configuration config) =>
-        parameterCount != 0 && config.Whitelist.Count != 0 &&
-        TidyChatPlugin.HasTextAllowCustomFilterFor(config.Whitelist,
-            LogMessageCatalog.GetChatTypeForId(logMessageId) ?? ChatType.System);
+    private static LogMessageVerdict Block(string? rule, string? detail = null,
+        VerdictSource source = VerdictSource.Rule) =>
+        new(VerdictAction.Block, source, rule, detail);
 
     private static LogMessageVerdict? HiddenCurrency(string? normalized, Configuration config)
     {
@@ -262,12 +254,6 @@ internal static class LogMessageDecider
     internal static bool ShouldHideCommendationForSummary(uint logMessageId, Configuration configuration) =>
         configuration.BetterCommendationMessage &&
         logMessageId == LogMessageHelper.PlayerCommendationLogMessageId;
-
-    internal static readonly HashSet<string> SoftHideRuleNames =
-        Rules.AllRules.Where(rule => rule.SoftHideLogMessage).Select(rule => rule.Name).ToHashSet(StringComparer.Ordinal);
-
-    internal static bool RuleUsesSoftLogMessageHide(string? decidingRuleName) =>
-        !string.IsNullOrEmpty(decidingRuleName) && SoftHideRuleNames.Contains(decidingRuleName);
 
     internal static bool HasDedicatedShowRuleForLogMessageId(uint logMessageId,
         IReadOnlyList<LocalizedFilterRule> matchingRules)

@@ -70,24 +70,6 @@ public class LogMessageDeciderTests
     }
 
     [Test]
-    public void Built_in_block_with_parameters_waits_for_a_text_allow_filter_on_chat()
-    {
-        // #133: the hook text can differ from the printed line, so a text Allow filter gets to decide there
-        var config = new Configuration
-        {
-            BetterCommendationMessage = true,
-            Whitelist = [new() { FirstName = "something else", AllowMessage = true }]
-        };
-
-        var withParameters = LogMessageDecider.Decide(Commendation, 1, CommendationText, config);
-        var withoutParameters = LogMessageDecider.Decide(Commendation, 0, CommendationText, config);
-
-        Assert.That(withParameters, Is.EqualTo(new LogMessageVerdict(VerdictAction.Block, VerdictSource.Rule,
-            nameof(Configuration.BetterCommendationMessage), Soft: true)));
-        Assert.That(withoutParameters.Soft, Is.False);
-    }
-
-    [Test]
     public void Unformatted_line_without_rules_has_no_verdict()
     {
         Assert.That(LogMessageDecider.Decide(999_999, 0, null, new Configuration()),

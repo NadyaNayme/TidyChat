@@ -52,8 +52,7 @@ public static partial class Rules
             LogMessageIds = [60],
             StringChecks = [ChatStrings.InviteeJoins],
             Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -63,8 +62,7 @@ public static partial class Rules
             Setting = c => c.ShowLeftParty,
             LogMessageIds = [4, 69],
             Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -75,8 +73,7 @@ public static partial class Rules
             LogMessageIds = [4, 69],
             RegexChecks = [ChatStrings.LeftPartyRegex],
             Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -153,8 +150,7 @@ public static partial class Rules
             LogMessageIds = [61],
             StringChecks = [ChatStrings.JoinParty],
             Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -165,8 +161,7 @@ public static partial class Rules
             LogMessageIds = [7444],
             StringChecks = [ChatStrings.CrossWorldPartyFormed],
             Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         }
     ];
 

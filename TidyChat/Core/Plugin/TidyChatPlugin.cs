@@ -20,7 +20,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     private const int ServerAnnouncementLoginGraceSeconds = 20;
     private const string EchoPassthroughRuleName = "Echo passthrough";
 
-    private readonly LogMessageChatSync _logSync = new(() => Clock.NowMs());
+    internal readonly LogMessageChatSync _logSync = new(() => Clock.NowMs());
 
     private readonly Queue<(string Message, long ExpiresAtTicks)> _chatHistory = new();
     private readonly Lock _chatHistoryLock = new();

@@ -29,25 +29,4 @@ public class PartyMemberOfflineTests
         Assert.That(rules, Is.Not.Empty);
         Assert.That(rules.All(r => r.Channel == ChatType.FreeCompanyLoginLogout), Is.True);
     }
-
-    [Test]
-    public void Text_allow_filter_on_matching_channel_defers_log_message_blocks()
-    {
-        PlayerName[] whitelist = [new() { FirstName = "has gone offline.", AllowMessage = true }];
-
-        Assert.That(TidyChatPlugin.HasTextAllowCustomFilterFor(whitelist, ChatType.System), Is.True);
-        Assert.That(TidyChatPlugin.HasTextAllowCustomFilterFor(whitelist, ChatType.Crafting), Is.False);
-    }
-
-    [Test]
-    public void Block_and_log_message_id_filters_do_not_defer()
-    {
-        PlayerName[] whitelist =
-        [
-            new() { FirstName = "has gone offline.", AllowMessage = false },
-            new() { FirstName = "#84", AllowMessage = true }
-        ];
-
-        Assert.That(TidyChatPlugin.HasTextAllowCustomFilterFor(whitelist, ChatType.System), Is.False);
-    }
 }

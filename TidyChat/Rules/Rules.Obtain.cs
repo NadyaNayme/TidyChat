@@ -25,8 +25,7 @@ public static partial class Rules
             LogMessageIds = [1232],
             StringChecks = [ChatStrings.QuestItemObtain],
             Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
-            SoftHideLogMessage = true
+            PreferLogMessageCatalog = true
         },
         new()
         {
