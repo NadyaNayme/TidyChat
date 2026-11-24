@@ -8,7 +8,7 @@ public sealed partial class TidyChatPlugin
     private long _systemFilterPausedUntil;
 
     private bool SystemFilterActive =>
-        Configuration.FilterSystemMessages && Environment.TickCount64 >= _systemFilterPausedUntil;
+        Configuration.FilterSystemMessages && Clock.NowMs() >= _systemFilterPausedUntil;
 
     private bool HandleTemporaryFilterDisables(ChatType chatType, string normalizedText)
     {
@@ -21,7 +21,7 @@ public sealed partial class TidyChatPlugin
             (TextMatchHelper.MatchesAllTokens(normalizedText, ChatStrings.JoinParty) &&
              Configuration is { ShowJoinParty: true, ShowPartyInformation: true }))
         {
-            _systemFilterPausedUntil = Environment.TickCount64 + SystemFilterPauseMs;
+            _systemFilterPausedUntil = Clock.NowMs() + SystemFilterPauseMs;
             return true;
         }
 
@@ -67,11 +67,7 @@ public sealed partial class TidyChatPlugin
         if (Configuration.BetterInstanceMessage && chatType is ChatType.System &&
             LogMessageCatalog.MatchesWithFallback(1350, normalizedText, ChatStrings.InstancedArea))
         {
-            message.Message = Better.Instances(message.Message, Configuration);
-            if (Configuration.InstanceInDtrBar)
-            {
-                InstanceDtrBarUpdate(Configuration);
-            }
+            message.Message = RewriteInstanceMessage(message.Message, Configuration);
             return false;
         }
 

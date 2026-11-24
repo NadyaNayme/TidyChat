@@ -782,7 +782,7 @@ namespace TidyChat.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show All other crafting (catch-all).
+        ///   Looks up a localized string similar to Show other crafting steps.
         /// </summary>
         internal static string CraftingTab_ShowAllOtherCrafting {
             get {
@@ -2782,7 +2782,7 @@ namespace TidyChat.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show All other gathering (catch-all).
+        ///   Looks up a localized string similar to Show other gathering lines.
         /// </summary>
         internal static string GatheringTab_ShowAllOtherGathering {
             get {
@@ -5069,7 +5069,7 @@ namespace TidyChat.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Catch-all.
+        ///   Looks up a localized string similar to Other.
         /// </summary>
         internal static string SystemTab_CatchAllDropdownHeader {
             get {

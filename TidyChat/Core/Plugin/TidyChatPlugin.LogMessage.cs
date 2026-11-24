@@ -28,30 +28,17 @@ public sealed partial class TidyChatPlugin
         var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
         CaptureLogMessageVerdict(verdict);
         var id = message.LogMessageId;
+        RememberLogMessageVerdict(id, text, verdict);
         switch (verdict)
         {
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
-                if (text is not null)
-                {
-                    _logSync.RememberBlockText(text, $"CustomFilter ({verdict.Rule})", Configuration);
-                }
-                _logSync.RememberBlock(id);
                 EmitBlockedXllog($"[LogMessage] BLOCKED by custom filter \"{verdict.Rule}\" (ID: {id})");
                 PreventLogMessage(message);
                 break;
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
-                if (text is not null)
-                {
-                    _logSync.RememberAllowText(text, Configuration);
-                }
-                _logSync.RememberCustomFilterAllow(id);
                 EmitDebugXllog($"[LogMessage] ALLOWED by custom filter \"{verdict.Rule}\" (ID: {id})");
                 break;
             case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
-                if (text is not null)
-                {
-                    _logSync.RememberBlockText(text, verdict.Rule, Configuration);
-                }
                 if (verdict.Source is VerdictSource.HiddenTribalCurrency)
                 {
                     EmitBlockedXllog($"[LogMessage] BLOCKED by allied society currency hide (ID: {id})");
@@ -59,18 +46,13 @@ public sealed partial class TidyChatPlugin
                 PreventLogMessage(message);
                 break;
             case { Action: VerdictAction.Block }:
-                ApplyLogMessageBlock(message, text, verdict);
+                ApplyLogMessageBlock(message, verdict);
                 if (verdict.Source is VerdictSource.Rule && !string.IsNullOrEmpty(text))
                 {
                     PrintBetterNoviceNetworkMessage(id);
                 }
                 break;
             case { Action: VerdictAction.Allow }:
-                if (text is not null)
-                {
-                    _logSync.RememberAllowText(text, Configuration);
-                }
-                _logSync.RememberAllow(id);
                 EmitDebugXllog(FormatLogMessageDecision("ALLOWED", verdict.Rule, id, verdict.Detail));
                 break;
             case { Source: VerdictSource.NoRules } when Configuration.EnableDebugMode &&
@@ -82,14 +64,50 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private void ApplyLogMessageBlock(ILogMessage message, string? text, LogMessageVerdict verdict)
+    // the corpus replay calls this for recorded hook rows, so it must stay free of game side effects
+    internal void RememberLogMessageVerdict(uint id, string? text, LogMessageVerdict verdict)
     {
-        if (text is not null)
+        switch (verdict)
         {
-            _logSync.RememberBlockText(text, verdict.Rule, Configuration);
+            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
+                if (text is not null)
+                {
+                    _logSync.RememberBlockText(text, $"CustomFilter ({verdict.Rule})", Configuration);
+                }
+                _logSync.RememberBlock(id);
+                break;
+            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
+                if (text is not null)
+                {
+                    _logSync.RememberAllowText(text, Configuration);
+                }
+                _logSync.RememberCustomFilterAllow(id);
+                break;
+            case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
+                if (text is not null)
+                {
+                    _logSync.RememberBlockText(text, verdict.Rule, Configuration);
+                }
+                break;
+            case { Action: VerdictAction.Block }:
+                if (text is not null)
+                {
+                    _logSync.RememberBlockText(text, verdict.Rule, Configuration);
+                }
+                _logSync.RememberBlock(id);
+                break;
+            case { Action: VerdictAction.Allow }:
+                if (text is not null)
+                {
+                    _logSync.RememberAllowText(text, Configuration);
+                }
+                _logSync.RememberAllow(id);
+                break;
         }
+    }
 
-        _logSync.RememberBlock(message.LogMessageId);
+    private void ApplyLogMessageBlock(ILogMessage message, LogMessageVerdict verdict)
+    {
         EmitBlockedXllog(FormatLogMessageDecision("BLOCKED", verdict.Rule, message.LogMessageId, verdict.Detail));
         if (!verdict.Soft)
         {

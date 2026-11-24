@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 namespace TidyChat;
 
-// shortcut: dev-only replay-corpus capture for the pipeline rework, delete once the step-4b chat replay runs on v2 captures without needing another re-capture
+// shortcut: dev-only replay-corpus capture for the pipeline rework, delete once step 5 passes both replays and no new content needs recording
 public sealed partial class TidyChatPlugin
 {
     private const string CaptureSelfName = "Self Player";

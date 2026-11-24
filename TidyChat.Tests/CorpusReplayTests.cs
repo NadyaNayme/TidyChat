@@ -1,7 +1,12 @@
 using Dalamud.Game;
+using Dalamud.Game.Chat;
+using Dalamud.Game.Text;
+using Dalamud.Game.Text.SeStringHandling;
+using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Plugin.Services;
 using Lumina;
 using Lumina.Excel.Sheets;
+using Lumina.Text.ReadOnly;
 using NUnit.Framework;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -10,6 +15,7 @@ using System.Text.Json.Nodes;
 using TidyChat.Data;
 using TidyChat.Pipeline;
 using TidyChat.Settings;
+using TidyChat.Utility;
 namespace TidyChat.Tests;
 
 // replays the local, git-excluded capture corpus against the real game data; skips on machines without either
@@ -23,6 +29,8 @@ public class CorpusReplayTests
     private static readonly JsonSerializerOptions CaptureJson = new() { IncludeFields = true };
 
     private ClientLanguage _language;
+    private Func<long> _clock = null!;
+    private Action<string> _clipboard = null!;
     private IPluginLog _log = null!;
 
     [OneTimeSetUp]
@@ -49,6 +57,13 @@ public class CorpusReplayTests
         ItemMarkerCatalog.Load(gameData.GetExcelSheet<Item>()!, log);
         TidyChatPlugin.LoadTomestones(gameData.GetExcelSheet<TomestonesItem>()!);
         TidyChatPlugin.LoadTribalCurrencies(gameData.GetExcelSheet<Item>()!);
+        TidyChatPlugin.LoadFishingFlavorMessages(gameData.GetExcelSheet<FishingSpot>()!,
+            gameData.GetExcelSheet<FishParameter>()!);
+        ServerAnnouncementCatalog.Load(gameData.GetExcelSheet<Lobby>(), gameData.GetExcelSheet<Addon>(),
+            gameData.GetExcelSheet<LogMessage>(), log);
+        _clock = Clock.NowMs;
+        _clipboard = BetterStrings.SetClipboard;
+        BetterStrings.SetClipboard = static _ => { };
     }
 
     [OneTimeTearDown]
@@ -58,6 +73,14 @@ public class CorpusReplayTests
         ItemMarkerCatalog.ResetForTests();
         TidyChatPlugin.Tomestones = [];
         TidyChatPlugin.TribalCurrencies = [];
+        TidyChatPlugin.FishingFlavorMessages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        TreasureDungeonHelper.Reset();
+        EnemyCastLogHelper.Clear();
+        if (_clock is not null)
+        {
+            Clock.NowMs = _clock;
+            BetterStrings.SetClipboard = _clipboard;
+        }
         TidyChatPlugin.Log = _log;
         L10N.Language = _language;
     }
@@ -109,6 +132,181 @@ public class CorpusReplayTests
         Assert.That(checkedRows, Is.GreaterThan(0));
         Assert.That(diffs, Is.Empty,
             $"{diffs.Count} of {checkedRows} LogMessage rows differ:\n{string.Join("\n", diffs.Take(40))}");
+    }
+
+    [Test]
+    public void Chat_handling_matches_recorded_output()
+    {
+        var gated = new List<string>();
+        var report = new List<string>();
+        var checkedRows = 0;
+        foreach (var path in CorpusFiles())
+        {
+            var file = Path.GetFileName(path);
+            int rows = 0, hiddenDiffs = 0, outputDiffs = 0;
+            ReplayChat(path, null, (row, _, message) =>
+            {
+                rows++;
+                checkedRows++;
+                string? diff = null;
+                if (message.IsHandled != (bool)row["hidden"]!)
+                {
+                    hiddenDiffs++;
+                    diff = $"hidden recorded={(bool)row["hidden"]!}";
+                }
+                else if (!message.IsHandled && message.Message.TextValue != (string)row["output"]!)
+                {
+                    outputDiffs++;
+                    diff = $"output recorded=\"{(string)row["output"]!}\" new=\"{message.Message.TextValue}\"";
+                }
+                if (diff is null)
+                {
+                    return;
+                }
+
+                var entry = $"{file} ch={(int)row["ch"]!} {diff} text={(string)row["text"]!}";
+                report.Add(entry);
+                // v1 rows lack the login-window flag and extracted text; only v2 files gate the test
+                if (row["extracted"] is not null)
+                {
+                    gated.Add(entry);
+                }
+            });
+            TestContext.Out.WriteLine($"{file}: {rows} chat rows, {hiddenDiffs} hidden diffs, {outputDiffs} output diffs");
+        }
+
+        foreach (var entry in report)
+        {
+            TestContext.Out.WriteLine(entry);
+        }
+        Assert.That(checkedRows, Is.GreaterThan(0));
+        Assert.That(gated, Is.Empty,
+            $"{gated.Count} v2 chat rows differ:\n{string.Join("\n", gated.Take(40))}");
+    }
+
+    // dev tool for refactors: dumps every outcome under forced settings, diff two runs to prove no behaviour change
+    [Test]
+    [Explicit]
+    public void Dump_outcomes_under_forced_settings()
+    {
+        var dir = Environment.GetEnvironmentVariable("TIDYCHAT_REPLAY_DUMP");
+        if (string.IsNullOrEmpty(dir))
+        {
+            Assert.Ignore("Set TIDYCHAT_REPLAY_DUMP to a folder.");
+        }
+
+        Directory.CreateDirectory(dir);
+        var ruleToggles = typeof(Configuration).GetProperties()
+            .Where(p => p.PropertyType == typeof(bool) && p.CanWrite &&
+                        (p.Name.StartsWith("Show", StringComparison.Ordinal) ||
+                         p.Name.StartsWith("Hide", StringComparison.Ordinal)))
+            .ToList();
+        (string Name, Action<Configuration>? Tweak)[] variants =
+        [
+            ("recorded", null),
+            ("all-off", c => ruleToggles.ForEach(p => p.SetValue(c, false))),
+            ("all-on", c => ruleToggles.ForEach(p => p.SetValue(c, true)))
+        ];
+        foreach (var (name, tweak) in variants)
+        {
+            using var writer = new StreamWriter(Path.Combine(dir, $"{name}.txt"));
+            foreach (var path in CorpusFiles())
+            {
+                var file = Path.GetFileName(path);
+                ReplayChat(path, tweak,
+                    (_, line, message) => writer.WriteLine(
+                        $"{file}:{line} chat hidden={message.IsHandled} out={message.Message.TextValue}"),
+                    (_, line, verdict) => writer.WriteLine($"{file}:{line} lm {verdict}"));
+            }
+        }
+    }
+
+    private static void ReplayChat(string path, Action<Configuration>? tweak,
+        Action<JsonObject, int, FakeChatMessage> onChat, Action<JsonObject, int, LogMessageVerdict>? onLogMessage = null)
+    {
+        long frameMs = 0;
+        Clock.NowMs = () => frameMs;
+        TreasureDungeonHelper.Reset();
+        EnemyCastLogHelper.Clear();
+        IReadOnlyList<string> party = [];
+        TidyChatPlugin? plugin = null;
+        var lineNumber = 0;
+        foreach (var line in File.ReadLines(path))
+        {
+            lineNumber++;
+            var row = JsonNode.Parse(line)!.AsObject();
+            var kind = (string)row["k"]!;
+            if (kind == "cfg")
+            {
+                plugin ??= new TidyChatPlugin
+                {
+                    PartyNames = () => party,
+                    RewriteInstanceMessage = static (message, _) => message
+                };
+                var config = row["config"].Deserialize<Configuration>(CaptureJson)!;
+                tweak?.Invoke(config);
+                plugin.Configuration = config;
+                continue;
+            }
+            if (row["f"] is { } frame)
+            {
+                frameMs = (long)frame / TimeSpan.TicksPerMillisecond;
+            }
+            if (kind == "party")
+            {
+                party = row["names"].Deserialize<List<string>>()!;
+                continue;
+            }
+            if (plugin is null || !plugin.Configuration.Enabled || (bool)row["handledBefore"]!)
+            {
+                continue;
+            }
+
+            if (kind == "lm")
+            {
+                var id = (uint)row["id"]!;
+                var lmText = (string?)row["text"];
+                var verdict = LogMessageDecider.Decide(id, row["p"]!.AsArray().Count, lmText, plugin.Configuration);
+                plugin.RememberLogMessageVerdict(id, lmText, verdict);
+                onLogMessage?.Invoke(row, lineNumber, verdict);
+                continue;
+            }
+            if (kind != "chat")
+            {
+                continue;
+            }
+
+            var text = (string)row["text"]!;
+            var sender = (string)row["sender"]!;
+            var message = new FakeChatMessage
+            {
+                LogKind = (XivChatType)(int)row["ch"]!,
+                SourceKind = (XivChatRelationKind)(int)row["src"]!,
+                TargetKind = (XivChatRelationKind)(int)row["tgt"]!,
+                Sender = sender.Length > 0 ? new SeString(new TextPayload(sender)) : new SeString(),
+                Message = new SeString(new TextPayload(text))
+            };
+            plugin._serverAnnouncementLoginGraceEnd =
+                (bool?)row["loginWindow"] == true ? DateTime.MaxValue : DateTime.MinValue;
+            plugin.HandleChat(message, text, (string?)row["extracted"] ?? text);
+            onChat(row, lineNumber, message);
+        }
+    }
+
+    private sealed class FakeChatMessage : IHandleableChatMessage
+    {
+        public XivChatType LogKind { get; init; }
+        public XivChatRelationKind SourceKind { get; init; }
+        public XivChatRelationKind TargetKind { get; init; }
+        public ReadOnlySeString OriginalSender { get; init; }
+        public ReadOnlySeString OriginalMessage { get; init; }
+        public bool SenderModified { get; init; }
+        public bool MessageModified { get; init; }
+        public SeString Sender { get; set; } = new();
+        public SeString Message { get; set; } = new();
+        public int Timestamp { get; init; }
+        public bool IsHandled { get; private set; }
+        public void PreventOriginal() => IsHandled = true;
     }
 
     private static string[] CorpusFiles()

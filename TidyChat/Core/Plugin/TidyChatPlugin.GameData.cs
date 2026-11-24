@@ -3,12 +3,12 @@ namespace TidyChat;
 
 public sealed partial class TidyChatPlugin
 {
-    private static void LoadFishingFlavorMessages()
+    internal static void LoadFishingFlavorMessages(IEnumerable<FishingSpot> spots, IEnumerable<FishParameter> fish)
     {
         var messages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         try
         {
-            foreach (var row in DataManager.GetExcelSheet<FishingSpot>())
+            foreach (var row in spots)
             {
                 var reach = $"{row.BigFishOnReach}".Trim();
                 var end = $"{row.BigFishOnEnd}".Trim();
@@ -35,7 +35,7 @@ public sealed partial class TidyChatPlugin
 
         try
         {
-            foreach (var row in DataManager.GetExcelSheet<FishParameter>())
+            foreach (var row in fish)
             {
                 var lure1 = $"{row.Unknown_70_1}".Trim();
                 var lure2 = $"{row.Unknown_70_2}".Trim();
@@ -68,7 +68,7 @@ public sealed partial class TidyChatPlugin
     {
         LoadTomestones(DataManager.GetExcelSheet<TomestonesItem>());
         LoadTribalCurrencies(DataManager.GetExcelSheet<Item>());
-        LoadFishingFlavorMessages();
+        LoadFishingFlavorMessages(DataManager.GetExcelSheet<FishingSpot>(), DataManager.GetExcelSheet<FishParameter>());
         LogMessageCatalog.Load(DataManager, Log);
         ItemMarkerCatalog.Load(DataManager, Log);
         ServerAnnouncementCatalog.Load(DataManager, Log);

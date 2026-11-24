@@ -20,7 +20,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     private const int ServerAnnouncementLoginGraceSeconds = 20;
     private const string EchoPassthroughRuleName = "Echo passthrough";
 
-    private readonly LogMessageChatSync _logSync = new();
+    private readonly LogMessageChatSync _logSync = new(() => Clock.NowMs());
 
     private readonly Queue<(string Message, long ExpiresAtTicks)> _chatHistory = new();
     private readonly Lock _chatHistoryLock = new();
@@ -33,7 +33,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     private bool _commendationBaselineSynced;
     private bool _configInitialized;
 
-    private DateTime _serverAnnouncementLoginGraceEnd = DateTime.MinValue;
+    internal DateTime _serverAnnouncementLoginGraceEnd = DateTime.MinValue;
 
     private long _sessionBlockedMessages;
     private int _setPlayerNameRetries;
@@ -42,6 +42,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     [PluginService] public static ICommandManager CommandManager { get; set; } = null!;
     [PluginService] public static IDalamudPluginInterface PluginInterface { get; set; } = null!;
     [PluginService] public static IClientState ClientState { get; set; } = null!;
+    [PluginService] public static IPlayerState PlayerState { get; set; } = null!;
     [PluginService] public static IChatGui ChatGui { get; set; } = null!;
     [PluginService] public static IObjectTable ObjectTable { get; set; } = null!;
     [PluginService] public static IPartyList PartyList { get; set; } = null!;
@@ -52,9 +53,24 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     public static IReadOnlyList<TomestoneInfo> Tomestones { get; internal set; } = [];
     public static IReadOnlyList<TomestoneInfo> TribalCurrencies { get; internal set; } = [];
 
-    public static IReadOnlySet<string> FishingFlavorMessages { get; private set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    public static IReadOnlySet<string> FishingFlavorMessages { get; internal set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-    private Configuration Configuration { get; set; } = null!;
+    internal Configuration Configuration { get; set; } = null!;
+
+    // the corpus replay swaps these for recorded party rows and to skip the unsafe UIState read
+    internal Func<IReadOnlyList<string>> PartyNames { get; set; } =
+        static () => [.. PartyList.Select(member => member.Name.TextValue)];
+
+    internal Func<SeString, Configuration, SeString> RewriteInstanceMessage { get; set; } =
+        static (message, configuration) =>
+        {
+            var rewritten = Better.Instances(message, configuration);
+            if (configuration.InstanceInDtrBar)
+            {
+                InstanceDtrBarUpdate(configuration);
+            }
+            return rewritten;
+        };
     private PluginUI? PluginUi { get; set; }
 
     public ValueTask DisposeAsync()

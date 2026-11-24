@@ -23,12 +23,17 @@ public sealed partial class TidyChatPlugin
             return;
         }
 
-        var chatType = FromDalamud(message.LogKind);
-        var normalizedText = NormalizeInput.ToLowercase(message.Message);
         var rawTextValue = message.Message.TextValue;
         string extractedTextValue;
         try { extractedTextValue = new ReadOnlySeString(message.Message.Encode()).ExtractText(); }
         catch { extractedTextValue = rawTextValue; }
+        HandleChat(message, rawTextValue, extractedTextValue);
+    }
+
+    internal void HandleChat(IHandleableChatMessage message, string rawTextValue, string extractedTextValue)
+    {
+        var chatType = FromDalamud(message.LogKind);
+        var normalizedText = extractedTextValue.ToLower(CultureInfo.CurrentCulture);
         if (Configuration.PlayerName != "")
         {
             normalizedText = NormalizeInput.ReplaceName(normalizedText, Configuration);

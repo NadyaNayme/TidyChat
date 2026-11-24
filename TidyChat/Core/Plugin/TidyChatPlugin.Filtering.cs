@@ -104,12 +104,7 @@ public sealed partial class TidyChatPlugin
         var matchedRules = new List<string>();
         var rules = Rules.AllRules;
 
-        var isBlocked = ChannelIsSpammy(chatType);
         var errorChannelOnlyHideRules = chatType is ChatType.Error;
-        if (errorChannelOnlyHideRules)
-        {
-            isBlocked = false;
-        }
 
         if ((chatType is ChatType.System or ChatType.RetainerSale && !SystemFilterActive) ||
             (chatType is ChatType.Progress or ChatType.BattleSystem && !Configuration.FilterProgressSpam) ||
@@ -129,18 +124,15 @@ public sealed partial class TidyChatPlugin
             return null; // sentinel: caller should return immediately
         }
 
-        var showEverythingElse = false;
-        if ((chatType is ChatType.System or ChatType.RetainerSale && Configuration.ShowEverythingElse) ||
-            (chatType is ChatType.Crafting && Configuration.ShowAllOtherCrafting) ||
-            (chatType is ChatType.Gathering or ChatType.GatheringSystem && Configuration.ShowAllOtherGathering))
+        if (RuleLadder.ForcedShow(Configuration, chatType, null, normalizedText, message.Message.TextValue) is
+            { } forced)
         {
-            isBlocked = !isBlocked;
-            showEverythingElse = true;
+            TrackMatchedRule(matchedRules, forced.Rule);
+            rulesMatched = matchedRules;
+            return false;
         }
-        var defaultBlocked = isBlocked;
-        var activeCosmicRule = CosmicExplorationFilterHelper.GetActiveCosmicRuleName(Configuration, normalizedText);
-        var gpRecoveryAllowed = CosmicExplorationFilterHelper.IsGpRecoveryAllowed(Configuration, normalizedText);
 
+        var ladder = new RuleLadder();
         List<string>? rulesSkipped = Configuration.EnableDebugMode ? [] : null;
         List<string>? rulesFailed = Configuration.EnableDebugMode ? [] : null;
         foreach (var rule in rules)
@@ -155,10 +147,7 @@ public sealed partial class TidyChatPlugin
                 LogMessageCatalog.IsLoaded &&
                 LogMessageCatalog.RuleAppliesOnChannel(rule, chatType, normalizedText) &&
                 RuleMatcher.MatchesText(rule, normalizedText, out _) &&
-                !ObtainCurrencyHelper.ShouldDeferObtainRuleToGeneral(Configuration, rule, normalizedText) &&
-                !(chatType is ChatType.LootNotice &&
-                  ObtainCurrencyHelper.ShouldAllowLootNoticeObtain(Configuration, normalizedText, Tomestones,
-                      Configuration.HideTomestoneById, TribalCurrencies, Configuration.HideTribalCurrencyById)))
+                !ObtainCurrencyHelper.ShouldDeferObtainRuleToGeneral(Configuration, rule, normalizedText))
             {
                 if (errorChannelOnlyHideRules)
                 {
@@ -166,7 +155,7 @@ public sealed partial class TidyChatPlugin
                 }
 
                 TrackMatchedRule(matchedRules, rule.Name);
-                isBlocked = chatType is not ChatType.LootNotice;
+                ladder.Add(rule, false);
                 if (Configuration.EnableDebugMode)
                 {
                     Log.Verbose($"BLOCKING CHECK: {rule.Name} is off for this LogMessage line");
@@ -174,12 +163,11 @@ public sealed partial class TidyChatPlugin
                 continue;
             }
 
-            if (rule.Setting(Configuration) == showEverythingElse &&
-                !(chatType is ChatType.LootNotice && !rule.IsHide))
+            if (!rule.Setting(Configuration) && !(chatType is ChatType.LootNotice && !rule.IsHide))
             {
                 if (Configuration.EnableDebugMode)
                 {
-                    Log.Verbose($"SKIPPING CHECK: {rule.Name} is {(showEverythingElse ? "active" : "inactive")}");
+                    Log.Verbose($"SKIPPING CHECK: {rule.Name} is inactive");
                 }
                 rulesSkipped?.Add(rule.Name);
                 continue;
@@ -198,47 +186,22 @@ public sealed partial class TidyChatPlugin
             {
                 if (ObtainCurrencyHelper.ShouldDeferObtainRuleToGeneral(Configuration, rule, normalizedText))
                 {
-                    if (Configuration.EnableDebugMode)
-                    {
-                        rulesFailed?.Add(rule.Name);
-                    }
+                    rulesFailed?.Add(rule.Name);
                     continue;
                 }
 
-                if (!CosmicExplorationFilterHelper.IsCosmicRuleName(rule.Name) &&
-                    rule.Name is not "ShowStellarGpRecovery" &&
-                    (activeCosmicRule is not null ||
-                     gpRecoveryAllowed ||
-                     LootFilterHelper.ShouldDeferSelfLootRollOrCastLotRule(normalizedText, rule) ||
-                     LootFilterHelper.ShouldDeferGenericObtainShowRule(normalizedText, rule)))
+                if (LootFilterHelper.ShouldDeferSelfLootRollOrCastLotRule(normalizedText, rule) ||
+                    LootFilterHelper.ShouldDeferGenericObtainShowRule(normalizedText, rule))
                 {
-                    if (Configuration.EnableDebugMode)
-                    {
-                        rulesFailed?.Add(rule.Name);
-                    }
+                    rulesFailed?.Add(rule.Name);
                     continue;
                 }
 
                 TrackMatchedRule(matchedRules, rule.Name);
-                if (errorChannelOnlyHideRules)
+                // only an active hide rule may block an error line
+                if (!errorChannelOnlyHideRules || rule.IsHide)
                 {
-                    if (rule.IsHide && rule.Setting(Configuration))
-                    {
-                        isBlocked = true;
-                    }
-                }
-                else if (chatType is ChatType.LootNotice && !rule.IsHide)
-                {
-                    isBlocked = rule.Setting(Configuration);
-                }
-                else if (rule.IsHide)
-                {
-                    isBlocked = chatType is not ChatType.LootNotice || !defaultBlocked;
-                }
-                else
-                {
-                    // not !defaultBlocked: that hid non-spammy combat lines (GainBuff etc.) when their show toggle was on
-                    isBlocked = false;
+                    ladder.Add(rule, rule.Setting(Configuration));
                 }
             }
             else if (!matchedRules.Contains(rule.Name))
@@ -247,11 +210,19 @@ public sealed partial class TidyChatPlugin
             }
         }
 
-        if (chatType is ChatType.LootNotice &&
+        var step = ladder.Resolve().Result;
+        var hidden = step switch
+        {
+            LadderResult.HideOn or LadderResult.ShowOff => true,
+            LadderResult.ShowOn => false,
+            _ => RuleLadder.HiddenByDefault(chatType)
+        };
+
+        if (step is not LadderResult.HideOn && chatType is ChatType.LootNotice &&
             ObtainCurrencyHelper.ShouldAllowLootNoticeObtain(Configuration, normalizedText, Tomestones,
                 Configuration.HideTomestoneById, TribalCurrencies, Configuration.HideTribalCurrencyById))
         {
-            isBlocked = true;
+            hidden = false;
             if (Configuration.EnableDebugMode)
             {
                 var allowRule = ObtainCurrencyHelper.GetAllowBecauseHideOffRuleName(Configuration, normalizedText) ??
@@ -260,78 +231,15 @@ public sealed partial class TidyChatPlugin
             }
         }
 
-        if (activeCosmicRule is not null)
-        {
-            isBlocked = chatType is ChatType.LootNotice;
-            if (Configuration.EnableDebugMode)
-            {
-                TrackMatchedRule(matchedRules, activeCosmicRule);
-            }
-        }
-
-        if (gpRecoveryAllowed)
-        {
-            isBlocked = chatType is ChatType.LootNotice;
-            if (Configuration.EnableDebugMode)
-            {
-                TrackMatchedRule(matchedRules, "ShowStellarGpRecovery");
-            }
-        }
-
-        if (MarketBoardSaleHelper.ShouldAllowImprovedMarketSale(Configuration, normalizedText, message.Message.TextValue))
-        {
-            isBlocked = false;
-            if (Configuration.EnableDebugMode)
-            {
-                TrackMatchedRule(matchedRules, nameof(Configuration.BetterMarketBoardSaleMessage));
-            }
-        }
-
-        if (Configuration.BetterSayReminder && chatType is ChatType.System &&
-            Better.IsQuestSayReminder(normalizedText))
-        {
-            isBlocked = false;
-            TrackMatchedRule(matchedRules, nameof(Configuration.BetterSayReminder));
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerObtain(Configuration, chatType, normalizedText))
-        {
-            isBlocked = chatType is ChatType.LootNotice;
-            if (Configuration.EnableDebugMode)
-            {
-                TrackMatchedRule(matchedRules, "HideOthersObtain (show on)");
-            }
-        }
-        else if (chatType is ChatType.LootRoll &&
-                 LootFilterHelper.ShouldShowOtherPlayerLootRoll(Configuration, 1231, normalizedText))
-        {
-            isBlocked = false;
-            if (Configuration.EnableDebugMode)
-            {
-                TrackMatchedRule(matchedRules, "ShowOthersLootRoll");
-            }
-        }
-        else if (chatType is ChatType.LootRoll &&
-                 LootFilterHelper.ShouldShowOtherPlayerCastLot(Configuration, 5180, normalizedText))
-        {
-            isBlocked = false;
-            if (Configuration.EnableDebugMode)
-            {
-                TrackMatchedRule(matchedRules, "ShowOthersCastLot");
-            }
-        }
-
-        var allowedIsBlocked = chatType is ChatType.LootNotice;
-        if (isBlocked != allowedIsBlocked &&
+        if (hidden &&
             PluginChatPassthroughHelper.ShouldAllow(chatType, message.SourceKind, message.TargetKind,
-                message.Sender.TextValue, normalizedText, Configuration.PlayerName,
-                PartyList.Select(member => member.Name.TextValue)))
+                message.Sender.TextValue, normalizedText, Configuration.PlayerName, PartyNames()))
         {
-            isBlocked = allowedIsBlocked;
+            hidden = false;
             TrackMatchedRule(matchedRules, PluginChatPassthroughHelper.PassthroughRuleName);
         }
 
-        var isHandled = chatType is ChatType.LootNotice ? !isBlocked : isBlocked;
+        var isHandled = hidden;
 
         if (Configuration.EnableDebugMode && matchedRules.Count > 0)
         {
@@ -384,12 +292,12 @@ public sealed partial class TidyChatPlugin
         }
 
         if (chatType is ChatType.LootRoll && !isHandled &&
-            Configuration.ShowOthersLootRoll && Configuration.ShowOnlyPartyMemberRolls && PartyList.Length > 0)
+            Configuration.ShowOthersLootRoll && Configuration.ShowOnlyPartyMemberRolls &&
+            PartyNames() is { Count: > 0 } party)
         {
             var isPlayerMessage = normalizedText.StartsWith("you ", StringComparison.Ordinal);
-            var isPartyMember = isPlayerMessage || PartyList.Any(member =>
-                normalizedText.StartsWith(
-                    member.Name.TextValue.ToLower(CultureInfo.InvariantCulture) + " ",
+            var isPartyMember = isPlayerMessage || party.Any(name =>
+                normalizedText.StartsWith(name.ToLower(CultureInfo.InvariantCulture) + " ",
                     StringComparison.Ordinal));
             if (!isPartyMember)
             {
@@ -429,27 +337,9 @@ public sealed partial class TidyChatPlugin
             isHandled = true;
         }
     }
-    private static bool ChannelIsSpammy(ChatType chatType) => chatType switch
-    {
-        ChatType.System or
-            ChatType.RetainerSale or
-            ChatType.StandardEmote or
-            ChatType.CustomEmote or
-            ChatType.Crafting or
-            ChatType.Gathering or
-            ChatType.GatheringSystem or
-            ChatType.LootNotice or
-            ChatType.LootRoll or
-            ChatType.Progress or
-            ChatType.FreeCompanyLoginLogout or
-            ChatType.GlamourNotifications or
-            ChatType.BattleSystem => true,
-        _ => false
-    };
-
     private static bool ChannelCanBeFiltered(ChatType chatType)
     {
-        if (ChannelIsSpammy(chatType))
+        if (RuleLadder.IsSpammyChannel(chatType))
         {
             return true;
         }

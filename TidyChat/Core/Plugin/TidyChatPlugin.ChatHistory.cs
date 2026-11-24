@@ -31,7 +31,7 @@ public sealed partial class TidyChatPlugin
             {
                 if (Configuration.ChatHistoryTimer > 0)
                 {
-                    var now = Environment.TickCount64;
+                    var now = Clock.NowMs();
                     while (_chatHistory.Count > 0 && _chatHistory.Peek().ExpiresAtTicks <= now)
                     {
                         _chatHistory.Dequeue();
@@ -65,7 +65,7 @@ public sealed partial class TidyChatPlugin
                         _chatHistory.Dequeue();
                     }
                     var expiresAt = Configuration.ChatHistoryTimer > 0
-                        ? Environment.TickCount64 + (Configuration.ChatHistoryTimer * 1000L)
+                        ? Clock.NowMs() + (Configuration.ChatHistoryTimer * 1000L)
                         : long.MaxValue;
                     _chatHistory.Enqueue((currentMessage, expiresAt));
                     Log.Verbose("Added to chat history: " + currentMessage);

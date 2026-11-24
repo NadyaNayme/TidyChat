@@ -40,7 +40,6 @@ public class WiringAuditTests
         nameof(Configuration.ShowSearchForItemResults),
         nameof(Configuration.ShowMarketBoardMessages),
         nameof(Configuration.ShowSubaquaticVoyage),
-        nameof(Configuration.ShowEverythingElse),
         nameof(Configuration.ShowAllOtherCrafting),
         nameof(Configuration.ShowAllOtherGathering),
         nameof(Configuration.ShowStellarMissionMessages),

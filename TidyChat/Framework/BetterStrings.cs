@@ -1,13 +1,15 @@
+using Dalamud.Bindings.ImGui;
 using Dalamud.Game;
-using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using System.Text.RegularExpressions;
-using TextCopy;
 using TidyStrings = TidyChat.Utility.InternalStrings;
 
 namespace TidyChat.Utility;
 
 internal static class BetterStrings
 {
+    // ImGui's clipboard needs the game; the corpus replay swaps in a no-op
+    internal static Action<string> SetClipboard { get; set; } = static text => ImGui.SetClipboardText(text);
+
     public static bool IsQuestSayReminder(string normalizedText) =>
         L10N.Get(ChatStrings.SayQuestReminderRegex).IsMatch(normalizedText);
 
@@ -26,7 +28,7 @@ internal static class BetterStrings
                 AddTidyChatTag(stringBuilder);
             }
             stringBuilder.AddText($"\"/say {containingPhrase}\" {L10N.GetTidy(TidyStrings.CopiedToClipboard)}");
-            ClipboardService.SetText($"/say {containingPhrase}");
+            SetClipboard($"/say {containingPhrase}");
             return stringBuilder.BuiltString;
         }
 
@@ -172,18 +174,14 @@ internal static class BetterStrings
             .Trim();
     }
 
-    public static unsafe SeString Instances(SeString message, Configuration configuration)
+    public static string InstanceIcon(uint instance) =>
+        ((SeIconChar)((int)SeIconChar.Instance1 + (int)instance - 1)).ToIconString();
+
+    public static SeString Instances(SeString message, Configuration configuration)
     {
         try
         {
-            var uiState = UIState.Instance();
-            if (uiState == null)
-            {
-                return "";
-            }
-
-            var instanceNumberFromSignature = (int)uiState->PublicInstance.InstanceId;
-            var instanceCharacter = ((char)(SeIconChar.Instance1 + (byte)(instanceNumberFromSignature - 1))).ToString();
+            var instanceCharacter = InstanceIcon(TidyChatPlugin.ClientState.Instance);
             var stringBuilder = new SeStringBuilder();
             if (configuration.IncludeChatTag)
             {

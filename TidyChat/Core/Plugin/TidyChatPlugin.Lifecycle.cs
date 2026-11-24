@@ -1,4 +1,3 @@
-using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 using System.Threading;
 using TidyStrings = TidyChat.Utility.InternalStrings;
@@ -83,9 +82,8 @@ public sealed partial class TidyChatPlugin
     {
         try
         {
-            if (ObjectTable.LocalPlayer is { } player)
+            if (PlayerState is { IsLoaded: true, CharacterName: { Length: > 0 } name })
             {
-                var name = $"{player.Name}";
                 if (!string.Equals(Configuration.PlayerName, name, StringComparison.Ordinal))
                 {
                     Configuration.PlayerName = name;
@@ -119,18 +117,16 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private unsafe bool TrySyncCommendationBaseline()
+    private bool TrySyncCommendationBaseline()
     {
         try
         {
-            var player = PlayerState.Instance();
-            if (player is null)
+            if (!PlayerState.IsLoaded)
             {
-                Log.Error("PlayerState was null, something went wrong");
                 return false;
             }
 
-            TidyStrings.CommendationsEarned = player->PlayerCommendations;
+            TidyStrings.CommendationsEarned = PlayerState.PlayerCommendations;
             TidyStrings.LastCommendations = TidyStrings.CommendationsEarned;
             return true;
         }
@@ -160,18 +156,17 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private unsafe void BetterCommendationsUpdate(bool printMessage = true)
+    private void BetterCommendationsUpdate(bool printMessage = true)
     {
         try
         {
-            var player = PlayerState.Instance();
-            if (player is null)
+            if (!PlayerState.IsLoaded)
             {
-                Log.Error("PlayerState was null, something went wrong");
+                Log.Error("Player data was not loaded; commendations not updated");
                 return;
             }
 
-            TidyStrings.CommendationsEarned = player->PlayerCommendations;
+            TidyStrings.CommendationsEarned = PlayerState.PlayerCommendations;
         }
         catch (Exception ex)
         {

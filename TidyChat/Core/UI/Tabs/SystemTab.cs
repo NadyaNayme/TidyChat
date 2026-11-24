@@ -181,15 +181,6 @@ internal static class SystemTab
         }
 
         UiHelp.SystemFilterMarker(Languages.SystemTab_ShowConfigChangeMessagesHelpMarker);
-
-        var showEverythingElse = configuration.ShowEverythingElse;
-        if (ImGui.Checkbox(Languages.SystemTab_ShowEverythingElse, ref showEverythingElse))
-        {
-            configuration.ShowEverythingElse = showEverythingElse;
-            configuration.OnSettingChanged();
-        }
-
-        ImGuiComponents.HelpMarker(Languages.SystemTab_ShowEverythingElseHelpMarker);
     }
 
     private static void DrawErrorMessages(Configuration configuration)

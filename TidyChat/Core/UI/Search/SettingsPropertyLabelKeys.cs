@@ -247,7 +247,6 @@ internal static class SettingsPropertyLabelKeys
         ["ShowCompletionTime"] = nameof(Languages.DutyTab_ShowCompletionTimeForUnrestrictedParty),
         ["ShowGuildhestEndedMessage"] = nameof(Languages.DutyTab_ShowGuildhestEndedMessage),
         ["ShowLevelNoLongerSynced"] = nameof(Languages.DutyTab_ShowLevelNoLongerSynced),
-        ["ShowEverythingElse"] = nameof(Languages.SystemTab_ShowEverythingElse),
         ["ShowActiveHelpEntry"] = nameof(Languages.SystemTab_ShowActiveHelpEntryMessages),
         ["ShowSanctuaryMessage"] = nameof(Languages.HousingTab_ShowSanctuaryMessage),
         ["ShowHousingWardMessage"] = nameof(Languages.HousingTab_ShowHousingWardMessage),

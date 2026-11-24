@@ -834,7 +834,7 @@ internal static class SettingsSearchIndex
             return $"{Languages.ConfigWindow_SystemTabHeader} > {Languages.SystemTab_ItemSearchDropdownHeader}";
         }
 
-        if (propertyName is "ShowEverythingElse" or "ShowConfigChangeMessages")
+        if (propertyName is "ShowConfigChangeMessages")
         {
             return $"{Languages.ConfigWindow_SystemTabHeader} > {Languages.SystemTab_CatchAllDropdownHeader}";
         }

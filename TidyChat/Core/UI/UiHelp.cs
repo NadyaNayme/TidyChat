@@ -144,7 +144,6 @@ internal static class UiHelp
         helpPropertyName switch
         {
             nameof(Languages.SystemTab_ServerAnnouncementsHelpMarker) => false,
-            nameof(Languages.SystemTab_ShowEverythingElseHelpMarker) => false,
             nameof(Languages.ProgressTab_ShowPvpZoneAnnouncementsHelpMarker) => true,
             _ when helpPropertyName.StartsWith("GoldSaucerTab_", StringComparison.Ordinal) &&
                    (helpPropertyName.Contains("SwingMinigames", StringComparison.Ordinal) ||

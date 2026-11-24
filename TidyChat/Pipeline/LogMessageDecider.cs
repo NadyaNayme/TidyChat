@@ -167,53 +167,16 @@ internal static class LogMessageDecider
         decidingRuleName = null;
         decidingMatchDetail = null;
 
-        if (CosmicExplorationFilterHelper.GetActiveCosmicRuleName(configuration, normalizedText) is { } cosmicRule)
+        if (RuleLadder.ForcedShow(configuration, LogMessageCatalog.GetChatTypeForId(logMessageId), logMessageId,
+                normalizedText) is { } forced)
         {
             shouldAllow = true;
-            decidingRuleName = cosmicRule;
+            decidingRuleName = forced.Rule;
+            decidingMatchDetail = forced.Detail;
             return true;
         }
 
-        if (CosmicExplorationFilterHelper.IsGpRecoveryLogMessageAllowed(configuration, logMessageId, normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "ShowStellarGpRecovery";
-            return true;
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerObtain(configuration,
-                LogMessageCatalog.GetChatTypeForId(logMessageId), normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "HideOthersObtain";
-            decidingMatchDetail = "other-player obtain (show on)";
-            return true;
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerLootRoll(configuration, logMessageId, normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "ShowOthersLootRoll";
-            return true;
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerCastLot(configuration, logMessageId, normalizedText))
-        {
-            shouldAllow = true;
-            decidingRuleName = "ShowOthersCastLot";
-            return true;
-        }
-
-        var activeHideMatch = false;
-        string? activeHideRule = null;
-        string? activeHideMatchDetail = null;
-        var activeShowMatch = false;
-        string? activeShowRule = null;
-        string? activeShowMatchDetail = null;
-        var inactiveShowMatch = false;
-        string? inactiveShowRule = null;
-        string? inactiveShowMatchDetail = null;
-
+        var ladder = new RuleLadder();
         foreach (var rule in matchingRules)
         {
             if (FilterMasterAccessors.IsDisabledByMasterToggle(rule, configuration))
@@ -221,62 +184,25 @@ internal static class LogMessageDecider
                 continue;
             }
 
-            if (!LogMessageRuleApplies(logMessageId, normalizedText, rule, configuration, out var ruleMatchDetail))
+            if (LogMessageRuleApplies(logMessageId, normalizedText, rule, configuration, out var ruleMatchDetail))
             {
-                continue;
-            }
-
-            if (rule.IsHide)
-            {
-                if (!rule.Setting(configuration))
-                {
-                    continue;
-                }
-                activeHideMatch = true;
-                if (activeHideRule is null)
-                {
-                    activeHideRule = rule.Name;
-                    activeHideMatchDetail = ruleMatchDetail;
-                }
-            }
-            else if (rule.Setting(configuration))
-            {
-                activeShowMatch = true;
-                if (activeShowRule is null)
-                {
-                    activeShowRule = rule.Name;
-                    activeShowMatchDetail = ruleMatchDetail;
-                }
-            }
-            else
-            {
-                inactiveShowMatch = true;
-                if (inactiveShowRule is null)
-                {
-                    inactiveShowRule = rule.Name;
-                    inactiveShowMatchDetail = ruleMatchDetail;
-                }
+                ladder.Add(rule, rule.Setting(configuration), ruleMatchDetail);
             }
         }
 
-        if (activeHideMatch)
+        var (step, ladderRule, ladderDetail) = ladder.Resolve();
+        if (step is LadderResult.HideOn or LadderResult.ShowOn)
         {
-            shouldAllow = false;
-            decidingRuleName = activeHideRule;
-            decidingMatchDetail = activeHideMatchDetail;
+            shouldAllow = step is LadderResult.ShowOn;
+            decidingRuleName = ladderRule;
+            decidingMatchDetail = ladderDetail;
             return true;
         }
 
-        if (activeShowMatch)
+        if (step is LadderResult.ShowOff)
         {
-            shouldAllow = true;
-            decidingRuleName = activeShowRule;
-            decidingMatchDetail = activeShowMatchDetail;
-            return true;
-        }
-
-        if (inactiveShowMatch)
-        {
+            var inactiveShowRule = ladderRule;
+            var inactiveShowMatchDetail = ladderDetail;
             // Generic error lines stay visible; dedicated show toggles still block when off.
             if (LogMessageCatalog.GetChatTypeForId(logMessageId) is ChatType.Error &&
                 !HasDedicatedShowRuleForLogMessageId(logMessageId, matchingRules))

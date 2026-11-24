@@ -62,7 +62,7 @@ internal static class EnemyCastLogHelper
                 return false;
             }
 
-            return UtcNowMs() - pending.RecordedAtUtcMs <= PendingCastWindowMs;
+            return Clock.NowMs() - pending.RecordedAtMs <= PendingCastWindowMs;
         }
     }
 
@@ -77,18 +77,18 @@ internal static class EnemyCastLogHelper
 
         lock (Sync)
         {
-            PendingByActor[actorKey] = new(abilityKey, UtcNowMs());
+            PendingByActor[actorKey] = new(abilityKey, Clock.NowMs());
         }
     }
 
     private static void PruneExpired()
     {
-        var now = UtcNowMs();
+        var now = Clock.NowMs();
         lock (Sync)
         {
             foreach (var actor in PendingByActor.Keys.ToArray())
             {
-                if (now - PendingByActor[actor].RecordedAtUtcMs > PendingCastWindowMs)
+                if (now - PendingByActor[actor].RecordedAtMs > PendingCastWindowMs)
                 {
                     PendingByActor.Remove(actor);
                 }
@@ -140,7 +140,5 @@ internal static class EnemyCastLogHelper
         return trimmed.Trim().TrimEnd('.').ToLower(CultureInfo.CurrentCulture);
     }
 
-    private static long UtcNowMs() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-
-    private readonly record struct PendingCast(string NormalizedAbility, long RecordedAtUtcMs);
+    private readonly record struct PendingCast(string NormalizedAbility, long RecordedAtMs);
 }

@@ -59,7 +59,12 @@ public static class ServerAnnouncementCatalog
 
     public static int DiscoveredTokenCount => DiscoveredAnnouncementTokens.Count + DiscoveredPhishingTokens.Count;
 
-    public static void Load(IDataManager dataManager, IPluginLog log)
+    public static void Load(IDataManager dataManager, IPluginLog log) =>
+        Load(dataManager.GetExcelSheet<Lobby>(), dataManager.GetExcelSheet<Addon>(),
+            dataManager.GetExcelSheet<LogMessage>(), log);
+
+    internal static void Load(IEnumerable<Lobby>? lobby, IEnumerable<Addon>? addon,
+        IEnumerable<LogMessage>? logMessages, IPluginLog log)
     {
         DiscoveredAnnouncementTokens.Clear();
         DiscoveredPhishingTokens.Clear();
@@ -67,9 +72,9 @@ public static class ServerAnnouncementCatalog
 
         try
         {
-            ScanLobbySheet(dataManager.GetExcelSheet<Lobby>(), log);
-            ScanAddonSheet(dataManager.GetExcelSheet<Addon>(), log);
-            ScanLogMessageSheet(dataManager.GetExcelSheet<LogMessage>(), log);
+            ScanLobbySheet(lobby, log);
+            ScanAddonSheet(addon, log);
+            ScanLogMessageSheet(logMessages, log);
             AddHardcodedPhishingFallbacks();
             IsLoaded = true;
             if (DiscoveredTokenCount > 0)
