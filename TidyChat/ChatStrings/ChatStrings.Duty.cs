@@ -106,10 +106,10 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/94?pretty=true">Of the N parties / The only party currently recruiting…</see>
     public static readonly LocalizedStrings DutyFinderRecruitment = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["パーティ募集", "詳細検索"],
         Eng = ["currently", "recruiting"],
-        Deu = ["NeedsLocalization"],
-        Fra = ["NeedsLocalization"]
+        Deu = ["mitspielern", "suchkriterien"],
+        Fra = ["équipe", "critères de recherche"]
     };
     /// <see href="https://xivapi.com/LogMessage/979?pretty=true">Party recruitment commenced.</see>
     public static readonly LocalizedStrings PartyRecruitmentCommenced = new()

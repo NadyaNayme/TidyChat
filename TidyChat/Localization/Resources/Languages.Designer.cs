@@ -5319,24 +5319,6 @@ namespace TidyChat.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show miscellaneous system messages.
-        /// </summary>
-        internal static string SystemTab_ShowEverythingElse {
-            get {
-                return ResourceManager.GetString("SystemTab_ShowEverythingElse", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Master toggle for the four specific system messages below (not a catch-all for all system chat). When on, use the nested options. Unchecking disables all nested options in chat until you turn this back on (nested checkboxes keep their settings for next time)..
-        /// </summary>
-        internal static string SystemTab_ShowEverythingElseHelpMarker {
-            get {
-                return ResourceManager.GetString("SystemTab_ShowEverythingElseHelpMarker", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Show inventory item search results.
         /// </summary>
         internal static string SystemTab_ShowInventoryItemSearchResults {

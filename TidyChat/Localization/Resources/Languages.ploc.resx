@@ -2604,12 +2604,6 @@ Uses localized matching for all supported client languages (EN/DE/FR/JP).</value
   <data name="SystemTab_ShowConfigChangeMessagesHelpMarker" xml:space="preserve">
     <value>LogMessages 801, 802, 4242 - eg. Changes saved, Changes lost, Changes discarded.</value>
   </data>
-  <data name="SystemTab_ShowEverythingElse" xml:space="preserve">
-    <value>Show miscellaneous system messages</value>
-  </data>
-  <data name="SystemTab_ShowEverythingElseHelpMarker" xml:space="preserve">
-    <value>Catch-all for the System channel. When checked, system lines that no other Show option matches are allowed through. When unchecked, those unmatched lines stay hidden. Needs Filter System channel on General. Echo (/echo) is never filtered.</value>
-  </data>
   <data name="SystemTab_ShowInventoryItemSearchResults" xml:space="preserve">
     <value>Show inventory item search results</value>
   </data>

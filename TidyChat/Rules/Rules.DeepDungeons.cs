@@ -98,7 +98,7 @@ public static partial class Rules
             SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
-            LogMessageIds = [7224, 7225, 7226, 7227, 7228, 7229],
+            LogMessageIds = [7224, 7225, 7226, 7227, 7228, 7229, 9210, 10278, 11247],
             PreferLogMessageCatalog = true
         },
         new()

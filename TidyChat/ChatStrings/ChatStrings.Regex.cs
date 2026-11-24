@@ -110,8 +110,8 @@ public static partial class ChatStrings
     {
         Jpn = new(@"^(?!you)", RegexOptions, RegexTimeout),
         Eng = new(@"^(?!you)", RegexOptions, RegexTimeout),
-        Deu = new(@"^(?!you)", RegexOptions, RegexTimeout),
-        Fra = new(@"^(?!you)", RegexOptions, RegexTimeout)
+        Deu = new(@"^(?!du )", RegexOptions, RegexTimeout),
+        Fra = new(@"^(?!vous )", RegexOptions, RegexTimeout)
     };
 
     /// <see href="https://xivapi.com/LogMessage/4?pretty=true">You leave the party.</see>
@@ -262,16 +262,16 @@ public static partial class ChatStrings
     {
         Jpn = new(@"^\w+[ .].+は.+にロットした", RegexOptions, RegexTimeout),
         Eng = new(@"^(?!you ).* casts (his|her|their) lot for (.*)", RegexOptions, RegexTimeout),
-        Deu = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new(@"(.*) lance ses dés pour (la|le|les) (.*)", RegexOptions, RegexTimeout)
+        Deu = new(@"^(?!du ).+ würfelt um .+", RegexOptions, RegexTimeout),
+        Fra = new(@"^(?!vous ).+ lance ses dés pour .+", RegexOptions, RegexTimeout)
     };
 
     public static readonly LocalizedRegex OthersRollNeedOrGreed = new()
     {
         Jpn = new(@"^\w+[ .].+は.+に(NEED|GREED)のダイスで\d{1,2}を出した", RegexOptions, RegexTimeout),
         Eng = new(@"(.*) rolls (Need|Greed) on (.*)\. \d{1,2}", RegexOptions, RegexTimeout),
-        Deu = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new(@"(.*) jette les dés (Cupidité) pour (la|le|les) (.*)", RegexOptions, RegexTimeout)
+        Deu = new(@"(.*) würfelt mit [„""“](bedarf|gier)[“""”] eine \d{1,2} auf (.*)", RegexOptions, RegexTimeout),
+        Fra = new(@"(.*) jette les dés \((besoin|cupidité)\) pour (.*)\. \d{1,2}", RegexOptions, RegexTimeout)
     };
 
     /// <see href="https://xivapi.com/LogMessage/657?pretty=true">Shared obtain template (tomestone lines)</see>

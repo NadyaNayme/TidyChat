@@ -54,10 +54,10 @@ public static partial class ChatStrings
 
     public static readonly LocalizedStrings ItemBoundToYou = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["bind属性"],
         Eng = ["bound", "you"],
-        Deu = ["NeedsLocalization"],
-        Fra = ["NeedsLocalization"]
+        Deu = ["an dich gebunden"],
+        Fra = ["lié à vous"]
     };
 
     public static readonly LocalizedStrings ObtainMaterialsMarker = new()
