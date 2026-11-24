@@ -29,6 +29,15 @@ public class CorpusReplayTests
 
     private static readonly JsonSerializerOptions CaptureJson = new() { IncludeFields = true };
 
+    // IDs added to a rule after the captures were recorded: the old "no rules" verdict is expected to change to this rule
+    private static readonly Dictionary<uint, string> IdsAddedToRules = new()
+    {
+        [2031] = "ShowObtainedItems",
+        [2374] = "ShowDungeonMechanicMessages",
+        [2824] = "ShowDungeonMechanicMessages",
+        [2825] = "ShowDungeonMechanicMessages"
+    };
+
     private ClientLanguage _language;
     private Func<long> _clock = null!;
     private Action<string> _clipboard = null!;
@@ -119,6 +128,8 @@ public class CorpusReplayTests
                 }
                 // v2 captures also record the verdict, which tells Allow, no verdict and soft hides apart
                 else if (row["verdict"] is JsonObject recorded &&
+                         !((string)recorded["source"]! == nameof(VerdictSource.NoRules) &&
+                           IdsAddedToRules.TryGetValue(id, out var addedTo) && verdict.Rule == addedTo) &&
                          ((string)recorded["action"]! != verdict.Action.ToString() ||
                           (string)recorded["source"]! != verdict.Source.ToString() ||
                           (string?)recorded["rule"] != verdict.Rule))
@@ -205,7 +216,9 @@ public class CorpusReplayTests
         [
             ("recorded", null),
             ("all-off", c => ruleToggles.ForEach(p => p.SetValue(c, false))),
-            ("all-on", c => ruleToggles.ForEach(p => p.SetValue(c, true)))
+            ("all-on", c => ruleToggles.ForEach(p => p.SetValue(c, true))),
+            // debug mode writes the deciding rules into each line instead of hiding it
+            ("recorded-debug", c => c.EnableDebugMode = true)
         ];
         foreach (var (name, tweak) in variants)
         {

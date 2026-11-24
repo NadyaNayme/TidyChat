@@ -147,7 +147,9 @@ public sealed partial class TidyChatPlugin
                 LogMessageCatalog.IsLoaded &&
                 LogMessageCatalog.RuleAppliesOnChannel(rule, chatType, normalizedText) &&
                 RuleMatcher.MatchesText(rule, normalizedText, out _) &&
-                !ObtainCurrencyHelper.ShouldDeferObtainRuleToGeneral(Configuration, rule, normalizedText))
+                !ObtainCurrencyHelper.ShouldDeferObtainRuleToGeneral(Configuration, rule, normalizedText) &&
+                !LootFilterHelper.ShouldDeferSelfLootRollOrCastLotRule(normalizedText, rule) &&
+                !LootFilterHelper.ShouldDeferGenericObtainShowRule(normalizedText, rule))
             {
                 if (errorChannelOnlyHideRules)
                 {
@@ -316,13 +318,6 @@ public sealed partial class TidyChatPlugin
         if (ObtainCurrencyHelper.ShouldHideTomestone(normalizedText, Tomestones, Configuration.HideTomestoneById))
         {
             TrackMatchedRule(rulesMatched, "HideTomestone");
-            isHandled = true;
-        }
-
-        if (Configuration.HideTomestoneWeeklyCap &&
-            ObtainCurrencyHelper.IsTomestoneWeeklyCapMessage(normalizedText))
-        {
-            TrackMatchedRule(rulesMatched, "HideTomestoneWeeklyCap");
             isHandled = true;
         }
 

@@ -87,7 +87,7 @@ public static partial class Rules
             SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
-            LogMessageIds = [3208],
+            LogMessageIds = [3208, 2031],
             StringChecks = [ChatStrings.ObtainedSingleItem],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

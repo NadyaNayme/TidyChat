@@ -100,9 +100,6 @@ internal static class ObtainCurrencyHelper
         return hideTomestoneById.TryGetValue(tomestone.RowId, out var hide) && hide;
     }
 
-    public static bool IsTomestoneWeeklyCapMessage(string normalizedText) =>
-        L10N.Get(ChatStrings.TomestoneWeeklyCap).IsMatch(normalizedText);
-
     public static bool TryResolveTomestoneLogMessage(
         string normalizedText,
         IReadOnlyList<TomestoneInfo> tomestones,

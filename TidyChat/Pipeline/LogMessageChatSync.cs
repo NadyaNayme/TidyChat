@@ -67,9 +67,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
 
             if (Take(e => e.Kind is Kind.Block or Kind.NonRuleBlock && TextMatches(e, candidates)) is { } blocked)
             {
-                return config.ShowObtainedItems && ObtainCurrencyHelper.IsGenericItemObtainLine(normalizedText)
-                    ? new(LogMessageChatEffect.None, null)
-                    : new(LogMessageChatEffect.PreserveHidden, blocked.Rule ?? "LogMessage");
+                return new(LogMessageChatEffect.PreserveHidden, blocked.Rule ?? "LogMessage");
             }
 
             if (config.HideInventoryItemAdded && LogMessageHelper.MatchesInventoryAddedLine(normalizedText) &&

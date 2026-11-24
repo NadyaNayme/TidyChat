@@ -255,7 +255,9 @@ public static partial class Rules
             LogMessageIds =
             [
                 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066,
-                2067, 2068, 2069
+                2067, 2068, 2069,
+                2374, // The door to Silence opens.
+                2824, 2825 // Castrum Abania: the strength of Inferno's arm grows
             ]
         },
         new()
