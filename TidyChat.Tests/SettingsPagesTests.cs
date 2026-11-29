@@ -10,11 +10,11 @@ namespace TidyChat.Tests;
 [TestFixture]
 public class SettingsPagesTests
 {
-    // no UI on purpose: always-on rules, legacy migration sources, the master switch's own commands, tool pages' own controls
+    // no UI on purpose: always-on rules, legacy migration sources, tool pages' own controls
     private static readonly HashSet<string> BoolsWithoutToggle = new(StringComparer.Ordinal)
     {
-        nameof(Configuration.ShowGlamourDresserOutfit),
-        nameof(Configuration.ShowLureAttemptMessages),
+        "ShowGlamourAltered",
+        "ShowLureMessages",
         nameof(Configuration.ShowPartyDissolved),
         nameof(Configuration.ShowPartyCountdown),
         nameof(Configuration.ShowReadyCheckMessages),

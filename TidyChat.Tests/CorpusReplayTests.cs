@@ -20,7 +20,6 @@ using TidyChat.Settings;
 using TidyChat.Utility;
 namespace TidyChat.Tests;
 
-// replays the local, git-excluded capture corpus against the real game data; skips on machines without either
 [TestFixture]
 [NonParallelizable]
 public class CorpusReplayTests
@@ -237,7 +236,6 @@ public class CorpusReplayTests
             ("recorded", null),
             ("all-off", c => ruleToggles.ForEach(p => p.SetValue(c, false))),
             ("all-on", c => ruleToggles.ForEach(p => p.SetValue(c, true))),
-            // debug mode writes the deciding rules into each line instead of hiding it
             ("recorded-debug", c => c.EnableDebugMode = true)
         ];
         foreach (var (name, tweak) in variants)

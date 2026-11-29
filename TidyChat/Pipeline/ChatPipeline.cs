@@ -3,7 +3,6 @@ using System.Threading;
 using static TidyChat.TidyChatPlugin;
 namespace TidyChat.Pipeline;
 
-// decides and applies everything for one printed chat line; the plugin only forwards the game event
 internal sealed partial class ChatPipeline
 {
     private const string EchoPassthroughRuleName = "Echo passthrough";
@@ -19,7 +18,6 @@ internal sealed partial class ChatPipeline
 
     internal Configuration Configuration { get; set; } = null!;
 
-    // the plugin routes this through its debug-log dedup
     internal Action<string> EmitBlockedXllog { get; set; } = static _ => { };
 
     // the corpus replay swaps these for recorded party rows and to skip the unsafe UIState read
@@ -158,7 +156,6 @@ internal sealed partial class ChatPipeline
         bool isHandled;
         if (announcementAction is not ServerAnnouncementChatAction.None)
         {
-            // Skip channel rules, but still FinishChatHandling so custom filters can override.
             isHandled = announcementAction is ServerAnnouncementChatAction.Hide;
             rulesMatched = ["ServerAnnouncement"];
         }

@@ -8,8 +8,6 @@ using TidyChat.Data;
 using TidyChat.Localization.Data;
 namespace TidyChat.Tests;
 
-// a German/French/Japanese match word must appear in the rule's own LogMessage template wherever the English one does,
-// otherwise the toggle can't match its line on that client
 [TestFixture]
 [NonParallelizable]
 public class GameTextMatchTests

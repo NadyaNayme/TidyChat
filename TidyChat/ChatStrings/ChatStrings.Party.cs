@@ -3,7 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/1350?pretty=true">/instance text</see>
     public static readonly LocalizedStrings InstancedArea = new()
     {
         Jpn = ["で現在のインスタンスを再確認できます。"],
@@ -11,7 +10,6 @@ public static partial class ChatStrings
         Deu = ["instanziierten", "areal"],
         Fra = ["dans", "quelle", "instance", "vous", "trouvez"]
     };
-    /// <see href="https://xivapi.com/LogMessage/926?pretty=true">Received Player Commendation</see>
     public static readonly LocalizedStrings PlayerCommendation = new()
     {
         Jpn = ["mip", "推薦を獲得しました"],
@@ -26,7 +24,6 @@ public static partial class ChatStrings
         Deu = ["der gruppe von", "beigetreten"],
         Fra = ["vous", "rejoignez", "l'équipe"]
     };
-    /// <see href="https://xivapi.com/LogMessage/7444?pretty=true">Cross-world party formed.</see>
     public static readonly LocalizedStrings CrossWorldPartyFormed = new()
     {
         Jpn = ["クロスワールドパーティを作成しました", "クロスワールドパーティは通常パーティと異なるため", "パーティに対して影響するアクションの効果が得られなくなります"],
@@ -34,7 +31,6 @@ public static partial class ChatStrings
         Deu = ["weltenübergreifende", "statuseffekte", "normalerweise"],
         Fra = ["certaines", "appliqueront", "équipiers"]
     };
-    /// <see href="https://xivapi.com/LogMessage/1?pretty=true">You invite … to a party.</see>
     public static readonly LocalizedStrings InviteSent = new()
     {
         Jpn = ["誘い"],
@@ -42,7 +38,6 @@ public static partial class ChatStrings
         Deu = ["eingeladen"],
         Fra = ["invitez"]
     };
-    /// <see href="https://xivapi.com/LogMessage/3?pretty=true">… invites you to a party.</see>
     public static readonly LocalizedStrings InvitedBy = new()
     {
         Jpn = ["誘われ"],
@@ -50,7 +45,6 @@ public static partial class ChatStrings
         Deu = ["eingeladen"],
         Fra = ["invite"]
     };
-    /// <see href="https://xivapi.com/LogMessage/60?pretty=true">… joins the party.</see>
     public static readonly LocalizedStrings InviteeJoins = new()
     {
         Jpn = ["参加"],
@@ -58,7 +52,6 @@ public static partial class ChatStrings
         Deu = ["beigetreten"],
         Fra = ["rejoint", "équipe"]
     };
-    /// <see href="https://xivapi.com/LogMessage/73?pretty=true">The party has been disbanded.</see>
     public static readonly LocalizedStrings PartyDisband = new()
     {
         Jpn = ["解散"],
@@ -66,7 +59,6 @@ public static partial class ChatStrings
         Deu = ["aufgelöst"],
         Fra = ["dissoute"]
     };
-    /// <see href="https://xivapi.com/LogMessage/72?pretty=true">You dissolve the party.</see>
     public static readonly LocalizedStrings PartyDissolved = new()
     {
         Jpn = ["解散"],
@@ -74,7 +66,6 @@ public static partial class ChatStrings
         Deu = ["aufgelöst"],
         Fra = ["dissoute"]
     };
-    /// <see href="https://xivapi.com/LogMessage/440?pretty=true">You have been offered a Teleport …</see>
     public static readonly LocalizedStrings OfferedTeleport = new()
     {
         Jpn = ["テレポ"],

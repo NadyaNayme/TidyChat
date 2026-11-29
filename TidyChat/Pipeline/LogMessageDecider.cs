@@ -27,7 +27,6 @@ public readonly record struct LogMessageVerdict(
 
 internal static class LogMessageDecider
 {
-    // text is LogMessageHelper.TryExtractText's result, or null when the line could not be formatted
     public static LogMessageVerdict Decide(uint logMessageId, int parameterCount, string? text,
         Configuration config)
     {

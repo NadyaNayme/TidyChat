@@ -3,7 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/1096?pretty=true">Location affects gathering rate (1096).</see>
     public static readonly LocalizedStrings LocationAffects = new()
     {
         Jpn = ["採集場所", "特質", "獲得率"],
@@ -20,10 +19,6 @@ public static partial class ChatStrings
         Fra = ["propriétés", "augmentation", "collection"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5551?pretty=true">
-    ///     This location affects the chance your meticulous actions do
-    ///     not reduce integrity!
-    /// </see>
     public static readonly LocalizedStrings LocationMeticulousIntegrity = new()
     {
         Jpn = ["採集場所の特質が", "慎重純化の追加効果発生率に影響を及ぼした"],
@@ -56,10 +51,6 @@ public static partial class ChatStrings
         Fra = ["plus", "importantes", "récoltes"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1097?pretty=true">
-    ///     The location affects your chance of receiving the Gatherer's
-    ///     Boon!
-    /// </see>
     public static readonly LocalizedStrings GatherersBoon = new()
     {
         Jpn = ["ボーナス"],
@@ -68,11 +59,6 @@ public static partial class ChatStrings
         Fra = ["plus", "grandes", "chances"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/11172?pretty=true">You earn a score of N from Gatherer's Boon.</see>
-    /// <see href="https://xivapi.com/LogMessage/11173?pretty=true">
-    ///     You earn a score of N for achieving M successive chains and
-    ///     a score of P from Gatherer's Boon.
-    /// </see>
     public static readonly LocalizedStrings GatherersBoonScore = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -81,10 +67,6 @@ public static partial class ChatStrings
         Fra = ["obtenez", "évaluation", "supplémentaire"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1098?pretty=true">
-    ///     The location has increased integrity, and affects the number
-    ///     of your gathering attempts!
-    /// </see>
     public static readonly LocalizedStrings GatheringAttempts = new()
     {
         Jpn = ["耐久", "採集回数"],
@@ -93,10 +75,6 @@ public static partial class ChatStrings
         Fra = ["tentatives", "récolte", "supplémentaires"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1063?pretty=true">You begin mining.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/1064?pretty=true">You begin quarrying.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/1065?pretty=true">You begin logging.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/1066?pretty=true">You begin harvesting.</seealso>
     public static readonly LocalizedStrings GatheringBegin = new()
     {
         Jpn = ["開始"],
@@ -105,10 +83,6 @@ public static partial class ChatStrings
         Fra = ["commencez"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1067?pretty=true">You finish mining.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/1068?pretty=true">You finish quarrying.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/1069?pretty=true">You finish logging.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/1070?pretty=true">You finish harvesting.</seealso>
     public static readonly LocalizedStrings GatheringFinish = new()
     {
         Jpn = ["終え"],
@@ -133,14 +107,6 @@ public static partial class ChatStrings
         Fra = ["perdu", "la", "trace"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1102?pretty=true">
-    ///     You have been granted an additional gathering attempt at
-    ///     this mineral deposit.
-    /// </see>
-    /// <seealso href="https://xivapi.com/LogMessage/1103?pretty=true">
-    ///     You have been granted an additional gathering attempt at
-    ///     this rocky outcropping.
-    /// </seealso>
     public static readonly LocalizedStrings GatheringAttemptGranted = new()
     {
         Jpn = ["採集回数", "復し"],
@@ -173,7 +139,6 @@ public static partial class ChatStrings
         Fra = ["nouveau", "mission", "enregistré"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10781?pretty=true">You complete the stellar mission "…".</see>
     public static readonly LocalizedStrings StellarMissionComplete = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -214,10 +179,6 @@ public static partial class ChatStrings
         Fra = ["NeedsLocalization"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10769?pretty=true">
-    ///     From the Mission in Progress window, press the Report
-    ///     button to complete the mission.
-    /// </see>
     public static readonly LocalizedStrings StellarReportMission = new()
     {
         Jpn = ["進行中ミッション", "ウィンドウから", "ミッションを完了してください"],
@@ -226,10 +187,6 @@ public static partial class ChatStrings
         Fra = ["cliquez", "valider", "terminer"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10815?pretty=true">
-    ///     Sequential missions are now available via the Stellar
-    ///     Missions interface.
-    /// </see>
     public static readonly LocalizedStrings StellarSequentialMissions = new()
     {
         Jpn = ["連続ミッション", "が発生しました", "コスモミッションから受注する事が可能です"],
@@ -238,10 +195,6 @@ public static partial class ChatStrings
         Fra = ["successives", "disponibles", "cosmiques"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10779?pretty=true">
-    ///     You completed the stellar mission "…" with a Gold Star
-    ///     rating.
-    /// </see>
     public static readonly LocalizedStrings StellarMissionCompleted = new()
     {
         Jpn = ["はコスモミッション", "をゴールドグレードでコンプリートした"],
@@ -266,10 +219,6 @@ public static partial class ChatStrings
         Fra = ["complétion", "enregistrée", "missions"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10879?pretty=true">
-    ///     Completion of "…" has been committed to your mission log
-    ///     with a Gold Star rating.
-    /// </see>
     public static readonly LocalizedStrings StellarMissionLogCommitted = new()
     {
         Jpn = ["の達成状況をゴールドグレードでミッションログに記録した"],
@@ -278,7 +227,6 @@ public static partial class ChatStrings
         Fra = ["complétion", "enregistrée", "missions"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10828?pretty=true">Mission evaluation complete.</see>
     public static readonly LocalizedStrings StellarMissionEvaluationComplete = new()
     {
         Jpn = ["コスモミッションの評価が確定しました"],
@@ -287,7 +235,6 @@ public static partial class ChatStrings
         Fra = ["évaluation", "mission", "définitif"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10827?pretty=true">You have no more items left for stellar reduction.</see>
     public static readonly LocalizedStrings StellarReductionNoItemsLeft = new()
     {
         Jpn = ["精選可能なアイテムを全て精選しました"],
@@ -296,10 +243,6 @@ public static partial class ChatStrings
         Fra = ["plus", "objets", "éthérolyser"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/11200?pretty=true">
-    ///     A mission below class A has been undertaken. Your gold
-    ///     count has been reset.
-    /// </see>
     public static readonly LocalizedStrings StellarMissionGoldCountReset = new()
     {
         Jpn = ["aクラス未満のミッションを開始した為", "ゴールドカウントがリセットされました"],
@@ -308,7 +251,6 @@ public static partial class ChatStrings
         Fra = ["démarré", "mission", "inférieure"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/11165?pretty=true">N minute(s) remaining to complete the mission.</see>
     public static readonly LocalizedStrings StellarMissionTimeRemaining = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -317,7 +259,6 @@ public static partial class ChatStrings
         Fra = ["NeedsLocalization"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/11174?pretty=true">You recover N GP.</see>
     public static readonly LocalizedStrings StellarGpRecoverySelf = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -326,7 +267,6 @@ public static partial class ChatStrings
         Fra = ["NeedsLocalization"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/11174?pretty=true">PlayerName recovers N GP.</see>
     public static readonly LocalizedStrings StellarGpRecoveryOther = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -367,7 +307,6 @@ public static partial class ChatStrings
         Fra = ["analyse", "vestige", "terminée"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3555?pretty=true">N … sands are obtained.</see>
     public static readonly LocalizedStrings AetherialReductionSands = new()
     {
         Jpn = ["手に入れ"],
@@ -375,7 +314,6 @@ public static partial class ChatStrings
         Deu = ["erhalten"],
         Fra = ["obtenez"]
     };
-    /// <see href="https://xivapi.com/LogMessage/3553?pretty=true">You successfully reduce … (Collectability: N).</see>
     public static readonly LocalizedStrings AetherialReductionSuccess = new()
     {
         Jpn = ["精選"],
@@ -383,8 +321,6 @@ public static partial class ChatStrings
         Deu = ["raffiniert"],
         Fra = ["éthérolysez"]
     };
-    /// <see href="https://xivapi.com/LogMessage/5550?pretty=true">This location grants an increase to item collectability!</see>
-    /// <see href="https://xivapi.com/LogMessage/3563?pretty=true">You receive a double bonus!</see>
     public static readonly LocalizedStrings AetherialReductionDoubleBonus = new()
     {
         Jpn = ["ダブルボーナスが発生した"],
@@ -400,7 +336,6 @@ public static partial class ChatStrings
         Deu = ["sammelstelle", "beeinflusst", "sammlerwerts"],
         Fra = ["propriétés", "augmentation", "collection"]
     };
-    /// <see href="https://xivapi.com/LogMessage/3549?pretty=true">You use Brazen Woodsman. Collectability increases by N.</see>
     public static readonly LocalizedStrings BrazenWoodsman = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -408,10 +343,6 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/3569?pretty=true">
-    ///     You use Meticulous Woodsman. Collector's intuition guides
-    ///     your hand.
-    /// </see>
     public static readonly LocalizedStrings MeticulousWoodsman = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -419,15 +350,6 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/5514?pretty=true">
-    ///     Your meticulous actions prove effective. Integrity is not
-    ///     reduced.
-    /// </see>
-    /// <see href="https://xivapi.com/LogMessage/5514?pretty=true">
-    ///     Your meticulous actions prove effective. Integrity is not
-    ///     reduced.
-    /// </see>
-    /// <seealso href="https://xivapi.com/LogMessage/5574?pretty=true">Revisit restored GP and granted integrity.</seealso>
     public static readonly LocalizedStrings AetherialReductionIntegrity = new()
     {
         Jpn = ["耐久", "減少"],

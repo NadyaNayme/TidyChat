@@ -3,8 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/1629?pretty=true">/isearch match summary.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/1438?pretty=true">/isearch location result lines.</seealso>
     public static readonly LocalizedStrings ItemSearchResults = new()
     {
         Jpn = ["含む", "所持"],
@@ -13,7 +11,6 @@ public static partial class ChatStrings
         Fra = ["contenant", "inventaire"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1631?pretty=true">/isearch item name lines (>> …).</see>
     public static readonly LocalizedStrings ItemSearchResultLine = new()
     {
         Jpn = [">>"],
@@ -22,7 +19,6 @@ public static partial class ChatStrings
         Fra = [">>"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1438?pretty=true">/isearch location result lines (stowage).</see>
     public static readonly LocalizedStrings LocationSearchStowage = new()
     {
         Jpn = ["あります"],
@@ -31,7 +27,6 @@ public static partial class ChatStrings
         Fra = ["trouvé"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1438?pretty=true">/isearch location result lines (equipped).</see>
     public static readonly LocalizedStrings LocationSearchEquipped = new()
     {
         Jpn = ["装備"],
@@ -40,7 +35,6 @@ public static partial class ChatStrings
         Fra = ["équipé"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1438?pretty=true">/isearch location result lines (total).</see>
     public static readonly LocalizedStrings LocationSearchTotal = new()
     {
         Jpn = ["見つかりました"],
@@ -49,7 +43,6 @@ public static partial class ChatStrings
         Fra = ["total"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/859?pretty=true">/playtime - Total Play Time: N days, N hours, N minutes.</see>
     public static readonly LocalizedStrings TotalPlayTime = new()
     {
         Jpn = ["累積プレイ時間"],
@@ -58,7 +51,6 @@ public static partial class ChatStrings
         Fra = ["temps", "jeu", "total"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/503?pretty=true">Aetheryte ticket ready message.</see>
     public static readonly LocalizedStrings AetheryteTicketReady = new()
     {
         Jpn = ["チケット", "使用"],
@@ -66,8 +58,6 @@ public static partial class ChatStrings
         Deu = ["ätheryt", "ticket", "bereit"],
         Fra = ["téléportation", "préparez"]
     };
-    /// <see href="https://xivapi.com/LogMessage/535?pretty=true">Aetheryte ticket use message.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/4591?pretty=true">Aetheryte ticket used with remaining count (System).</seealso>
     public static readonly LocalizedStrings AetheryteTicketUsed = new()
     {
         Jpn = ["チケット", "使用"],
@@ -75,7 +65,6 @@ public static partial class ChatStrings
         Deu = ["ätheryt", "ticket", "verwendet"],
         Fra = ["téléportation", "utilise"]
     };
-    /// <see href="https://xivapi.com/LogMessage/801?pretty=true">Changes saved.</see>
     public static readonly LocalizedStrings ChangesSaved = new()
     {
         Jpn = ["設定", "変更"],
@@ -83,7 +72,6 @@ public static partial class ChatStrings
         Deu = ["einstellungen", "geändert"],
         Fra = ["paramètres", "modifiés"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4242?pretty=true">Changes discarded.</see>
     public static readonly LocalizedStrings ChangesDiscarded = new()
     {
         Jpn = ["破棄"],
@@ -91,7 +79,6 @@ public static partial class ChatStrings
         Deu = ["verworfen"],
         Fra = ["annulés"]
     };
-    /// <see href="https://xivapi.com/LogMessage/802?pretty=true">Changes lost.</see>
     public static readonly LocalizedStrings ChangesLost = new()
     {
         Jpn = ["設定を破棄しました"],
@@ -99,7 +86,6 @@ public static partial class ChatStrings
         Deu = ["einstellungsänderungen wurden verworfen"],
         Fra = ["changements ont été annulés"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4763?pretty=true">Triple Triad matches allowed in current area.</see>
     public static readonly LocalizedStrings TripleTriadAllowed = new()
     {
         Jpn = ["カード対戦エリアに入った"],
@@ -107,7 +93,6 @@ public static partial class ChatStrings
         Deu = ["triple triad-areal betreten"],
         Fra = ["zone de duels de triple triade"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4764?pretty=true">Triple Triad matches not allowed in current area.</see>
     public static readonly LocalizedStrings TripleTriadNotAllowed = new()
     {
         Jpn = ["カード対戦エリアから離れた"],
@@ -116,7 +101,6 @@ public static partial class ChatStrings
         Fra = ["avez quitté la zone de duels"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/81?pretty=true">List updated.</see>
     public static readonly LocalizedStrings FriendListUpdated = new()
     {
         Jpn = ["サーチ結果を反映しました"],

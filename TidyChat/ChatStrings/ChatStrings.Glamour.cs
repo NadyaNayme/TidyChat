@@ -3,7 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/10508?pretty=true">You use a pot of … dye to change Dye N of … to …</see>
     public static readonly LocalizedStrings GearDyeApplied = new()
     {
         Jpn = ["に染色しました"],
@@ -11,7 +10,6 @@ public static partial class ChatStrings
         Deu = ["farbe", "benutzt"],
         Fra = ["teignez", "teinture"]
     };
-    /// <see href="https://xivapi.com/LogMessage/3911?pretty=true">You try on …</see>
     public static readonly LocalizedStrings TryOnGlamourPreview = new()
     {
         Jpn = ["を試着した"],
@@ -19,7 +17,6 @@ public static partial class ChatStrings
         Deu = ["probeweise", "angelegt"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4309?pretty=true">You cast a glamour …</see>
     public static readonly LocalizedStrings TryOnGlamourCast = new()
     {
         Jpn = ["武具投影した"],
@@ -27,7 +24,6 @@ public static partial class ChatStrings
         Deu = ["projizierst"],
         Fra = ["un mirage"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4529?pretty=true">Outfit glamour stored in dresser (7.1+).</see>
     public static readonly LocalizedStrings GlamourOutfitStored = new()
     {
         Jpn = ["として幻影化しました"],
@@ -35,7 +31,6 @@ public static partial class ChatStrings
         Deu = ["entfernt", "projiziert"],
         Fra = ["retiré", "transformé", "mirage"]
     };
-    /// <see href="https://xivapi.com/LogMessage/?pretty=true">Outfit glamour created in the dresser (7.1+).</see>
     public static readonly LocalizedStrings GlamourOutfitInto = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -43,7 +38,6 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4380?pretty=true">Projection added to glamour dresser (4380, 4534).</see>
     public static readonly LocalizedStrings GlamourDresserProjectionAdded = new()
     {
         Jpn = ["を幻影化して", "ミラージュドレッサーに保管しました"],
@@ -51,7 +45,6 @@ public static partial class ChatStrings
         Deu = ["projektion", "kommode", "gelegt"],
         Fra = ["transformé", "mirage", "coiffeuse"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4381?pretty=true">Projection removed from glamour dresser.</see>
     public static readonly LocalizedStrings GlamourDresserProjectionRemoved = new()
     {
         Jpn = ["ミラージュドレッサーから", "の幻影を破棄しました"],
@@ -59,7 +52,6 @@ public static partial class ChatStrings
         Deu = ["projektion", "kommode", "entfernt"],
         Fra = ["effacé", "mirage", "coiffeuse"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4383?pretty=true">Projection restored and removed from glamour dresser.</see>
     public static readonly LocalizedStrings GlamourDresserProjectionRestored = new()
     {
         Jpn = ["の幻影をアイテムに戻し", "ミラージュドレッサーから取り出した"],
@@ -67,7 +59,6 @@ public static partial class ChatStrings
         Deu = ["projektion", "zurückverwandelt", "entfernt"],
         Fra = ["retransformé", "mirage", "coiffeuse"]
     };
-    /// <see href="https://xivapi.com/LogMessage/?pretty=true">Other glamour dresser projection lines (7.1+).</see>
     public static readonly LocalizedStrings GlamourDresserProjection = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -75,7 +66,6 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/624?pretty=true">You store … in the armoire.</see>
     public static readonly LocalizedStrings GlamourArmoireStore = new()
     {
         Jpn = ["を愛蔵品キャビネットの", "へ収納した"],
@@ -83,7 +73,6 @@ public static partial class ChatStrings
         Deu = ["kostbarkeitenkabinett", "abgelegt"],
         Fra = ["remisez", "bahut", "personnel"]
     };
-    /// <see href="https://xivapi.com/LogMessage/625?pretty=true">You withdraw … from the armoire.</see>
     public static readonly LocalizedStrings GlamourArmoireWithdraw = new()
     {
         Jpn = ["を取り出した"],
@@ -91,7 +80,6 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4364?pretty=true">Glamours projected from plate N.</see>
     public static readonly LocalizedStrings GlamourPlateProjected = new()
     {
         Jpn = ["ミラージュプレート"],
@@ -99,7 +87,6 @@ public static partial class ChatStrings
         Deu = ["projektionsplatte"],
         Fra = ["planche", "mirage", "projetée"]
     };
-    /// <see href="https://xivapi.com/LogMessage/4378?pretty=true">Glamour plate partial apply error.</see>
     public static readonly LocalizedStrings TryOnGlamourPartialApply = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -107,7 +94,6 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
-    /// <see href="https://xivapi.com/LogMessage/1900?pretty=true">… equipped, but glamours could not be restored.</see>
     public static readonly LocalizedStrings GearsetGlamourRestoreFailed = new()
     {
         Jpn = ["ギアセット", "に装備変更しましたが", "武具投影の異なる装備品が適用されました"],
@@ -116,7 +102,6 @@ public static partial class ChatStrings
         Fra = ["équipée", "plusieurs", "différents"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/744?pretty=true">Your spiritbond with … is complete!</see>
     public static readonly LocalizedStrings SpiritboundGear = new()
     {
         Jpn = ["錬精度"],
@@ -124,7 +109,6 @@ public static partial class ChatStrings
         Deu = ["bindung"],
         Fra = ["symbiose"]
     };
-    /// <see href="https://xivapi.com/LogMessage/1388?pretty=true">N items repaired.</see>
     public static readonly LocalizedStrings GearItemsRepairedBulk = new()
     {
         Jpn = ["修理"],
@@ -132,7 +116,6 @@ public static partial class ChatStrings
         Deu = ["gegenstände", "repariert"],
         Fra = ["objets", "réparé"]
     };
-    /// <see href="https://xivapi.com/LogMessage/5865?pretty=true">Portrait set as instant portrait.</see>
     public static readonly LocalizedStrings PortraitSetInstant = new()
     {
         Jpn = ["ポートレート"],

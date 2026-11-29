@@ -2,8 +2,6 @@ namespace TidyChat;
 
 public static partial class Rules
 {
-    // AddSystemRules preserves evaluation order (see CreateRules).
-
     private static readonly LocalizedFilterRule[] SystemDutyStatusRules =
     [
         new()

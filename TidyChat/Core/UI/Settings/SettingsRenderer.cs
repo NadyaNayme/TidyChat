@@ -264,7 +264,6 @@ internal static partial class SettingsPages
         ImGui.Unindent();
     }
 
-    // the number also prints lines this option doesn't cover (other options, other items), so a custom filter on it catches those too
     public static bool IsSharedNumber(string property, uint id) =>
         LogMessageDecider.IsSharedNumber(id) || RulesFor(property).Any(rule => rule.NeedsWords && rule.LogMessageIds!.Contains(id));
 

@@ -3,7 +3,6 @@ using NUnit.Framework;
 using TidyChat.Localization.Data;
 namespace TidyChat.Tests;
 
-// sample lines follow the game's own JA/DE/FR LogMessage templates, lowercased like normalized chat
 [TestFixture]
 public class LocalizedRegexTests
 {

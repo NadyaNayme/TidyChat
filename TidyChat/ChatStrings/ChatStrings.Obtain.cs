@@ -27,7 +27,6 @@ public static partial class ChatStrings
         Fra = ["obtenez", "pièce"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3538?pretty=true">Collectable gather obtain (LootNotice).</see>
     public static readonly LocalizedStrings ObtainedSingleItem = new()
     {
         Jpn = ["枚手に入れた"],
@@ -75,7 +74,6 @@ public static partial class ChatStrings
         Fra = ["materials"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/657?pretty=true">Other-player obtain (657 / 1259 templates)</see>
     public static readonly LocalizedStrings OtherObtainMarker = new()
     {
         Jpn = ["手に入れた"],
@@ -84,7 +82,6 @@ public static partial class ChatStrings
         Fra = ["obtient"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5180?pretty=true">You cast your lot / another player casts lot (5180)</see>
     public static readonly LocalizedStrings CastLot = new()
     {
         Jpn = ["you", "ロット"],
@@ -93,7 +90,6 @@ public static partial class ChatStrings
         Fra = ["lance", "dés"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1231?pretty=true">You roll Need/Greed / another player rolls (1231)</see>
     public static readonly LocalizedStrings LootRoll = new()
     {
         Jpn = ["you", "ダイス"],

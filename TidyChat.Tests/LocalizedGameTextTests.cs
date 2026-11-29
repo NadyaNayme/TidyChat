@@ -3,7 +3,6 @@ using NUnit.Framework;
 using TidyChat.Data;
 namespace TidyChat.Tests;
 
-// sample lines are built from the LogMessage templates (1231, 5180, 94, 743) in each client language
 [TestFixture]
 [NonParallelizable]
 public class LocalizedGameTextTests

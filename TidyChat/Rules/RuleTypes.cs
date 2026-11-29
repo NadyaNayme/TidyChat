@@ -44,8 +44,6 @@ public class LocalizedFilterRule
     // the words pick one item out of a message number that prints for many items, so the number alone can't decide
     public bool NeedsWords { get; init; }
 
-    // hide in chat only, no PreventOriginal, so other plugins (and SFX) still see the event
-
     public ObtainMarker ObtainMarker { get; init; }
 
     public uint? ObtainMarkerItemId { get; set; }

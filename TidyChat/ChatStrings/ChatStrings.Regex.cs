@@ -9,7 +9,6 @@ public static partial class ChatStrings
 
     private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
 
-    /// <see href="https://xivapi.com/Item/21072?pretty=true">Venture</see>
     public static readonly LocalizedRegex ObtainedVenture = new()
     {
         Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
@@ -18,7 +17,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous obtenez (?:une venture|\d{1,6} ventures)\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/Item/25?pretty=true">Wolf Marks</see>
     public static readonly LocalizedRegex ObtainedWolfMarks = new()
     {
         Jpn = new(@"(\d{1,3},)?\d{1,3} 対人戦績", RegexOptions, RegexTimeout),
@@ -27,7 +25,6 @@ public static partial class ChatStrings
         Fra = new(@"^(vous|you) (a|avez) reçu \d{1,6} marque de loup\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/Item/27?pretty=true">Allied Seals</see>
     public static readonly LocalizedRegex ObtainedAlliedSeals = new()
     {
         Jpn = new(@"^同盟記章を(\d{1,3},)?\d{1,3}個手に入れた。$", RegexOptions, RegexTimeout),
@@ -36,7 +33,6 @@ public static partial class ChatStrings
         Fra = new(@"^(vous|you) obtenez \d{1,6} insignes alliés\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/Item/10307?pretty=true">Centurio Seals</see>
     public static readonly LocalizedRegex ObtainedCenturioSeals = new()
     {
         Jpn = new(@"^セントリオ記章を(\d{1,3},)?\d{1,3}個手に入れた。$", RegexOptions, RegexTimeout),
@@ -45,7 +41,6 @@ public static partial class ChatStrings
         Fra = new(@"^(vous|you) obtenez \d{1,6} insignes centurio\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/Item/41784?pretty=true">Sacks of Nuts</see>
     public static readonly LocalizedRegex ObtainedNuts = new()
     {
         Jpn = new(@"^モブハントの戦利品を(\d{1,3},)?\d{1,3}個手に入れた。$", RegexOptions, RegexTimeout),
@@ -54,9 +49,6 @@ public static partial class ChatStrings
         Fra = new(@"^(vous|you) obtenez \d{1,6} insignes de chasse\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/Item/20?pretty=true">Storm Seals</see>
-    /// <seealso href="https://xivapi.com/Item/21?pretty=true">Serpent Seals</seealso>
-    /// <seealso href="https://xivapi.com/Item/22?pretty=true">Flame Seals</seealso>
     public static readonly LocalizedRegex ObtainedSeals = new()
     {
         Jpn = new(@"の軍票(\d{1,3},)?\d{1,3}枚を手に入れた。$", RegexOptions, RegexTimeout),
@@ -86,8 +78,6 @@ public static partial class ChatStrings
         Fra = new(@"you|your|vous", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/2070?pretty=true">You are N or more levels above… / To join, use the level sync…</see>
-    /// <seealso href="https://xivapi.com/LogMessage/2166?pretty=true">Unable to attack FATE target…</seealso>
     public static readonly LocalizedRegex FateLevelSyncOrTooHighRegex = new()
     {
         Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
@@ -114,8 +104,6 @@ public static partial class ChatStrings
         Fra = new(@"^(?!vous )", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/4?pretty=true">You leave the party.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/69?pretty=true">You have left the party. / Name has left the party.</seealso>
     public static readonly LocalizedRegex LeftPartyRegex = new()
     {
         Jpn = new(@"離脱", RegexOptions, RegexTimeout),
@@ -132,10 +120,6 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/557?pretty=true">You defeat …</see>
-    /// <seealso href="https://xivapi.com/LogMessage/558?pretty=true">You are defeated by …</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/559?pretty=true">… are defeated.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/560?pretty=true">You are revived.</seealso>
     public static readonly LocalizedRegex PvpCombatMessageRegex = new()
     {
         Jpn = new(@"^.+は、(?:.+を倒した|.+に倒された|力尽きた|戦闘不能から蘇生した)。$", RegexOptions, RegexTimeout),
@@ -146,8 +130,6 @@ public static partial class ChatStrings
         Fra = new(@"^.+ conscience\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/700?pretty=true">… equipped.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/755?pretty=true">“…” equipped.</seealso>
     // no bare "equipped" token: 700 is only " equipped." and would hit ARR relic quest lines
     public static readonly LocalizedRegex GearsetEquippedRegex = new()
     {
@@ -157,7 +139,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous vous équipez.+$", RegexOptions, RegexTimeout)
     };
 
-    /// ARR relic quest warning (no LogMessage row): "In order to receive/advance the quest …, you must be equipped with…"
     public static readonly LocalizedRegex QuestEquipmentRequirementRegex = new()
     {
         Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
@@ -166,7 +147,6 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/561?pretty=true">You change to …</see>
     public static readonly LocalizedRegex JobChangeRegex = new()
     {
         Jpn = new(@"^youは「.+」にチェンジした。$", RegexOptions, RegexTimeout),
@@ -175,7 +155,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous êtes maintenant .+\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/756?pretty=true">“…” registered.</see>
     public static readonly LocalizedRegex JobRegisteredRegex = new()
     {
         Jpn = new(@"^ギアセット.*「.+」を登録しました。$", RegexOptions, RegexTimeout),
@@ -184,7 +163,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous enregistrez la tenue “.+”\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1281?pretty=true">You change to … (specialist).</see>
     public static readonly LocalizedRegex JobSpecialistChangeRegex = new()
     {
         Jpn = new(@"^youは「マイスター.+」にチェンジした。$", RegexOptions, RegexTimeout),
@@ -193,7 +171,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous \S+ maintenant .+ \(spécialiste\)\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <summary>Community hunt relay lines (e.g. Rank S: Name Zone (x, y) &lt;World&gt;).</summary>
     public static readonly LocalizedRegex HuntSRankRelayRegex = new()
     {
         Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
@@ -202,7 +179,6 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    /// <summary>Community SS-rank hunt relay lines.</summary>
     public static readonly LocalizedRegex HuntSSRankRelayRegex = new()
     {
         Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
@@ -220,7 +196,6 @@ public static partial class ChatStrings
         Fra = new(@"mode de discussion", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/501?pretty=true">… readies …</see>
     public static readonly LocalizedRegex CombatEnemyReadiesRegex = new()
     {
         Jpn = new(@"^(?<actor>(?!youは).+?)は「(?<ability>.+?)」の構え。?$", RegexOptions, RegexTimeout),
@@ -229,7 +204,6 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/533?pretty=true">… uses …</see>
     public static readonly LocalizedRegex CombatEnemyUsesRegex = new()
     {
         Jpn = new(@"^(?<actor>(?!youの).+?)の「(?<ability>.+?)」(?:\s*\(\d+x\))?$", RegexOptions, RegexTimeout),
@@ -238,7 +212,6 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10922?pretty=true">You receive N … (trade window item preview).</see>
     public static readonly LocalizedRegex TradeReceiveItemsRegex = new()
     {
         Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
@@ -255,8 +228,6 @@ public static partial class ChatStrings
         Fra = new(@"(?:grade \d|vous détectez)", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/588?pretty=true">Gain experience (588, 589, 4466, …)</see>
-    /// <seealso href="https://xivapi.com/LogMessage/549?pretty=true">BattleSystem XP / chain bonus</seealso>
     public static readonly LocalizedRegex OthersCastLot = new()
     {
         Jpn = new(@"^\w+[ .].+は.+にロットした", RegexOptions, RegexTimeout),
@@ -273,9 +244,6 @@ public static partial class ChatStrings
         Fra = new(@"(.*) jette les dés \((besoin|cupidité)\) pour (.*)\. \d{1,2}", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/657?pretty=true">Shared obtain template (tomestone lines)</see>
-    /// <seealso href="https://xivapi.com/LogMessage/2164?pretty=true">Tomestone obtain (alternate template)</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/2165?pretty=true">Tomestone obtain (alternate template)</seealso>
     public static readonly LocalizedRegex ObtainedTomestones = new()
     {
         Jpn = new(@"^アラガントームストーン:([^を]+)を(\d{1,3}個手に入れた|入手した)。$", RegexOptions, RegexTimeout),
@@ -286,7 +254,6 @@ public static partial class ChatStrings
         Fra = new(@"(vous|you) obtenez (\d{1,3},)?\d{1,3} Mémoquartz allagois (\w+)", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/2174?pretty=true">Tomestone weekly cap reached</see>
     public static readonly LocalizedRegex TomestoneWeeklyCap = new()
     {
         Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
@@ -303,7 +270,6 @@ public static partial class ChatStrings
         Fra = new(@"NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/4415?pretty=true">You obtain a stack of mark bills.</see>
     public static readonly LocalizedRegex MarkBillObtainRegex = new()
     {
         Jpn = new(@"^(?:you obtain(?:ed)?)\s+a stack of\s+(?<bill>.+?\s+bills?)\.?$", RegexOptions, RegexTimeout),
@@ -313,7 +279,6 @@ public static partial class ChatStrings
         Fra = new(@"^(?:vous avez obtenu)\s+une pile de\s+(?<bill>.+?\s+bills?)\.?$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/9330?pretty=true">You sense your mark to the north.</see>
     // sheet templates hardcode "north"; chat substitutes the real direction
     public static readonly LocalizedRegex MarkBillSenseDirectionRegex = new()
     {
@@ -323,7 +288,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous ressentez la présence d'un monstre d'élite (?:au |à l)", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/9333?pretty=true">You no longer sense the presence of your mark...</see>
     public static readonly LocalizedRegex MarkBillSenseLostRegex = new()
     {
         Jpn = new(@"^手配書に記載されたリスキーモブの気配が消失した", RegexOptions, RegexTimeout),
@@ -332,7 +296,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous ne ressentez plus la présence du monstre d'élite", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1531?pretty=true">Duty has begun.</see>
     // anchored to the full line so event lines like the aramitama Lifestream FATE don't match
     public static readonly LocalizedRegex DutyHasBegunRegex = new()
     {
@@ -342,7 +305,6 @@ public static partial class ChatStrings
         Fra = new(@"^la mission [«""“]?(?<duty>.+?)[»""”]? commence\.?$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/748?pretty=true">Market board item sold (after fees).</see>
     public static readonly LocalizedRegex MarketItemSoldRegex = new()
     {
         Jpn = new(@"you put up for sale.*?(?:has|have) sold for (?<gil>[\d,]+) gil", RegexOptions, RegexTimeout),
@@ -361,7 +323,6 @@ public static partial class ChatStrings
         Fra = new(@"^la porte de la (?<chamber>1|2|3|4|5|6)(?:re|e) salle s'ouvre\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/7224?pretty=true">Deep dungeon trap (7224-7229)</see>
     public static readonly LocalizedRegex TrapTriggered = new()
     {
         Jpn = new(@"トラップが発動した！.*退出させられた", RegexOptions, RegexTimeout),
@@ -374,7 +335,6 @@ public static partial class ChatStrings
 
     #region Housing
 
-    /// <see href="https://xivapi.com/LogMessage/3379?pretty=true">PlaceName, Ward N - housing ward entry.</see>
     public static readonly LocalizedRegex HousingWardEntryRegex = new()
     {
         Jpn = new(@"^第\d+区\.?$", RegexOptions, RegexTimeout),
@@ -383,7 +343,6 @@ public static partial class ChatStrings
         Fra = new(@"^.+ - secteur \d+\.?$", RegexOptions, RegexTimeout)
     };
 
-    /// UI strings from CmnDefHousingSignboard - no LogMessage sheet row.
     public static readonly LocalizedRegex HousingLotteryMessageRegex = new()
     {
         Jpn = new(@"^(?:第\d+区 \d+番地の抽選|応募番号|ハウジング」タブ)", RegexOptions, RegexTimeout),
@@ -400,7 +359,6 @@ public static partial class ChatStrings
 
     #region Materia
 
-    /// <see href="https://xivapi.com/LogMessage/1954?pretty=true">You receive … (materia retrieval).</see>
     public static readonly LocalizedRegex MateriaRetrievedRegex = new()
     {
         Jpn = new(@"回収に成功", RegexOptions, RegexTimeout),
@@ -413,8 +371,6 @@ public static partial class ChatStrings
 
     #region Friend list
 
-    /// <see href="https://xivapi.com/LogMessage/7487?pretty=true">You send a friend request to …</see>
-    /// <seealso href="https://xivapi.com/LogMessage/10?pretty=true">Legacy friend request line.</seealso>
     public static readonly LocalizedRegex FriendRequestSentRegex = new()
     {
         Jpn = new(@"^.+へフレンド申請をしました。", RegexOptions, RegexTimeout),
@@ -423,7 +379,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous envoyez une requête d.ami à .+\.", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/78?pretty=true">… is now on your friend list.</see>
     public static readonly LocalizedRegex FriendListAddedRegex = new()
     {
         Jpn = new(@"^.+がフレンドになりました。$", RegexOptions, RegexTimeout),
@@ -436,7 +391,6 @@ public static partial class ChatStrings
 
     #region Party
 
-    /// <see href="https://xivapi.com/LogMessage/3790?pretty=true">You have commenced a ready check.</see>
     public static readonly LocalizedRegex ReadyCheckCommencedRegex = new()
     {
         Jpn = new(@"^レディチェックを開始しました。$", RegexOptions, RegexTimeout),
@@ -445,7 +399,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous avez lancé un appel de préparation\.?$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3791?pretty=true">… initiated a ready check.</see>
     public static readonly LocalizedRegex ReadyCheckInitiatedRegex = new()
     {
         Jpn = new(@"^.+がレディチェックを開始しました。$", RegexOptions, RegexTimeout),
@@ -454,7 +407,6 @@ public static partial class ChatStrings
         Fra = new(@"^un appel de préparation a été lancé par .+\.?$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3794?pretty=true">Ready check complete.</see>
     public static readonly LocalizedRegex ReadyCheckCompleteRegex = new()
     {
         Jpn = new(@"^レディチェックが完了しました。$", RegexOptions, RegexTimeout),
@@ -467,11 +419,6 @@ public static partial class ChatStrings
 
     #region System
 
-    /// <see href="https://xivapi.com/LogMessage/3850?pretty=true">Master volume set to …</see>
-    /// <seealso href="https://xivapi.com/LogMessage/3856?pretty=true">Own sound effects volume set to …</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/3860?pretty=true">Master volume unmuted (chat also substitutes muted).</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/3869?pretty=true">Mount BGM volume muted.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/3871?pretty=true">Performance volume unmuted (chat also substitutes muted).</seealso>
     public static readonly LocalizedRegex VolumeControlRegex = new()
     {
         Jpn = new(
@@ -490,7 +437,6 @@ public static partial class ChatStrings
 
     #endregion System
 
-    /// <see href="https://xivapi.com/LogMessage/2069?pretty=true">The blasting cap drops a six-onze pinch of firesand.</see>
     public static readonly LocalizedRegex DungeonMechanicDropsRegex = new()
     {
         Jpn = new(@"^.+が.+を落とした！$", RegexOptions, RegexTimeout),
@@ -499,10 +445,6 @@ public static partial class ChatStrings
         Fra = new(@"^.+ fait tomber .+\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1051?pretty=true">You obtain nothing.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/1052?pretty=true">You obtain nothing.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/1055?pretty=true">You obtain nothing.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/1056?pretty=true">You obtain nothing.</seealso>
     public static readonly LocalizedRegex GatheringObtainNothingRegex = new()
     {
         Jpn = new(@"^(?:.+は)?何も入手できなかった。$", RegexOptions, RegexTimeout),
@@ -511,8 +453,6 @@ public static partial class ChatStrings
         Fra = new(@"^.+ n'\S+ rien\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3549?pretty=true">You use Brazen Woodsman/Prospector…</see>
-    /// <seealso href="https://xivapi.com/LogMessage/3569?pretty=true">You use Meticulous Woodsman/Prospector…</seealso>
     public static readonly LocalizedRegex GatheringUsesCollectabilityActionRegex = new()
     {
         Jpn = new(@"^.+の「(?:大胆|慎重)純化」", RegexOptions, RegexTimeout),
@@ -521,7 +461,6 @@ public static partial class ChatStrings
         Fra = new(@"^.+ sélection (?:instinctive|méthodique)\b", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1119?pretty=true">The fish gets away...</see>
     public static readonly LocalizedRegex FishGetsAwayRegex = new()
     {
         Jpn = new(@"逃げられてしまった", RegexOptions, RegexTimeout),
@@ -530,7 +469,6 @@ public static partial class ChatStrings
         Fra = new(@"^le poisson a réussi à se défaire de l['’]hameçon", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1110?pretty=true">You cast your line at .</see>
     public static readonly LocalizedRegex CurrentFishingHoleRegex = new()
     {
         Jpn = new(@"釣りを開始した", RegexOptions, RegexTimeout),
@@ -539,7 +477,6 @@ public static partial class ChatStrings
         Fra = new(@"^(?:vous commencez à pêcher\.|point de pêche\s*:.+)$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10965?pretty=true">You sense the presence of … silver/bronze coffer(s)…</see>
     public static readonly LocalizedRegex TreasureCofferSenseRegex = new()
     {
         Jpn = new(@"^このエリアから、銀の宝箱.+個、銅の宝箱.+個の気配を感じる……！$", RegexOptions, RegexTimeout),
@@ -550,7 +487,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous ressentez la présence de .+ coffres? en argent et .+ coffres? en bronze dans cette zone\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10966?pretty=true">There appear to be no treasure coffers…</see>
     public static readonly LocalizedRegex NoTreasureCofferSenseRegex = new()
     {
         Jpn = new(@"^このエリアには、今は宝箱はなさそうだ", RegexOptions, RegexTimeout),
@@ -559,7 +495,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous ne ressentez la présence d'aucun coffre dans cette zone", RegexOptions, RegexTimeout)
     };
 
-    /// <summary>Eureka (9003-9006) and Occult Crescent (10986-10989) directional pot senses.</summary>
     public static readonly LocalizedRegex TreasurePotSenseRegex = new()
     {
         Jpn = new(@"^財宝の気配を、.+方向の(?:とても)?(?:近く|遠く)から感じているようだ", RegexOptions, RegexTimeout),
@@ -568,7 +503,6 @@ public static partial class ChatStrings
         Fra = new(@"^le trésor est (?:tout près|non loin|assez loin|très loin) d'ici, .+\s*!$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10997?pretty=true">You sense no happy bunnies…</see>
     public static readonly LocalizedRegex HappyBunnyAbsentRegex = new()
     {
         Jpn = new(@"^近くにしあわせうさぎの気配は感じられない", RegexOptions, RegexTimeout),
@@ -577,7 +511,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous ne ressentez pas la présence d'un lapin du bonheur dans les environs", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10996?pretty=true">fortune carrot / happy bunny offer</see>
     public static readonly LocalizedRegex HappyBunnyOfferRegex = new()
     {
         Jpn = new(@"^しあわせうさぎは、フォーチュンカロットのお礼に財宝を譲りたいようだ！$", RegexOptions, RegexTimeout),
@@ -587,7 +520,6 @@ public static partial class ChatStrings
         Fra = new(@"^le lapin du bonheur veut vous offrir un trésor pour vous remercier\s*!$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3510?pretty=true">Mooch to land an even bigger catch!</see>
     public static readonly LocalizedRegex MoochTipRegex = new()
     {
         Jpn = new(@"^泳がせ釣りのチャンス！$", RegexOptions, RegexTimeout),
@@ -596,7 +528,6 @@ public static partial class ChatStrings
         Fra = new(@"^ce poisson est parfait pour la pêche au vif\s*!$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3593?pretty=true">You land a fish usable with Mooch II.</see>
     public static readonly LocalizedRegex MoochIILandRegex = new()
     {
         Jpn = new(@"^アクション「泳がせ釣りii」のエサとなる魚を釣り上げた。$", RegexOptions, RegexTimeout),
@@ -605,7 +536,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous avez attrapé un poisson vous donnant l'opportunité d'utiliser pêche au vif ii\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/3594?pretty=true">You miss your chance to mooch…</see>
     public static readonly LocalizedRegex MoochMissRegex = new()
     {
         Jpn = new(@"^泳がせ釣りのチャンスを失った", RegexOptions, RegexTimeout),
@@ -614,7 +544,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous avez laissé échapper votre chance de pêche au vif", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5556?pretty=true">You keep … as swimbait.</see>
     public static readonly LocalizedRegex SwimbaitKeepRegex = new()
     {
         Jpn = new(@"^.+を泳がせ餌としてキープした。$", RegexOptions, RegexTimeout),
@@ -623,7 +552,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous conservez .+ comme appât pour la pêche au vif\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5557?pretty=true">You release … and keep … as swimbait.</see>
     public static readonly LocalizedRegex SwimbaitReleaseKeepRegex = new()
     {
         Jpn = new(@"^.+を放し、\s*.+を泳がせ餌としてキープした。$", RegexOptions, RegexTimeout),
@@ -632,7 +560,6 @@ public static partial class ChatStrings
         Fra = new(@"^vous relâchez .+ et conservez .+ comme appât pour la pêche au vif\.$", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5559?pretty=true">You release fish kept as swimbait.</see>
     public static readonly LocalizedRegex SwimbaitReleaseRegex = new()
     {
         Jpn = new(@"^泳がせ餌としてキープしていた魚を放した。$", RegexOptions, RegexTimeout),

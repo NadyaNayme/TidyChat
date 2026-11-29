@@ -3,7 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/1200?pretty=true">You successfully extract materia from …</see>
     public static readonly LocalizedStrings MateriaExtract = new()
     {
         Jpn = ["マテリア精製"],
@@ -12,7 +11,6 @@ public static partial class ChatStrings
         Fra = ["matérialisez"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1201?pretty=true">You successfully attach materia to …</see>
     public static readonly LocalizedStrings MateriaAttach = new()
     {
         Jpn = ["装着"],
@@ -21,7 +19,6 @@ public static partial class ChatStrings
         Fra = ["serti"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1202?pretty=true">You are unable to attach materia to …</see>
     public static readonly LocalizedStrings MateriaOvermeldFailure = new()
     {
         Jpn = ["装着", "失敗"],
@@ -30,7 +27,6 @@ public static partial class ChatStrings
         Fra = ["échoué"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1953?pretty=true">You attempt to remove the materia from …</see>
     public static readonly LocalizedStrings MateriaAttemptRemove = new()
     {
         Jpn = ["マテリア", "取り外し"],
@@ -39,7 +35,6 @@ public static partial class ChatStrings
         Fra = ["desserti", "matéria"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1955?pretty=true">… shatters …</see>
     public static readonly LocalizedStrings MateriaShatters = new()
     {
         Jpn = ["粉々"],

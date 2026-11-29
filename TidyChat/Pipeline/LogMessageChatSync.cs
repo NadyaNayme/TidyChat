@@ -34,7 +34,6 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
     private readonly Func<long> _now = now ?? (static () => Environment.TickCount64);
     private readonly Lock _lock = new();
 
-    // a verdict no chat line claimed: either the game printed nothing or the pairing missed it (id, blocked, hook text)
     internal Action<uint?, bool, string?>? Expired { get; set; }
 
     public void RememberAllow(uint? logMessageId, string? text, bool customFilter, Configuration config) =>

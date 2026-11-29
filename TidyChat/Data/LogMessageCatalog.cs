@@ -247,7 +247,6 @@ public static partial class LogMessageCatalog
         return false;
     }
 
-    // tells game system lines apart from Dalamud IChatGui.Print output on the chat path
     public static bool MatchesAnySystemTemplate(string normalizedText) =>
         MatchesAny(s_systemTemplateIds, normalizedText);
 
@@ -535,7 +534,6 @@ public static partial class LogMessageCatalog
         }
     }
 
-    // the own-obtain verb from LogMessage 750/751/1233 in each client language
     private static bool ContainsObtainVerb(string normalizedText) => L10N.Language switch
     {
         ClientLanguage.German => normalizedText.Contains("du hast ", StringComparison.Ordinal) &&

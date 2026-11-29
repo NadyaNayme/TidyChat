@@ -3,9 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/1156?pretty=true">You synthesize …</see>
-    /// <see href="https://xivapi.com/LogMessage/1157?pretty=true">You synthesize ×N …</see>
-    /// <see href="https://xivapi.com/LogMessage/1158?pretty=true">You synthesize.</see>
     public static readonly LocalizedStrings SynthesisComplete = new()
     {
         Jpn = ["完成"],
@@ -14,7 +11,6 @@ public static partial class ChatStrings
         Fra = ["fabriquez"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1150?pretty=true">You begin synthesizing …</see>
     public static readonly LocalizedStrings CraftingBeginSynthesizing = new()
     {
         Jpn = ["の製作を開始した"],
@@ -23,8 +19,6 @@ public static partial class ChatStrings
         Fra = ["commencez", "fabriquer"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1154?pretty=true">You use … Success!</see>
-    /// <seealso href="https://xivapi.com/LogMessage/5912?pretty=true">You use … Success!</seealso>
     public static readonly LocalizedStrings CraftingAbilitySuccess = new()
     {
         Jpn = ["成功"],
@@ -33,8 +27,6 @@ public static partial class ChatStrings
         Fra = ["utilisez", "succès"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1155?pretty=true">You use … Failure!</see>
-    /// <seealso href="https://xivapi.com/LogMessage/5913?pretty=true">You use … Failure!</seealso>
     public static readonly LocalizedStrings CraftingAbilityFailure = new()
     {
         Jpn = ["失敗"],
@@ -43,7 +35,6 @@ public static partial class ChatStrings
         Fra = ["NeedsLocalization"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1162?pretty=true">Progress increases …</see>
     public static readonly LocalizedStrings CraftingProgressIncrease = new()
     {
         Jpn = ["作業が", "進んだ"],
@@ -52,7 +43,6 @@ public static partial class ChatStrings
         Fra = ["progression", "augmente"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1164?pretty=true">Quality increases …</see>
     public static readonly LocalizedStrings CraftingQualityIncrease = new()
     {
         Jpn = ["品質が", "上昇した"],
@@ -61,7 +51,6 @@ public static partial class ChatStrings
         Fra = ["qualité", "augmente"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1167?pretty=true">Durability decreases …</see>
     public static readonly LocalizedStrings CraftingDurabilityDecrease = new()
     {
         Jpn = ["耐久が", "減少した"],
@@ -70,7 +59,6 @@ public static partial class ChatStrings
         Fra = ["solidité", "diminue"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1168?pretty=true">… removed from your bag.</see>
     public static readonly LocalizedStrings CraftingMaterialRemoved = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -79,7 +67,6 @@ public static partial class ChatStrings
         Fra = ["NeedsLocalization"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1169?pretty=true">You remove the following from your bag:</see>
     public static readonly LocalizedStrings CraftingRemoveFromBagHeader = new()
     {
         Jpn = ["は所持品から材料を取り出した"],
@@ -88,7 +75,6 @@ public static partial class ChatStrings
         Fra = ["matériaux", "suivants", "inventaire"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5918?pretty=true">All durability restored.</see>
     public static readonly LocalizedStrings CraftingDurabilityRestored = new()
     {
         Jpn = ["耐久が全回復した"],
@@ -97,7 +83,6 @@ public static partial class ChatStrings
         Fra = ["solidité", "entièrement", "restaurée"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1178?pretty=true">Proof of completion recorded in crafting log!</see>
     public static readonly LocalizedStrings CraftingLogProof = new()
     {
         Jpn = ["は製作手帳に", "を作った記録を残した"],
@@ -106,7 +91,6 @@ public static partial class ChatStrings
         Fra = ["fabrication", "carnet", "artisanat"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/1156?pretty=true">Name synthesizes …</see>
     public static readonly LocalizedStrings OtherSynthesis = new()
     {
         Jpn = ["完成"],
@@ -115,7 +99,6 @@ public static partial class ChatStrings
         Fra = ["fabrique"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5902?pretty=true">Trial synthesis …</see>
     public static readonly LocalizedStrings TrialSynthesis = new()
     {
         Jpn = ["製作練習"],
@@ -124,8 +107,6 @@ public static partial class ChatStrings
         Fra = ["synthèse", "essai"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/5533?pretty=true">You are now able to execute …</see>
-    /// <seealso href="https://xivapi.com/LogMessage/11365?pretty=true">Stellar mission able-to-execute.</seealso>
     public static readonly LocalizedStrings AbleToExecute = new()
     {
         Jpn = ["実行可能"],
@@ -134,8 +115,6 @@ public static partial class ChatStrings
         Fra = ["pouvez", "utiliser", "l'action"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/603?pretty=true">Buff effect gain (Inner Quiet, Multihook, etc.)</see>
-    /// <seealso href="https://xivapi.com/LogMessage/11366?pretty=true">Stellar mission buff effect gain.</seealso>
     public static readonly LocalizedStrings BuffEffectGain = new()
     {
         Jpn = ["」の効果"],

@@ -3,7 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    /// <see href="https://xivapi.com/LogMessage/10830?pretty=true">A new mech op directive has been issued.</see>
     public static readonly LocalizedStrings MechOpDirective = new()
     {
         Jpn = ["メカオペレーションが発令されました", "パイロットになりたい場合は", "搭乗希望エントリーをしましょう"],
@@ -11,11 +10,6 @@ public static partial class ChatStrings
         Deu = ["angefordert", "aufgerufen", "einsteigeerlaubnis"],
         Fra = ["intervention", "mécanique", "volontaire"]
     };
-    /// <see href="https://xivapi.com/LogMessage/10884?pretty=true">A red alert has been issued.</see>
-    /// <seealso href="https://xivapi.com/LogMessage/10881?pretty=true">The red alert has been resolved.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/10807?pretty=true">Moongate Hub red alert (critical missions).</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/11334?pretty=true">Red alert - critical missions available.</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/11335?pretty=true">Red alert in effect.</seealso>
     public static readonly LocalizedStrings CosmicRedAlert = new()
     {
         Jpn = ["NeedsLocalization"],
@@ -24,13 +18,6 @@ public static partial class ChatStrings
         Fra = ["alerte", "rouge"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10787?pretty=true">
-    ///     A modest contribution to the exploration initiative has
-    ///     been recorded.
-    /// </see>
-    /// <seealso href="https://xivapi.com/LogMessage/10788?pretty=true">A respectable contribution…</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/10789?pretty=true">A generous contribution…</seealso>
-    /// <seealso href="https://xivapi.com/LogMessage/10790?pretty=true">A sizable contribution…</seealso>
     public static readonly LocalizedStrings CosmicExplorationContribution = new()
     {
         Jpn = ["調査員により"],
@@ -71,7 +58,6 @@ public static partial class ChatStrings
         Fra = ["obtenez", "crédit", "cosmique"]
     };
 
-    /// <see href="https://xivapi.com/LogMessage/10859?pretty=true">You will receive additional cosmocredits.</see>
     public static readonly LocalizedStrings CosmocreditReceived = new()
     {
         Jpn = ["メカオペレーションのサポートにより", "コスモミッションの報酬クレジットが一定回数アップするようになった"],
