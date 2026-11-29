@@ -12,31 +12,25 @@ internal sealed partial class ChatPipeline
 {
     // callers must still run FinishChatHandling so custom Allow/Block filters can override
     private ServerAnnouncementChatAction HandleServerAnnouncements(IHandleableChatMessage message, ChatType chatType,
-        string normalizedText, bool protectedByShowRule)
+        string normalizedText)
     {
-        if (protectedByShowRule)
-        {
-            return ServerAnnouncementChatAction.None;
-        }
-        if (Configuration.ServerAnnouncementMode == ServerAnnouncementMode.ShowAll)
+        // Login announcements usually use System; some clients also deliver them on Notice/Urgent (#24).
+        if (Configuration.ServerAnnouncementMode == ServerAnnouncementMode.ShowAll ||
+            chatType is not (ChatType.System or ChatType.Notice or ChatType.Urgent))
         {
             return ServerAnnouncementChatAction.None;
         }
 
         var isWorldGreeting = ServerAnnouncementCatalog.IsWorldGreeting(normalizedText);
-        var isGenericGameWelcome = ServerAnnouncementCatalog.IsGenericGameWelcome(normalizedText);
         var isAnnouncement = ServerAnnouncementCatalog.IsAnnouncement(normalizedText);
-        if (!isWorldGreeting && !isAnnouncement)
+        if ((!isWorldGreeting && !isAnnouncement) ||
+            IsProtectedByActiveShowRule(chatType, normalizedText, message.Message.TextValue, out _))
         {
             return ServerAnnouncementChatAction.None;
         }
 
+        var isGenericGameWelcome = ServerAnnouncementCatalog.IsGenericGameWelcome(normalizedText);
         var isPhishing = ServerAnnouncementCatalog.IsPhishingWarning(normalizedText);
-        // Login announcements usually use System; some clients also deliver them on Notice/Urgent (#24).
-        if (chatType is not (ChatType.System or ChatType.Notice or ChatType.Urgent))
-        {
-            return ServerAnnouncementChatAction.None;
-        }
 
         var withinLoginWindow = DateTime.UtcNow < _serverAnnouncementLoginGraceEnd;
         var keepGenericGameWelcome =

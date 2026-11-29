@@ -1186,7 +1186,7 @@
     <value>Lautstärkeänderungen</value>
   </data>
   <data name="Setting_HideOrchestrionPlaying" xml:space="preserve">
-    <value>Orchestrion: „… wird nun wiedergegeben“</value>
+    <value>Orchestrion: „... wird nun wiedergegeben“</value>
   </data>
   <data name="Setting_ShowSearchForItemResults" xml:space="preserve">
     <value>Ergebnisse von /isearch</value>
@@ -1267,7 +1267,7 @@
     <value>Erhaltene Auftragsgegenstände</value>
   </data>
   <data name="Setting_HideInventoryItemAdded" xml:space="preserve">
-    <value>„… wurde deinem Inventar hinzugefügt“</value>
+    <value>„... wurde deinem Inventar hinzugefügt“</value>
   </data>
   <data name="Setting_ShowLootRoll" xml:space="preserve">
     <value>Deine Würfe (Bedarf und Gier)</value>
@@ -1333,7 +1333,7 @@
     <value>Weitere Syntheseschritte</value>
   </data>
   <data name="Setting_ShowAllOtherCrafting_Help" xml:space="preserve">
-    <value>Zeilen zu jedem Schritt wie „Du hast begonnen, durch Synthese … herzustellen“ sowie Änderungen von Qualität oder Haltbarkeit.</value>
+    <value>Zeilen zu jedem Schritt wie „Du hast begonnen, durch Synthese ... herzustellen“ sowie Änderungen von Qualität oder Haltbarkeit.</value>
   </data>
   <data name="Setting_ShowCraftingBuffEffectGain" xml:space="preserve">
     <value>Erhaltene Handwerks-Effekte</value>
@@ -1555,7 +1555,7 @@
     <value>Ätherkompass</value>
   </data>
   <data name="Setting_ShowSpideySenses" xml:space="preserve">
-    <value>„Du spürst eine bedrohliche Aura …“</value>
+    <value>„Du spürst eine bedrohliche Aura ...“</value>
   </data>
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>Feindliche Präsenz</value>
@@ -1783,7 +1783,7 @@
     <value>Debug-Modus</value>
   </data>
   <data name="Setting_EnableDebugMode_Help" xml:space="preserve">
-    <value>Zeilen werden nicht ausgeblendet, sondern mit der entscheidenden Regel und ihrer Meldungsnummer (#…) markiert, die du in einem eigenen Filter verwenden kannst.</value>
+    <value>Zeilen werden nicht ausgeblendet, sondern mit der entscheidenden Regel und ihrer Meldungsnummer (#...) markiert, die du in einem eigenen Filter verwenden kannst.</value>
   </data>
   <data name="Setting_DebugIncludeChannel" xml:space="preserve">
     <value>Kanalnamen in Debug-Zeilen anzeigen</value>
@@ -2317,5 +2317,11 @@ LogMessage-ID - #588 oder #748,4578. Blockiert oder erlaubt diese Spielmeldung a
   </data>
   <data name="Setting_ShowTradeReceiveItems_Help" xml:space="preserve">
     <value>Gegenstände, die du bei einem Handel erhältst.</value>
+  </data>
+  <data name="Settings_SharedTag" xml:space="preserve">
+    <value>(geteilt)</value>
+  </data>
+  <data name="Settings_SharedNumbersHint" xml:space="preserve">
+    <value>Eine (geteilte) Nummer gibt auch Zeilen aus, die diese Option nicht abdeckt, etwa andere Gegenstände oder Optionen. Ein eigener Filter darauf trifft auch diese.</value>
   </data>
 </root>

@@ -8,6 +8,22 @@ internal static class WhitelistTab
     // typed text only takes effect when the field is left, so half-typed patterns can't hide or show chat
     private static readonly Dictionary<PlayerName, string> PendingText = [];
 
+    // a field that is no longer drawn never reports leaving, so the window commits for it
+    public static void CommitPending(Configuration configuration)
+    {
+        if (PendingText.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var (filter, text) in PendingText)
+        {
+            filter.FirstName = text;
+        }
+        PendingText.Clear();
+        configuration.OnSettingChanged();
+    }
+
     public static void DrawContent(Configuration configuration)
     {
         Panel.Begin("whitelistOptions");

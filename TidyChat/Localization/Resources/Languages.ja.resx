@@ -2272,4 +2272,10 @@ LogMessage ID - #588や#748,4578。そのゲームメッセージをIDでブロ�
   <data name="Setting_ShowTradeReceiveItems_Help" xml:space="preserve">
     <value>トレードで受け取ったアイテム。</value>
   </data>
+  <data name="Settings_SharedTag" xml:space="preserve">
+    <value>（共通）</value>
+  </data>
+  <data name="Settings_SharedNumbersHint" xml:space="preserve">
+    <value>（共通）の番号は、他のアイテムや項目など、この項目の対象外の行にも使われます。カスタムフィルターで指定すると、それらの行にも適用されます。</value>
+  </data>
 </root>

@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Numerics;
 using System.Reflection;
 using TidyChat.Settings.Search;
+using TidyChat.Settings.Tabs;
 namespace TidyChat.Settings.UI;
 
 internal class PluginUI : Window, IDisposable
@@ -77,6 +78,7 @@ internal class PluginUI : Window, IDisposable
 
     public override void OnClose()
     {
+        WhitelistTab.CommitPending(configuration);
         configuration.PersistIfDirty();
         base.OnClose();
     }
@@ -117,6 +119,11 @@ internal class PluginUI : Window, IDisposable
 
         SettingsSearch.DrawSearchBar();
         ImGui.Spacing();
+
+        if (SettingsSearch.IsActive || !string.Equals(selectedPage.Key, "CustomFilters", StringComparison.Ordinal))
+        {
+            WhitelistTab.CommitPending(configuration);
+        }
 
         if (SettingsSearch.IsActive)
         {

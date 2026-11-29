@@ -127,14 +127,7 @@ internal sealed partial class ChatPipeline
         var announcementAction = ServerAnnouncementChatAction.None;
         if (logSync.Effect != LogMessageChatEffect.PreserveVisible)
         {
-            var protectedByShowRule = false;
-            if ((chatType is ChatType.System or ChatType.Notice or ChatType.Urgent) &&
-                Configuration.ServerAnnouncementMode != ServerAnnouncementMode.ShowAll)
-            {
-                protectedByShowRule =
-                    IsProtectedByActiveShowRule(chatType, normalizedText, message.Message.TextValue, out _);
-            }
-            announcementAction = HandleServerAnnouncements(message, chatType, normalizedText, protectedByShowRule);
+            announcementAction = HandleServerAnnouncements(message, chatType, normalizedText);
             if (announcementAction is ServerAnnouncementChatAction.None)
             {
                 if (!ChannelCanBeFiltered(chatType))

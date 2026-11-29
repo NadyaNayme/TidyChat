@@ -28,6 +28,15 @@ public static partial class Rules
         },
         new()
         {
+            Name = "ShowObtainedQuestItems",
+            Channel = ChatType.System,
+            Setting = c => c.ShowObtainedQuestItems,
+            LogMessageIds = [2031],
+            Pattern = PatternKind.None,
+            PreferLogMessageCatalog = true
+        },
+        new()
+        {
             Name = "ShowObtainedItems",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
@@ -80,7 +89,7 @@ public static partial class Rules
             Name = "ShowObtainedItems",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
-            LogMessageIds = [3208, 2031],
+            LogMessageIds = [3208],
             StringChecks = [ChatStrings.ObtainedSingleItem],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

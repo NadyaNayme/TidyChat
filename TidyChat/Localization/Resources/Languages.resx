@@ -1262,7 +1262,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Instant enemy abilities</value>
   </data>
   <data name="Setting_HideEnemyInstantCasts_Help" xml:space="preserve">
-    <value>Enemy "uses …" lines that had no "readies …" warning first.</value>
+    <value>Enemy "uses ..." lines that had no "readies ..." warning first.</value>
   </data>
   <data name="Page_System" xml:space="preserve">
     <value>System</value>
@@ -1562,7 +1562,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Other crafting steps</value>
   </data>
   <data name="Setting_ShowAllOtherCrafting_Help" xml:space="preserve">
-    <value>Step-by-step lines such as "You begin synthesizing…" and quality or durability changes.</value>
+    <value>Step-by-step lines such as "You begin synthesizing..." and quality or durability changes.</value>
   </data>
   <data name="Setting_ShowCraftingBuffEffectGain" xml:space="preserve">
     <value>Crafting buffs gained</value>
@@ -1580,7 +1580,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Gathering</value>
   </data>
   <data name="Setting_ShowGatheringSenses" xml:space="preserve">
-    <value>"You sense…" gathering points</value>
+    <value>"You sense..." gathering points</value>
   </data>
   <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
     <value>Begin and finish gathering</value>
@@ -1673,7 +1673,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Fisher's Intuition flavor text</value>
   </data>
   <data name="Setting_ShowFishingFlavorText_Help" xml:space="preserve">
-    <value>Fisher's Intuition lines ("the scent of baitfish…") and the flavor text for each fish's lure.</value>
+    <value>Fisher's Intuition lines ("the scent of baitfish...") and the flavor text for each fish's lure.</value>
   </data>
   <data name="Page_Emotes" xml:space="preserve">
     <value>Emotes</value>
@@ -1856,7 +1856,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Shorter mark bill reward lines</value>
   </data>
   <data name="Setting_BetterMarkBillMessage_Help" xml:space="preserve">
-    <value>Shortens "You obtain a stack of elite hunt bills." and hides the "Mark details can be viewed…" reminder.</value>
+    <value>Shortens "You obtain a stack of elite hunt bills." and hides the "Mark details can be viewed..." reminder.</value>
   </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>Exploration</value>
@@ -1889,7 +1889,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Aether compass</value>
   </data>
   <data name="Setting_ShowSpideySenses" xml:space="preserve">
-    <value>"You sense something…"</value>
+    <value>"You sense something..."</value>
   </data>
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>Hostile presence</value>
@@ -2234,7 +2234,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Debug mode</value>
   </data>
   <data name="Setting_EnableDebugMode_Help" xml:space="preserve">
-    <value>Lines are not hidden but labelled with the rule that decided them and their message number (#…), which you can use in a custom filter.</value>
+    <value>Lines are not hidden but labelled with the rule that decided them and their message number (#...), which you can use in a custom filter.</value>
   </data>
   <data name="Setting_DebugIncludeChannel" xml:space="preserve">
     <value>Include the channel name in debug lines</value>
@@ -2289,5 +2289,11 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Setting_ShowTradeReceiveItems_Help" xml:space="preserve">
     <value>Items you receive in a trade.</value>
+  </data>
+  <data name="Settings_SharedTag" xml:space="preserve">
+    <value>(shared)</value>
+  </data>
+  <data name="Settings_SharedNumbersHint" xml:space="preserve">
+    <value>A (shared) number also prints lines this option doesn't cover, such as other items or options. A custom filter on it catches those too.</value>
   </data>
 </root>

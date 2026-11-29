@@ -33,7 +33,7 @@ public class CorpusReplayTests
     // IDs added to a rule after the captures were recorded: the old "no rules" verdict is expected to change to this rule
     private static readonly Dictionary<uint, string> IdsAddedToRules = new()
     {
-        [2031] = "ShowObtainedItems",
+        [2031] = "ShowObtainedQuestItems",
         [2374] = "ShowDungeonMechanicMessages",
         [2824] = "ShowDungeonMechanicMessages",
         [2825] = "ShowDungeonMechanicMessages"

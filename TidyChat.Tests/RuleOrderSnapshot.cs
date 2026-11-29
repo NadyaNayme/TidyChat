@@ -5,9 +5,9 @@ namespace TidyChat.Tests;
 internal static class RuleOrderSnapshot
 {
     // update both when rule evaluation order intentionally changes
-    public const int ExpectedRuleCount = 398;
+    public const int ExpectedRuleCount = 399;
 
-    public const string ExpectedOrderHash = "DBF728BF18F9C71D284CF8049012017DD35DA5866729C2A2A253A83CF4272361";
+    public const string ExpectedOrderHash = "F6F08B04645585029F1E46826FDAD2F7542A77C005287329DC15B5104E0A32AC";
 
     public static string ComputeOrderHash(IReadOnlyList<LocalizedFilterRule> rules)
     {

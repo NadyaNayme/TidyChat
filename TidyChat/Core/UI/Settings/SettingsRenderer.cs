@@ -264,11 +264,13 @@ internal static partial class SettingsPages
         ImGui.Unindent();
     }
 
-    // a number other options or items share prints a generic line ("You obtain …"), so it never stands in for the option
+    // the number also prints lines this option doesn't cover (other options, other items), so a custom filter on it catches those too
+    public static bool IsSharedNumber(string property, uint id) =>
+        LogMessageDecider.IsSharedNumber(id) || RulesFor(property).Any(rule => rule.NeedsWords && rule.LogMessageIds!.Contains(id));
+
     public static string? InlineLine(string property) =>
         OptionalText($"Setting_{property}_Help") ??
-        Examples(property).Lines.FirstOrDefault(line => !LogMessageDecider.IsSharedNumber(line.Id) &&
-                                                        !RulesFor(property).Any(rule => rule.NeedsWords && rule.LogMessageIds!.Contains(line.Id)))?.Text;
+        Examples(property).Lines.FirstOrDefault(line => !IsSharedNumber(property, line.Id))?.Text;
 
     private static void DrawInlineLine(string property)
     {
@@ -296,7 +298,7 @@ internal static partial class SettingsPages
         while (low < high)
         {
             var mid = (low + high + 1) / 2;
-            if (ImGui.CalcTextSize(text[..mid] + "…").X <= width)
+            if (ImGui.CalcTextSize(text[..mid] + "...").X <= width)
             {
                 low = mid;
             }
@@ -305,7 +307,7 @@ internal static partial class SettingsPages
                 high = mid - 1;
             }
         }
-        return text[..low].TrimEnd() + "…";
+        return text[..low].TrimEnd() + "...";
     }
 
     private static void DrawHelp(string property)
@@ -351,17 +353,22 @@ internal static partial class SettingsPages
             {
                 ImGui.TextDisabled($"#{example.Id}");
                 ImGui.SameLine();
-                ImGui.TextWrapped(example.Text);
+                ImGui.TextWrapped(IsSharedNumber(property, example.Id) ? $"{example.Text} {Text("Settings_SharedTag")}" : example.Text);
             }
         }
         if (otherIds.Length > 0)
         {
-            ImGui.TextDisabled($"{Text("Settings_MoreNumbers")} {string.Join(", ", otherIds.Select(id => $"#{id}"))}");
+            ImGui.TextDisabled($"{Text("Settings_MoreNumbers")} {string.Join(", ", otherIds.Select(id =>
+                IsSharedNumber(property, id) ? $"#{id} {Text("Settings_SharedTag")}" : $"#{id}"))}");
         }
         if (examples.Length > 0 || otherIds.Length > 0)
         {
             ImGui.Spacing();
             ImGui.TextDisabled(Text("Settings_NumbersHint"));
+            if (examples.Select(example => example.Id).Concat(otherIds).Any(id => IsSharedNumber(property, id)))
+            {
+                ImGui.TextColored(Warning, Text("Settings_SharedNumbersHint"));
+            }
         }
         ImGui.PopTextWrapPos();
     }

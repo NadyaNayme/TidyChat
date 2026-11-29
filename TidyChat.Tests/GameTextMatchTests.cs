@@ -138,15 +138,12 @@ public class GameTextMatchTests
         L10N.Language = ClientLanguage.English;
         var sheet = _gameData!.GetExcelSheet<LogMessage>(Lumina.Data.Language.English)!;
         LogMessageCatalog.Load(sheet, TidyChatPlugin.Log);
-        var shared = Rules.AllRules.SelectMany(rule => (rule.LogMessageIds ?? []).Select(id => (id, rule.Name))).Distinct()
-            .GroupBy(pair => pair.id).Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet();
-
         var unflagged = new List<string>();
         foreach (var rule in Rules.AllRules.Where(rule => rule.LogMessageIds is { Length: > 0 } && rule.Pattern != PatternKind.None &&
                                                           !rule.NeedsWords && !ObtainCurrencyHelper.HasObtainMarkerConstraint(rule) &&
                                                           !WordsNeverFitTheLine.Contains(rule.Name)))
         {
-            uint[] own = [.. rule.LogMessageIds!.Where(id => !shared.Contains(id) && LogMessageCatalog.IsDistinctive(id))];
+            uint[] own = [.. rule.LogMessageIds!.Where(id => !TidyChat.Pipeline.LogMessageDecider.IsSharedNumber(id) && LogMessageCatalog.IsDistinctive(id))];
             if (own.Length == 0)
             {
                 continue;

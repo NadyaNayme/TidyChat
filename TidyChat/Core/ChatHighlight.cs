@@ -39,7 +39,7 @@ public class ChatHighlight
             _compiledPattern = new(
                 Pattern[1..^1],
                 RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture,
-                TimeSpan.FromSeconds(1));
+                TimeSpan.FromMilliseconds(100));
         }
         catch (Exception ex)
         {

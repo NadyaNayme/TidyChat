@@ -1,4 +1,3 @@
-using Lumina.Text.ReadOnly;
 using System.Text.RegularExpressions;
 namespace TidyChat.Utility;
 
@@ -16,19 +15,6 @@ internal static class NormalizeInput
     private static string _firstNameLastInitialLower = string.Empty;
     private static string _firstInitialLastNameLower = string.Empty;
     private static string _initialsOnlyLower = string.Empty;
-
-    public static string ToLowercase(SeString message)
-    {
-        try
-        {
-            return new ReadOnlySeString(message.Encode()).ExtractText()
-                .ToLower(CultureInfo.CurrentCulture);
-        }
-        catch
-        {
-            return message.TextValue.ToLower(CultureInfo.CurrentCulture);
-        }
-    }
 
     /*
      * IMPORTANT:

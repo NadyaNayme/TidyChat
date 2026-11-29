@@ -42,18 +42,6 @@ internal static class LogMessageHelper
         !LogMessageCatalog.IsRuntimeOnly(logMessageId) &&
         !LogMessageCatalog.PlaysSound(logMessageId);
 
-    internal static bool TryExtractNormalizedText(ILogMessage message, out string normalizedText)
-    {
-        normalizedText = string.Empty;
-        if (!TryExtractText(message, out var text))
-        {
-            return false;
-        }
-
-        normalizedText = text.ToLower(CultureInfo.CurrentCulture);
-        return normalizedText.Length > 0;
-    }
-
     internal static bool IsPlayerAuthoredChannel(ChatType chatType) => chatType switch
     {
         ChatType.Say or

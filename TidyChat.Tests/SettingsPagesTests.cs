@@ -115,11 +115,19 @@ public class SettingsPagesTests
         Assert.That(config.ShowPartyDissolved, Is.True);
     }
 
+    [TestCase(nameof(Configuration.HideObtainedVenture), 657u, true)]
+    [TestCase(nameof(Configuration.ShowEarnAchievement), 952u, true)]
+    [TestCase(nameof(Configuration.ShowAetheryteTicket), 4591u, true)]
+    [TestCase(nameof(Configuration.HideObtainedGil), 1605u, false)]
+    [TestCase(nameof(Configuration.HideInventoryItemAdded), 789u, false)]
+    public void Numbers_that_also_print_other_lines_are_marked_shared(string property, uint id, bool shared) =>
+        Assert.That(SettingsPages.IsSharedNumber(property, id), Is.EqualTo(shared));
+
     [Test]
     public void Example_line_shows_parameters_as_gaps()
     {
         LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [657] = "You obtain \u0001 point\u0001\u0001." });
-        Assert.That(LogMessageCatalog.ExampleLine(657), Is.EqualTo("You obtain … point…."));
+        Assert.That(LogMessageCatalog.ExampleLine(657), Is.EqualTo("You obtain ... point...."));
         Assert.That(LogMessageCatalog.ExampleLine(1), Is.Null);
     }
 }

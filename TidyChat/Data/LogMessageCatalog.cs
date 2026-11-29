@@ -186,7 +186,7 @@ public static partial class LogMessageCatalog
             return null;
         }
 
-        var line = MacroRun().Replace(marked, "…").Replace("….…", "…", StringComparison.Ordinal).Trim();
+        var line = MacroRun().Replace(marked.Replace("\u0001.\u0001", "\u0001", StringComparison.Ordinal), "...").Trim();
         return line.Any(char.IsLetter) ? line : null;
     }
 

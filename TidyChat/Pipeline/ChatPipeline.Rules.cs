@@ -24,6 +24,7 @@ internal sealed partial class ChatPipeline
         string extractedTextValue, string normalizedText, ref bool isHandled, List<string> rulesMatched)
     {
         ApplyFilterOverrides(message, chatType, normalizedText, ref isHandled, rulesMatched);
+        CheckChatHistory(message, chatType, ref isHandled, rulesMatched);
         var handledBeforeWhitelist = isHandled;
         ApplyWhitelist(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled);
         if (handledBeforeWhitelist != isHandled)
@@ -35,8 +36,6 @@ internal sealed partial class ChatPipeline
             isHandled = false;
             TrackMatchedRule(rulesMatched, EchoPassthroughRuleName);
         }
-
-        CheckChatHistory(message, chatType, ref isHandled, rulesMatched);
 
         if (Configuration.EnableDebugMode && !message.Message.TextValue.StartsWith("[TidyChat]", StringComparison.Ordinal))
         {

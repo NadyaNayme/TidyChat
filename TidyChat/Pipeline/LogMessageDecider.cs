@@ -301,7 +301,7 @@ internal static class LogMessageDecider
     private static readonly Lazy<HashSet<uint>> SharedNumbers = new(() =>
     [
         .. Rules.AllRules
-            .SelectMany(rule => (rule.LogMessageIds ?? []).Select(id => (Id: id, rule.Name)))
+            .SelectMany(rule => (rule.LogMessageIds ?? []).Select(id => (Id: id, Option: OptionOf(rule.Name))))
             .Distinct()
             .GroupBy(pair => pair.Id)
             .Where(group => group.Count() > 1)
@@ -309,6 +309,12 @@ internal static class LogMessageDecider
     ]);
 
     internal static bool IsSharedNumber(uint logMessageId) => SharedNumbers.Value.Contains(logMessageId);
+
+    // ShowX and HideX rules belong to the same option
+    private static string OptionOf(string ruleName) =>
+        ruleName.StartsWith("Show", StringComparison.Ordinal) || ruleName.StartsWith("Hide", StringComparison.Ordinal)
+            ? ruleName[4..]
+            : ruleName;
 
     internal static bool LogMessageRuleApplies(uint logMessageId, string normalizedText, LocalizedFilterRule rule,
         Configuration configuration, out string? matchDetail)

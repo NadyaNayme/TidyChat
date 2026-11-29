@@ -1140,7 +1140,7 @@
     <value>Changements de volume</value>
   </data>
   <data name="Setting_HideOrchestrionPlaying" xml:space="preserve">
-    <value>Orchestrion : « joue désormais … »</value>
+    <value>Orchestrion : « joue désormais ... »</value>
   </data>
   <data name="Setting_ShowSearchForItemResults" xml:space="preserve">
     <value>Résultats de /isearch</value>
@@ -1221,7 +1221,7 @@
     <value>Objets de quête obtenus</value>
   </data>
   <data name="Setting_HideInventoryItemAdded" xml:space="preserve">
-    <value>« Vous avez placé … dans l'inventaire »</value>
+    <value>« Vous avez placé ... dans l'inventaire »</value>
   </data>
   <data name="Setting_ShowLootRoll" xml:space="preserve">
     <value>Vos jets de dés (Besoin et Cupidité)</value>
@@ -1287,7 +1287,7 @@
     <value>Autres étapes de fabrication</value>
   </data>
   <data name="Setting_ShowAllOtherCrafting_Help" xml:space="preserve">
-    <value>Lignes étape par étape comme « Vous commencez à fabriquer… » et les changements de qualité ou de solidité.</value>
+    <value>Lignes étape par étape comme « Vous commencez à fabriquer... » et les changements de qualité ou de solidité.</value>
   </data>
   <data name="Setting_ShowCraftingBuffEffectGain" xml:space="preserve">
     <value>Effets bénéfiques d'artisanat obtenus</value>
@@ -1509,7 +1509,7 @@
     <value>Boussole éthéréenne</value>
   </data>
   <data name="Setting_ShowSpideySenses" xml:space="preserve">
-    <value>« Vous percevez une aura maléfique… »</value>
+    <value>« Vous percevez une aura maléfique... »</value>
   </data>
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>Présence hostile</value>
@@ -1737,7 +1737,7 @@
     <value>Mode débogage</value>
   </data>
   <data name="Setting_EnableDebugMode_Help" xml:space="preserve">
-    <value>Les lignes ne sont pas masquées mais étiquetées avec la règle qui les a traitées et leur numéro de message (#…), utilisable dans un filtre personnalisé.</value>
+    <value>Les lignes ne sont pas masquées mais étiquetées avec la règle qui les a traitées et leur numéro de message (#...), utilisable dans un filtre personnalisé.</value>
   </data>
   <data name="Setting_DebugIncludeChannel" xml:space="preserve">
     <value>Inclure le nom du canal dans les lignes de débogage</value>
@@ -2271,5 +2271,11 @@ ID LogMessage - #588 ou #748,4578. Bloque ou autorise ce message du jeu par son 
   </data>
   <data name="Setting_ShowTradeReceiveItems_Help" xml:space="preserve">
     <value>Les objets que vous recevez lors d'un échange.</value>
+  </data>
+  <data name="Settings_SharedTag" xml:space="preserve">
+    <value>(partagé)</value>
+  </data>
+  <data name="Settings_SharedNumbersHint" xml:space="preserve">
+    <value>Un numéro (partagé) sert aussi à des lignes que cette option ne couvre pas, comme d'autres objets ou options. Un filtre personnalisé sur ce numéro les touche aussi.</value>
   </data>
 </root>

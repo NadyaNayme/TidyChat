@@ -37,7 +37,6 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     [PluginService] public static IClientState ClientState { get; set; } = null!;
     [PluginService] public static IPlayerState PlayerState { get; set; } = null!;
     [PluginService] public static IChatGui ChatGui { get; set; } = null!;
-    [PluginService] public static IObjectTable ObjectTable { get; set; } = null!;
     [PluginService] public static IPartyList PartyList { get; set; } = null!;
     [PluginService] public static IPluginLog Log { get; set; } = null!;
     [PluginService] public static IFramework Framework { get; set; } = null!;

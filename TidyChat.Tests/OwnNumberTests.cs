@@ -25,6 +25,20 @@ public class OwnNumberTests
     }
 
     [Test]
+    public void Key_items_belong_to_quest_items()
+    {
+        LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [2031] = "You obtain \u0001." });
+        Assert.That(Rules.AllRules.Where(rule => rule.LogMessageIds?.Contains(2031u) == true).Select(rule => rule.Name).Distinct(),
+            Is.EqualTo(new[] { "ShowObtainedQuestItems" }));
+        Assert.That(LogMessageDecider.LogMessageRuleApplies(2031, "you obtain a letter.", Rule("ShowObtainedQuestItems", 2031),
+            new Configuration(), out _), Is.True);
+
+        LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [2031] = "\u0001を入手した。" });
+        Assert.That(LogMessageDecider.LogMessageRuleApplies(2031, "手紙を入手した。", Rule("ShowObtainedQuestItems", 2031),
+            new Configuration { ShowObtainedQuestItems = false }, out _), Is.True);
+    }
+
+    [Test]
     public void Short_template_still_needs_the_words()
     {
         LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [4763] = "\u0001 area." });
