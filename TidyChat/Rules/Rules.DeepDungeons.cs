@@ -87,9 +87,18 @@ public static partial class Rules
             SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowPomanderEffects,
-            LogMessageIds = [7254, 7255, 7256, 7257, 7258, 7259, 7260, 7261, 7263, 7264],
+            LogMessageIds = [7254],
             StringChecks = [ChatStrings.PomanderEffect],
             Pattern = PatternKind.StringMatch,
+            PreferLogMessageCatalog = true
+        },
+        new()
+        {
+            Name = "ShowPomanderEffects",
+            SettingsTab = "Deep Dungeons",
+            Channel = ChatType.System,
+            Setting = c => c.ShowPomanderEffects,
+            LogMessageIds = [7255, 7256, 7257, 7258, 7259, 7260, 7261, 7263, 7264],
             PreferLogMessageCatalog = true
         },
         new()

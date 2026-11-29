@@ -39,7 +39,7 @@ public static partial class ChatStrings
     public static readonly LocalizedStrings AetherpoolIncrease = new()
     {
         Jpn = ["強化値"],
-        Eng = ["strength"],
+        Eng = ["flickers", "strength is now"],
         Deu = ["verstärkung"],
         Fra = ["amélioration"]
     };

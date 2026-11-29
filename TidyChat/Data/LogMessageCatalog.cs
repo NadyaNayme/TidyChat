@@ -1,3 +1,4 @@
+using Dalamud.Game;
 using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
 using Lumina.Text.Payloads;
@@ -153,6 +154,12 @@ public static class LogMessageCatalog
     public static bool PlaysSound(uint logMessageId) => SoundMacroIds.Contains(logMessageId);
 
     public static bool HasTokens(uint logMessageId) => TemplateTokensById.ContainsKey(logMessageId);
+
+    // a template that is almost all parameters ("  line .", "  rod.") matches unrelated lines, so it can't identify one by text
+    public static bool MatchesAnyDistinctive(IEnumerable<uint> logMessageIds, string normalizedText) =>
+        MatchesAny(logMessageIds.Where(id => TemplateTokensById.TryGetValue(id, out var tokens) &&
+                                             tokens.Sum(token => token.Text.Count(char.IsLetter)) >= 8),
+            normalizedText);
 
     public static bool HasTemplate(uint logMessageId) => TemplateTextById.ContainsKey(logMessageId);
 
@@ -387,8 +394,16 @@ public static class LogMessageCatalog
         return ContainsObtainVerb(normalizedText);
     }
 
-    public static bool IsPlayerObtainMessage(string normalizedText) =>
-        normalizedText.StartsWith("you ", StringComparison.Ordinal);
+    public static bool IsPlayerObtainMessage(string normalizedText) => IsOwnLine(normalizedText);
+
+    // own lines start with the client's word for "you"; Japanese prints the player's name, so text can't tell
+    public static bool IsOwnLine(string normalizedText) => L10N.Language switch
+    {
+        ClientLanguage.German => normalizedText.StartsWith("du ", StringComparison.Ordinal),
+        ClientLanguage.French => normalizedText.StartsWith("vous ", StringComparison.Ordinal),
+        ClientLanguage.Japanese => false,
+        _ => normalizedText.StartsWith("you ", StringComparison.Ordinal)
+    };
 
     public static bool MatchesOtherPlayerObtain(string normalizedText, LocalizedStrings? markerFallback = null)
     {
@@ -498,7 +513,13 @@ public static class LogMessageCatalog
         }
     }
 
-    private static bool ContainsObtainVerb(string normalizedText) =>
-        normalizedText.Contains("you obtain", StringComparison.Ordinal) ||
-        normalizedText.Contains("you obtains", StringComparison.Ordinal);
+    // the own-obtain verb from LogMessage 750/751/1233 in each client language
+    private static bool ContainsObtainVerb(string normalizedText) => L10N.Language switch
+    {
+        ClientLanguage.German => normalizedText.Contains("du hast ", StringComparison.Ordinal) &&
+                                 normalizedText.Contains(" erhalten", StringComparison.Ordinal),
+        ClientLanguage.French => normalizedText.Contains("vous obtenez", StringComparison.Ordinal),
+        ClientLanguage.Japanese => false,
+        _ => normalizedText.Contains("you obtain", StringComparison.Ordinal)
+    };
 }

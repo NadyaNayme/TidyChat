@@ -20,8 +20,9 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
     {
         Allow,
         CustomFilterAllow,
+        CustomFilterBlock,
         Block,
-        // a custom filter or currency hide, not the id's rules, decided it; rechecking those rules on chat would undo it
+        // a currency hide, not the id's rules, decided it; rechecking those rules on chat would undo it
         NonRuleBlock
     }
 
@@ -38,8 +39,9 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         Add(logMessageId, customFilter ? Kind.CustomFilterAllow : Kind.Allow, text, null, config);
 
     public void RememberBlock(uint? logMessageId, string? text, string? ruleName, Configuration config,
-        bool fromRules = true) =>
-        Add(logMessageId, fromRules ? Kind.Block : Kind.NonRuleBlock, text, ruleName, config);
+        bool fromRules = true, bool customFilter = false) =>
+        Add(logMessageId, customFilter ? Kind.CustomFilterBlock : fromRules ? Kind.Block : Kind.NonRuleBlock, text,
+            ruleName, config);
 
     public void Clear()
     {
@@ -60,19 +62,17 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         lock (_lock)
         {
             Prune();
-            if (Take(e => e.Kind is Kind.Allow or Kind.CustomFilterAllow && TextMatches(e, candidates)) is not null)
+            // custom filters are the final say; otherwise the oldest verdict for this text wins (silent duplicates come later)
+            if ((Take(e => IsCustomFilter(e) && TextMatches(e, candidates)) ??
+                 Take(e => TextMatches(e, candidates))) is { } claimed)
             {
-                return new(LogMessageChatEffect.PreserveVisible, "LogMessage");
-            }
-
-            if (Take(e => e.Kind is Kind.Block or Kind.NonRuleBlock && TextMatches(e, candidates)) is { } blocked)
-            {
-                return new(LogMessageChatEffect.PreserveHidden, blocked.Rule ?? "LogMessage");
+                return IsBlock(claimed)
+                    ? new(LogMessageChatEffect.PreserveHidden, claimed.Rule ?? "LogMessage")
+                    : new(LogMessageChatEffect.PreserveVisible, "LogMessage");
             }
 
             if (config.HideInventoryItemAdded && LogMessageHelper.MatchesInventoryAddedLine(normalizedText) &&
-                Take(e => e is { Kind: Kind.Block or Kind.NonRuleBlock, Id: LogMessageHelper.InventoryItemAddedLogMessageId }) is
-                    not null)
+                Take(e => IsBlock(e) && e.Id == LogMessageHelper.InventoryItemAddedLogMessageId) is not null)
             {
                 return new(LogMessageChatEffect.PreserveHidden, nameof(Configuration.HideInventoryItemAdded));
             }
@@ -82,8 +82,14 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
                 return new(LogMessageChatEffect.None, null);
             }
 
-            if (Take(e => e.Kind is Kind.CustomFilterAllow && TemplateMatches(e, chatType, normalizedText)) is not null ||
-                Take(e => e.Kind is Kind.Allow && TemplateMatches(e, chatType, normalizedText) &&
+            if (Take(e => IsCustomFilter(e) && TemplateMatches(e, chatType, normalizedText)) is { } custom)
+            {
+                return IsBlock(custom)
+                    ? new(LogMessageChatEffect.PreserveHidden, custom.Rule ?? "LogMessage")
+                    : new(LogMessageChatEffect.PreserveVisible, "LogMessage");
+            }
+
+            if (Take(e => e.Kind is Kind.Allow && TemplateMatches(e, chatType, normalizedText) &&
                           RulesStillDecide(e.Id!.Value, normalizedText, config, allow: true)) is not null)
             {
                 return new(LogMessageChatEffect.PreserveVisible, "LogMessage");
@@ -142,7 +148,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
                 return false;
             }
 
-            Expired?.Invoke(e.Id, e.Kind is Kind.Block or Kind.NonRuleBlock, e.Text);
+            Expired?.Invoke(e.Id, IsBlock(e), e.Text);
             return true;
         });
     }
@@ -166,6 +172,10 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
 
     private static bool TextMatches(Entry entry, string[] candidates) =>
         entry.Texts is { } texts && candidates.Any(texts.Contains);
+
+    private static bool IsBlock(Entry entry) => entry.Kind is Kind.Block or Kind.NonRuleBlock or Kind.CustomFilterBlock;
+
+    private static bool IsCustomFilter(Entry entry) => entry.Kind is Kind.CustomFilterAllow or Kind.CustomFilterBlock;
 
     private static bool TemplateMatches(Entry entry, ChatType chatType, string normalizedText) =>
         entry.Id is { } id && LogMessageHelper.PendingTextMatchesOnChannel(id, chatType, normalizedText);

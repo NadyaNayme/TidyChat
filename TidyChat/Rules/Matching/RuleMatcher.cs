@@ -89,7 +89,7 @@ internal static class RuleMatcher
                 {
                     return false;
                 }
-                if (LogMessageCatalog.IsLoaded && LogMessageCatalog.MatchesAny(rule.LogMessageIds, normalizedText))
+                if (LogMessageCatalog.IsLoaded && LogMessageCatalog.MatchesAnyDistinctive(rule.LogMessageIds, normalizedText))
                 {
                     matchDetail = "LUMINA LogMessage catalog";
                     return true;
@@ -106,7 +106,7 @@ internal static class RuleMatcher
     private static bool LogMessageCatalogMatches(LocalizedFilterRule rule, string normalizedText) =>
         RequiresLogMessageCatalog(rule) &&
         LogMessageCatalog.IsLoaded &&
-        LogMessageCatalog.MatchesAny(rule.LogMessageIds!, normalizedText);
+        LogMessageCatalog.MatchesAnyDistinctive(rule.LogMessageIds!, normalizedText);
 
     private static bool RuleHasTextChecks(LocalizedFilterRule rule) =>
         rule.Pattern switch

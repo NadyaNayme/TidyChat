@@ -115,6 +115,8 @@ internal sealed partial class ChatPipeline
             (chatType is ChatType.Crafting && !Configuration.FilterCraftingSpam))
         {
             if (IsWhitelistedBlocked(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
+                    normalizedText) &&
+                !IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText))
             {
                 LogBlockedChat(["CustomFilter (Block)"], message.Message.TextValue);
@@ -298,7 +300,7 @@ internal sealed partial class ChatPipeline
             Configuration.ShowOthersLootRoll && Configuration.ShowOnlyPartyMemberRolls &&
             PartyNames() is { Count: > 0 } party)
         {
-            if (!normalizedText.StartsWith("you ", StringComparison.Ordinal) &&
+            if (!LogMessageCatalog.IsOwnLine(normalizedText) &&
                 !LootFilterHelper.StartsWithPartyMember(normalizedText, party))
             {
                 TrackMatchedRule(rulesMatched, "OnlyPartyMemberLootRolls");

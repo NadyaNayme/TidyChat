@@ -1,5 +1,6 @@
 using Dalamud.Game;
 using NUnit.Framework;
+using TidyChat.Data;
 namespace TidyChat.Tests;
 
 // sample lines are built from the LogMessage templates (1231, 5180, 94, 743) in each client language
@@ -53,5 +54,17 @@ public class LocalizedGameTextTests
     {
         L10N.Language = language;
         Assert.That(TextMatchHelper.MatchesAllTokens(line, ChatStrings.ItemBoundToYou), Is.True);
+    }
+
+    [TestCase(ClientLanguage.English, "you roll greed on the hat. 59!", true)]
+    [TestCase(ClientLanguage.German, "du würfelst mit „gier“ eine 59 auf einen hut.", true)]
+    [TestCase(ClientLanguage.French, "vous jetez les dés (cupidité) pour le chapeau. 59 !", true)]
+    [TestCase(ClientLanguage.German, "kage okeya würfelt mit „gier“ eine 59 auf einen hut.", false)]
+    public void Own_line_is_recognised_per_client_language(ClientLanguage language, string line, bool own)
+    {
+        L10N.Language = language;
+        Assert.That(LogMessageCatalog.IsOwnLine(line), Is.EqualTo(own));
+        var selfRollRule = Rules.AllRules.First(r => r.Name == "ShowLootRoll");
+        Assert.That(LootFilterHelper.ShouldDeferSelfLootRollOrCastLotRule(line, selfRollRule), Is.EqualTo(!own));
     }
 }

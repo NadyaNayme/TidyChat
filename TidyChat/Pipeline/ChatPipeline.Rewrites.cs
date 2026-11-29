@@ -50,9 +50,14 @@ internal sealed partial class ChatPipeline
         }
     }
 
-    private bool HandleBetterMessages(IHandleableChatMessage message, ChatType chatType, string normalizedText)
+    private bool HandleBetterMessages(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
+        string extractedTextValue, string normalizedText)
     {
-        if (chatType is ChatType.Action && TryCondenseEnemyCastLog(message, normalizedText))
+        // a matching custom Allow is the final say, so none of these hides may run past it
+        var customAllowed = Configuration.Whitelist.Count > 0 &&
+                            IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue,
+                                extractedTextValue, normalizedText);
+        if (chatType is ChatType.Action && !customAllowed && TryCondenseEnemyCastLog(message, normalizedText))
         {
             return true;
         }
@@ -74,7 +79,7 @@ internal sealed partial class ChatPipeline
 
         if (Configuration.BetterMarkBillMessage && chatType is ChatType.System)
         {
-            if (TextMatchHelper.MatchesAllTokens(normalizedText, ChatStrings.MarkBillDetails))
+            if (!customAllowed && TextMatchHelper.MatchesAllTokens(normalizedText, ChatStrings.MarkBillDetails))
             {
                 LogBlockedChat(["BetterMarkBillMessage"], message.Message.TextValue);
                 message.PreventOriginal();
@@ -90,7 +95,7 @@ internal sealed partial class ChatPipeline
             }
         }
 
-        if (Configuration.BetterCommendationMessage && chatType is ChatType.System &&
+        if (Configuration.BetterCommendationMessage && chatType is ChatType.System && !customAllowed &&
             LogMessageCatalog.MatchesWithFallback(926, normalizedText, ChatStrings.PlayerCommendation))
         {
             LogBlockedChat(["BetterCommendationMessage"], message.Message.TextValue);

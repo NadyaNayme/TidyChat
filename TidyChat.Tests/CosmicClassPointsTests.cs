@@ -30,7 +30,6 @@ public class CosmicClassPointsTests
         var config = new Configuration { ShowCosmicClassPointsAndDataset = true };
         var text = "you obtain 49248(+8208 armorer tool mastery points.";
 
-        Assert.That(CosmicExplorationFilterHelper.IsCosmicMessageAllowed(config, text), Is.True);
         Assert.That(CosmicExplorationFilterHelper.GetActiveCosmicRuleName(config, text),
             Is.EqualTo("ShowCosmicClassPointsAndDataset"));
     }

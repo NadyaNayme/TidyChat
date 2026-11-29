@@ -46,7 +46,7 @@ internal static class LootFilterHelper
     public static bool ShouldDeferSelfLootRollOrCastLotRule(string normalizedText, LocalizedFilterRule rule) =>
         rule.Name is "ShowLootRoll" or "ShowCastLot" &&
         normalizedText.Length > 0 &&
-        !normalizedText.StartsWith("you ", StringComparison.Ordinal);
+        !LogMessageCatalog.IsOwnLine(normalizedText);
 
     public static bool ShouldDeferGenericObtainShowRule(string normalizedText, LocalizedFilterRule rule) =>
         ObtainCurrencyHelper.IsGenericObtainShowRule(rule) &&

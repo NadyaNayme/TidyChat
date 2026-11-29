@@ -3,6 +3,7 @@ using NUnit.Framework;
 using TidyChat.Data;
 using TidyChat.Pipeline;
 using TidyChat.Settings;
+using TidyChat.Utility;
 namespace TidyChat.Tests;
 
 [TestFixture]
@@ -84,5 +85,39 @@ public class LogMessageChatSyncTests
         Assert.That(Resolve(sync), Is.EqualTo(
             new LogMessageChatSyncResult(LogMessageChatEffect.PreserveHidden, "CustomFilter (#5194)")));
         Assert.That(Resolve(sync).Effect, Is.EqualTo(LogMessageChatEffect.None), "a rule block with no rules left to agree stays unclaimed");
+    }
+
+    [Test]
+    public void Custom_filter_block_beats_an_earlier_allow_for_the_same_text()
+    {
+        // 1049 and 1053 fire together with one printed line; a custom Block #1049 must still hide it
+        var sync = Create();
+        sync.RememberAllow(1053, Line, customFilter: false, _config);
+        sync.RememberBlock(1049, Line, "CustomFilter (#1049)", _config, customFilter: true);
+
+        Assert.That(Resolve(sync), Is.EqualTo(
+            new LogMessageChatSyncResult(LogMessageChatEffect.PreserveHidden, "CustomFilter (#1049)")));
+    }
+
+    [Test]
+    public void Oldest_rule_verdict_claims_the_line()
+    {
+        var sync = Create();
+        sync.RememberBlock(1049, Line, "HideFirst", _config);
+        sync.RememberAllow(1053, Line, customFilter: false, _config);
+
+        Assert.That(Resolve(sync).Effect, Is.EqualTo(LogMessageChatEffect.PreserveHidden));
+    }
+
+    [Test]
+    public void Text_parameters_stand_in_when_the_hook_has_no_text()
+    {
+        var text = LogMessageHelper.StringParameterText(["Join Party in Progress", null]);
+        var sync = Create();
+        sync.RememberBlock(4671, text, "ShowDutyFinder", _config);
+
+        var result = sync.Resolve(ChatType.System, "Join Party in Progress", "Join Party in Progress",
+            "join party in progress", _config);
+        Assert.That(result.Effect, Is.EqualTo(LogMessageChatEffect.PreserveHidden));
     }
 }

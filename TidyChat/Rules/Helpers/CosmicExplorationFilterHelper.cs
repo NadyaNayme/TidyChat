@@ -2,16 +2,6 @@ namespace TidyChat;
 
 internal static class CosmicExplorationFilterHelper
 {
-    public static bool IsCosmicRuleName(string ruleName) =>
-        ruleName is "ShowCosmicExplorationMessages" or
-            "ShowCosmicRewards" or
-            "ShowCosmicContainers" or
-            "ShowCosmicClassPointsAndDataset" or
-            "ShowCosmicDailyProgress";
-
-    public static bool IsCosmicMessageAllowed(Configuration config, string normalizedText) =>
-        GetActiveCosmicRuleName(config, normalizedText) is not null;
-
     public static string? GetActiveCosmicRuleName(Configuration config, string normalizedText)
     {
         if (config.ShowCosmicContainers && MatchesCosmicContainerText(normalizedText))

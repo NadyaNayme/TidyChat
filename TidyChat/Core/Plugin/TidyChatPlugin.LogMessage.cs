@@ -25,7 +25,9 @@ public sealed partial class TidyChatPlugin
         var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
         var id = message.LogMessageId;
         // the hook never hides a line itself: the chat side does, so sounds and flytext survive and custom Allow filters get the last word
-        _chat.RememberLogMessageVerdict(id, text, verdict);
+        _chat.RememberLogMessageVerdict(id, text ?? LogMessageHelper.StringParameterText(
+            Enumerable.Range(0, message.ParameterCount).Select(i =>
+                message.TryGetStringParameter(i, out var value) ? value.ExtractText() : null)), verdict);
 
         switch (verdict)
         {

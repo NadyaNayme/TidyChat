@@ -12,6 +12,7 @@ using NUnit.Framework;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Text.Json.Nodes;
 using TidyChat.Data;
 using TidyChat.Pipeline;
@@ -37,6 +38,13 @@ public class CorpusReplayTests
         [2824] = "ShowDungeonMechanicMessages",
         [2825] = "ShowDungeonMechanicMessages"
     };
+
+    // chat lines whose recorded outcome changed on purpose after recording, with the outcome now expected
+    private static readonly (Regex Text, bool Hidden)[] AcceptedChatChanges =
+    [
+        // bait lines only showed through the fishing-hole template's lone word "line"
+        (new Regex(@"^You apply .+ to your line\.$", RegexOptions.None, TimeSpan.FromSeconds(1)), true)
+    ];
 
     private ClientLanguage _language;
     private Func<long> _clock = null!;
@@ -160,7 +168,9 @@ public class CorpusReplayTests
                 rows++;
                 checkedRows++;
                 string? diff = null;
-                if (message.IsHandled != (bool)row["hidden"]!)
+                var accepted = AcceptedChatChanges.Any(change =>
+                    change.Hidden == message.IsHandled && change.Text.IsMatch((string)row["text"]!));
+                if (message.IsHandled != (bool)row["hidden"]! && !accepted)
                 {
                     hiddenDiffs++;
                     diff = $"hidden recorded={(bool)row["hidden"]!}";
@@ -293,7 +303,8 @@ public class CorpusReplayTests
                 // older captures hard-blocked this line, so no chat line follows to claim the verdict
                 if (!(bool)row["prevented"]!)
                 {
-                    plugin.RememberLogMessageVerdict(id, lmText, verdict);
+                    plugin.RememberLogMessageVerdict(id, lmText ?? LogMessageHelper.StringParameterText(
+                        row["p"]!.AsArray().Select(p => p is JsonValue v && v.TryGetValue<string>(out var s) ? s : null)), verdict);
                 }
                 onLogMessage?.Invoke(row, lineNumber, verdict);
                 continue;
@@ -319,22 +330,6 @@ public class CorpusReplayTests
             plugin.HandleChat(message, text, extracted);
             onChat(row, lineNumber, message);
         }
-    }
-
-    private sealed class FakeChatMessage : IHandleableChatMessage
-    {
-        public XivChatType LogKind { get; init; }
-        public XivChatRelationKind SourceKind { get; init; }
-        public XivChatRelationKind TargetKind { get; init; }
-        public ReadOnlySeString OriginalSender { get; init; }
-        public ReadOnlySeString OriginalMessage { get; init; }
-        public bool SenderModified { get; init; }
-        public bool MessageModified { get; init; }
-        public SeString Sender { get; set; } = new();
-        public SeString Message { get; set; } = new();
-        public int Timestamp { get; init; }
-        public bool IsHandled { get; private set; }
-        public void PreventOriginal() => IsHandled = true;
     }
 
     private static string[] CorpusFiles()

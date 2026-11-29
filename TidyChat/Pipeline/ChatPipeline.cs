@@ -43,7 +43,7 @@ internal sealed partial class ChatPipeline
         switch (verdict)
         {
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
-                _logSync.RememberBlock(id, text, $"CustomFilter ({verdict.Rule})", Configuration, fromRules: false);
+                _logSync.RememberBlock(id, text, $"CustomFilter ({verdict.Rule})", Configuration, customFilter: true);
                 break;
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
                 _logSync.RememberAllow(id, text, customFilter: true, Configuration);
@@ -138,14 +138,14 @@ internal sealed partial class ChatPipeline
                 {
                     return;
                 }
-                if (HandleBetterMessages(message, chatType, normalizedText))
+                if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText))
                 {
                     return;
                 }
             }
         }
         // lines a show rule allowed on the hook still need their improved rewrite (instances, mark bills)
-        else if (HandleBetterMessages(message, chatType, normalizedText))
+        else if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText))
         {
             return;
         }
@@ -192,6 +192,8 @@ internal sealed partial class ChatPipeline
             (chatType is ChatType.CustomEmote && !Configuration.FilterCustomEmoteChannel))
         {
             if (IsWhitelistedBlocked(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
+                    normalizedText) &&
+                !IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText))
             {
                 LogBlockedChat(["CustomFilter (Block)"], message.Message.TextValue);

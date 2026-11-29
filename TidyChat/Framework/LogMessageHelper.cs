@@ -5,6 +5,10 @@ internal static class LogMessageHelper
     internal const uint InventoryItemAddedLogMessageId = 789;
     internal const uint PlayerCommendationLogMessageId = 926;
 
+    // some messages (4671 Duty Finder party type) are a bare string parameter, which is what chat then prints
+    internal static string? StringParameterText(IEnumerable<string?> parameters) =>
+        string.Join(" ", parameters.Where(p => !string.IsNullOrWhiteSpace(p))) is { Length: > 0 } joined ? joined : null;
+
     internal static bool TryExtractText(ILogMessage message, out string text)
     {
         text = string.Empty;
