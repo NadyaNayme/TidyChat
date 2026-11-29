@@ -4,7 +4,6 @@ public sealed partial class TidyChatPlugin
 {
     private void OnLogMessage(ILogMessage message)
     {
-        CaptureLogMessageStart(message);
         try
         {
             OnLogMessageInner(message);
@@ -13,7 +12,6 @@ public sealed partial class TidyChatPlugin
         {
             Log.Warning(ex, "TidyChat failed to handle LogMessage {LogMessageId}", message.LogMessageId);
         }
-        CaptureLogMessageEnd(message);
     }
 
     private void OnLogMessageInner(ILogMessage message)
@@ -25,7 +23,6 @@ public sealed partial class TidyChatPlugin
 
         var text = LogMessageHelper.TryExtractText(message, out var extracted) ? extracted : null;
         var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
-        CaptureLogMessageVerdict(verdict);
         var id = message.LogMessageId;
         // the hook never hides a line itself: the chat side does, so sounds and flytext survive and custom Allow filters get the last word
         _chat.RememberLogMessageVerdict(id, text, verdict);

@@ -88,18 +88,10 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
         ClientState.Login -= OnLogin;
         ClientState.Logout -= OnLogout;
         DisposeLogMessageDebugDedup();
-        StopCapture();
         return ValueTask.CompletedTask;
     }
     private void OnCommand(string command, string args)
     {
-#if DEBUG
-        if (string.Equals(args.Trim(), "capture", StringComparison.OrdinalIgnoreCase))
-        {
-            ToggleCapture();
-            return;
-        }
-#endif
         switch (TidyChatCommandParser.Parse(args, out var debugEnabled))
         {
             case TidyChatCommandParser.ActionKind.OpenSettings:

@@ -5,13 +5,6 @@ public sealed partial class TidyChatPlugin
 {
     private void OnChat(IHandleableChatMessage message)
     {
-        CaptureChatStart(message);
-        OnChatInner(message);
-        CaptureChatEnd(message);
-    }
-
-    private void OnChatInner(IHandleableChatMessage message)
-    {
         if (!Configuration.Enabled)
         {
             Log.Verbose("Tidy Chat is not enabled");
