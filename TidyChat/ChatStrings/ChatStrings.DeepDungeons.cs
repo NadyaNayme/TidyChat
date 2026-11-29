@@ -32,8 +32,8 @@ public static partial class ChatStrings
     {
         Jpn = ["転移"],
         Eng = ["transference"],
-        Deu = ["transfer"],
-        Fra = ["transfert"]
+        Deu = ["transport"],
+        Fra = ["téléportation"]
     };
     /// <see href="https://xivapi.com/LogMessage/7250?pretty=true">Aetherpool arm/armor strength increase.</see>
     public static readonly LocalizedStrings AetherpoolIncrease = new()
@@ -46,26 +46,26 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/7251?pretty=true">Aetherpool strength unchanged.</see>
     public static readonly LocalizedStrings AetherpoolUnchanged = new()
     {
-        Jpn = ["変わら"],
+        Jpn = ["の強化に失敗した"],
         Eng = ["unchanged"],
-        Deu = ["unverändert"],
-        Fra = ["inchangé"]
+        Deu = ["nicht verstärkt"],
+        Fra = ["n'a pas pu être amélioré"]
     };
     /// <see href="https://xivapi.com/LogMessage/7220?pretty=true">You obtain a pomander of …</see>
     public static readonly LocalizedStrings ObtainedPomander = new()
     {
-        Jpn = ["ポマンダー"],
+        Jpn = ["器:"],
         Eng = ["obtain", "pomander"],
-        Deu = ["pomander"],
+        Deu = ["gefäß"],
         Fra = ["obtenu"]
     };
     /// <see href="https://xivapi.com/LogMessage/7254?pretty=true">Pomander effect message.</see>
     public static readonly LocalizedStrings PomanderEffect = new()
     {
-        Jpn = ["ポマンダー"],
+        Jpn = ["器:"],
         Eng = ["pomander"],
-        Deu = ["pomander"],
-        Fra = ["pomander"]
+        Deu = ["gefäß"],
+        Fra = ["poterie"]
     };
     /// <see href="https://xivapi.com/LogMessage/7224?pretty=true">The landmine is triggered...</see>
     public static readonly LocalizedStrings DeepDungeonLandmineTriggered = new()

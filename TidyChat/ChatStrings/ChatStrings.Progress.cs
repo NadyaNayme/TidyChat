@@ -8,7 +8,7 @@ public static partial class ChatStrings
     {
         Jpn = ["pvp", "exp"],
         Eng = ["you", "acquire", "pvp", "exp"],
-        Deu = ["pvp", "exp"],
+        Deu = ["pvp-routine"],
         Fra = ["vous", "jcj"]
     };
 
@@ -98,7 +98,7 @@ public static partial class ChatStrings
     {
         Jpn = ["経験値"],
         Eng = ["gain", "experience", "point"],
-        Deu = ["routine", "erfahrung"],
+        Deu = ["routine"],
         Fra = ["expérience", "point"]
     };
 
@@ -114,7 +114,7 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/10803?pretty=true">You submitted … points toward the … dataset.</see>
     public static readonly LocalizedStrings CosmicDatasetSubmitted = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["入手しました"],
         Eng = ["submitted", "dataset"],
         Deu = ["NeedsLocalization"],
         Fra = ["obtenez", "ensemble", "données"]
@@ -198,6 +198,13 @@ public static partial class ChatStrings
         Jpn = ["レベル"],
         Eng = ["attains", "level"],
         Deu = ["stufe", "erreicht"],
+        Fra = ["atteint", "niveau"]
+    };
+    public static readonly LocalizedStrings ClassLevelUp = new()
+    {
+        Jpn = ["レベル"],
+        Eng = ["attains", "level"],
+        Deu = ["erfahrungsstufe", "gestiegen"],
         Fra = ["atteint", "niveau"]
     };
 

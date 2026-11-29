@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTradeSent",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowTradeSent,
             LogMessageIds = [33],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTradeCanceled",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowTradeCanceled,
             LogMessageIds = [36],
@@ -29,7 +27,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAwaitingTradeConfirmation",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowAwaitingTradeConfirmation,
             LogMessageIds = [32],
@@ -40,7 +37,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTradeRequestReceived",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowTradeRequestReceived,
             LogMessageIds = [34],
@@ -51,7 +47,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTradeReceiveItems",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowTradeReceiveItems,
             LogMessageIds = [10922],
@@ -66,7 +61,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTradeComplete",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowTradeComplete,
             LogMessageIds = [38],
@@ -81,7 +75,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarketBoardSellingStatus",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.MarketBoardSellingStatus,
             LogMessageIds = [398],
@@ -92,7 +85,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarketBoardSellingStatus",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.MarketBoardSellingStatus,
             LogMessageIds = [399],
@@ -103,7 +95,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarketItemSold",
-            SettingsTab = "Economy",
             Channel = ChatType.RetainerSale,
             Setting = FilterMasterAccessors.MarketItemSold,
             LogMessageIds = [748],
@@ -114,7 +105,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarketAllItemsSold",
-            SettingsTab = "Economy",
             Channel = ChatType.RetainerSale,
             Setting = FilterMasterAccessors.MarketAllItemsSold,
             LogMessageIds = [384],
@@ -125,7 +115,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarketGilEntrustedToRetainer",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowMarketGilEntrustedToRetainer,
             LogMessageIds = [4578],
@@ -136,7 +125,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowVendorSellMessages",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowVendorSellMessages,
             LogMessageIds = [1688],
@@ -147,7 +135,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowVendorPurchaseMessages",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowVendorPurchaseMessages,
             LogMessageIds = [734],
@@ -158,7 +145,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowVendorPurchaseMessages",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowVendorPurchaseMessages,
             LogMessageIds = [1687],
@@ -169,7 +155,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGilSpentMessage",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowGilSpentMessage,
             LogMessageIds = [4590],
@@ -180,7 +165,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGilWithdrawnMessage",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowGilWithdrawnMessage,
             LogMessageIds = [736],
@@ -195,7 +179,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCompletedVenture",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowCompletedVenture,
             LogMessageIds = [4341],
@@ -206,7 +189,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowRetainerVentureMessages",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowRetainerVentureMessages,
             LogMessageIds = [4331],
@@ -217,7 +199,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowRetainerVentureMessages",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowRetainerVentureMessages,
             LogMessageIds = [4330],
@@ -228,7 +209,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowRetainerVentureMessages",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowRetainerVentureMessages,
             LogMessageIds = [4334],
@@ -239,7 +219,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCompletedVenture",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowCompletedVenture,
             LogMessageIds = [4332],
@@ -250,7 +229,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCompletedVenture",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowCompletedVenture,
             LogMessageIds = [4335],

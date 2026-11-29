@@ -32,7 +32,7 @@ public static partial class ChatStrings
     {
         Jpn = ["コンパス"],
         Eng = ["compass"],
-        Deu = ["kompass"],
+        Deu = ["eine quelle", "yalme in richtung"],
         Fra = ["boussole"]
     };
 

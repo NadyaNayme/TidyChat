@@ -34,6 +34,12 @@ internal static class L10N
         _ => strings.Eng
     };
 
+    public static bool IsFallback(LocalizedStrings strings) =>
+        Language is not ClientLanguage.English && ReferenceEquals(Get(strings), strings.Eng);
+
+    public static bool IsFallback(LocalizedRegex regex) =>
+        Language is not ClientLanguage.English && ReferenceEquals(Get(regex), regex.Eng);
+
     private static string FallbackIfMissing(string primary, string fallback)
         => string.IsNullOrEmpty(primary) || string.Equals(primary, "NeedsLocalization", StringComparison.Ordinal)
             ? fallback

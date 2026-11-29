@@ -9,7 +9,7 @@ public static partial class ChatStrings
     {
         Jpn = ["含む", "所持"],
         Eng = ["containing", "found"],
-        Deu = ["treffer", "inventar"],
+        Deu = ["die suche nach", "treffer"],
         Fra = ["contenant", "inventaire"]
     };
 
@@ -94,35 +94,35 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/802?pretty=true">Changes lost.</see>
     public static readonly LocalizedStrings ChangesLost = new()
     {
-        Jpn = ["失わ"],
+        Jpn = ["設定を破棄しました"],
         Eng = ["changes", "lost"],
-        Deu = ["verloren"],
-        Fra = ["perdues"]
+        Deu = ["einstellungsänderungen wurden verworfen"],
+        Fra = ["changements ont été annulés"]
     };
     /// <see href="https://xivapi.com/LogMessage/4763?pretty=true">Triple Triad matches allowed in current area.</see>
     public static readonly LocalizedStrings TripleTriadAllowed = new()
     {
-        Jpn = ["トリプルトライアド"],
+        Jpn = ["カード対戦エリアに入った"],
         Eng = ["triple", "triad", "allowed"],
-        Deu = ["triple", "triad", "erlaubt"],
-        Fra = ["triple", "triad", "autorisées"]
+        Deu = ["triple triad-areal betreten"],
+        Fra = ["zone de duels de triple triade"]
     };
     /// <see href="https://xivapi.com/LogMessage/4764?pretty=true">Triple Triad matches not allowed in current area.</see>
     public static readonly LocalizedStrings TripleTriadNotAllowed = new()
     {
-        Jpn = ["トリプルトライアド"],
+        Jpn = ["カード対戦エリアから離れた"],
         Eng = ["triple", "triad", "not", "allowed"],
-        Deu = ["triple", "triad", "nicht", "erlaubt"],
-        Fra = ["triple", "triad", "interdites"]
+        Deu = ["triple triad-areal verlassen"],
+        Fra = ["avez quitté la zone de duels"]
     };
 
     /// <see href="https://xivapi.com/LogMessage/81?pretty=true">List updated.</see>
     public static readonly LocalizedStrings FriendListUpdated = new()
     {
-        Jpn = ["リスト", "更新"],
+        Jpn = ["サーチ結果を反映しました"],
         Eng = ["list", "updated"],
-        Deu = ["liste", "aktualisiert"],
-        Fra = ["liste", "actualisée"]
+        Deu = ["suchergebnisse wurden aktualisiert"],
+        Fra = ["résultats de la recherche ont été mis à jour"]
     };
 
     public static readonly LocalizedStrings ActiveHelpEntryAdded = new()

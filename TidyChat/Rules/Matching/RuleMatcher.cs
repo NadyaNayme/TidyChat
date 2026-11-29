@@ -48,6 +48,12 @@ internal static class RuleMatcher
 
                 foreach (var check in rule.RegexChecks)
                 {
+                    // an English-only check can't fit a German/French/Japanese line; the ID's own template already matched it
+                    if (catalogMatched && L10N.IsFallback(check))
+                    {
+                        matchDetail ??= "LUMINA LogMessage catalog";
+                        continue;
+                    }
                     if (L10N.Get(check).IsMatch(normalizedText))
                     {
                         matchDetail = $"REGEX: {L10N.Get(check)}";
@@ -72,6 +78,11 @@ internal static class RuleMatcher
 
                 foreach (var check in rule.StringChecks)
                 {
+                    if (catalogMatched && L10N.IsFallback(check))
+                    {
+                        matchDetail ??= "LUMINA LogMessage catalog";
+                        continue;
+                    }
                     if (TextMatchHelper.MatchesAllTokens(normalizedText, check))
                     {
                         var via = catalogMatched ? "catalog+string" : "string";

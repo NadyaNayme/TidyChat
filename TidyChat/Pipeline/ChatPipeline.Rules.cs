@@ -40,9 +40,10 @@ internal sealed partial class ChatPipeline
 
         if (Configuration.EnableDebugMode && !message.Message.TextValue.StartsWith("[TidyChat]", StringComparison.Ordinal))
         {
-            if (Configuration.DebugIncludeChannel || isHandled)
+            var number = _logSync.NumberFor(rawTextValue, extractedTextValue, normalizedText);
+            if (Configuration.DebugIncludeChannel || isHandled || number is not null)
             {
-                message.Message = BuildDebugString(chatType, message.Message, rulesMatched, Configuration.DebugIncludeChannel, isHandled);
+                message.Message = BuildDebugString(chatType, message.Message, rulesMatched, Configuration.DebugIncludeChannel, isHandled, number);
             }
             isHandled = false;
         }
@@ -99,6 +100,17 @@ internal sealed partial class ChatPipeline
 
         return protectingRules.Count > 0;
     }
+    private bool ChannelFilterOff(ChatType chatType) => ChannelSwitchOff(chatType, SystemFilterActive);
+
+    // the short System pause after /? or a party join only lifts text rules; ID hides follow the saved switch
+    private bool ChannelSwitchOff(ChatType chatType, bool systemFilterOn) =>
+        (chatType is ChatType.System or ChatType.RetainerSale && !systemFilterOn) ||
+        (chatType is ChatType.Progress or ChatType.BattleSystem && !Configuration.FilterProgressSpam) ||
+        (chatType is ChatType.LootRoll && !Configuration.FilterLootSpam) ||
+        (chatType is ChatType.LootNotice && !Configuration.FilterObtainedSpam) ||
+        (chatType is ChatType.Gathering or ChatType.GatheringSystem && !Configuration.FilterGatheringSpam) ||
+        (chatType is ChatType.Crafting && !Configuration.FilterCraftingSpam);
+
     private bool? EvaluateChannelRules(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText, out List<string> rulesMatched)
     {
@@ -107,12 +119,7 @@ internal sealed partial class ChatPipeline
 
         var errorChannelOnlyHideRules = chatType is ChatType.Error;
 
-        if ((chatType is ChatType.System or ChatType.RetainerSale && !SystemFilterActive) ||
-            (chatType is ChatType.Progress or ChatType.BattleSystem && !Configuration.FilterProgressSpam) ||
-            (chatType is ChatType.LootRoll && !Configuration.FilterLootSpam) ||
-            (chatType is ChatType.LootNotice && !Configuration.FilterObtainedSpam) ||
-            (chatType is ChatType.Gathering or ChatType.GatheringSystem && !Configuration.FilterGatheringSpam) ||
-            (chatType is ChatType.Crafting && !Configuration.FilterCraftingSpam))
+        if (ChannelFilterOff(chatType))
         {
             if (IsWhitelistedBlocked(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText) &&
@@ -422,7 +429,8 @@ internal sealed partial class ChatPipeline
         return msg;
     }
 
-    private static SeString BuildDebugString(ChatType chatType, SeString message, List<string> rulesMatched, bool debugIncludeChannel, bool isBlocked)
+    private static SeString BuildDebugString(ChatType chatType, SeString message, List<string> rulesMatched, bool debugIncludeChannel, bool isBlocked,
+        uint? number = null)
     {
         SeStringBuilder stringBuilder = new();
         Better.AddTidyChatTag(stringBuilder);
@@ -439,9 +447,10 @@ internal sealed partial class ChatPipeline
             Better.AddAllowedTag(stringBuilder);
         }
 
-        if (rulesMatched.Count > 0)
+        List<string> tags = number is { } id ? [.. rulesMatched, $"#{id}"] : rulesMatched;
+        if (tags.Count > 0)
         {
-            Better.AddRuleTag(stringBuilder, rulesMatched);
+            Better.AddRuleTag(stringBuilder, tags);
         }
         stringBuilder.AddText(message.TextValue);
         return stringBuilder.BuiltString;

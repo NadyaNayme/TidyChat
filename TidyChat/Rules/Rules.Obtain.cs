@@ -19,7 +19,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedQuestItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedQuestItems,
             LogMessageIds = [1232],
@@ -30,7 +29,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [1606],
@@ -41,7 +39,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [743],
@@ -51,7 +48,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [1607],
@@ -62,7 +58,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [3617],
@@ -73,7 +68,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [750, 3208],
@@ -84,7 +78,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [3208, 2031],
@@ -95,7 +88,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [751],
@@ -106,7 +98,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInventoryItemAdded",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => !c.HideInventoryItemAdded,
             LogMessageIds = [789],
@@ -117,7 +108,6 @@ public static partial class Rules
         new()
         {
             Name = "HideInventoryItemAdded",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.HideInventoryItemAdded,
             Kind = RuleKind.Hide,
@@ -129,7 +119,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedItems",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [720],
@@ -144,7 +133,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedGil",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedGil,
             Kind = RuleKind.Hide,
@@ -157,7 +145,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedGil",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedGil,
             Kind = RuleKind.Hide,
@@ -170,7 +157,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedGil",
-            SettingsTab = "Currencies",
             Channel = ChatType.System,
             Setting = c => c.HideObtainedGil,
             Kind = RuleKind.Hide,
@@ -182,7 +168,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedWolfMarks",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedWolfMarks,
             Kind = RuleKind.Hide,
@@ -196,7 +181,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedSeals",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedSeals,
             Kind = RuleKind.Hide,
@@ -208,7 +192,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedSeals",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedSeals,
             Kind = RuleKind.Hide,
@@ -220,7 +203,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedVenture",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedVenture,
             Kind = RuleKind.Hide,
@@ -238,7 +220,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedAlliedSeals",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedAlliedSeals,
             Kind = RuleKind.Hide,
@@ -252,7 +233,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedAlliedSeals",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedAlliedSeals,
             Kind = RuleKind.Hide,
@@ -262,7 +242,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedCenturioSeals",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedCenturioSeals,
             Kind = RuleKind.Hide,
@@ -276,7 +255,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedCenturioSeals",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedCenturioSeals,
             Kind = RuleKind.Hide,
@@ -286,7 +264,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedNuts",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedNuts,
             Kind = RuleKind.Hide,
@@ -300,7 +277,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedNuts",
-            SettingsTab = "Currencies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedNuts,
             Kind = RuleKind.Hide,
@@ -314,10 +290,10 @@ public static partial class Rules
         new()
         {
             Name = "HideTomestoneWeeklyCap",
-            SettingsTab = "Currencies",
             Channel = ChatType.Error,
             Setting = c => c.HideTomestoneWeeklyCap,
             Kind = RuleKind.Hide,
+            NeedsWords = true,
             LogMessageIds = [2174],
             RegexChecks = [ChatStrings.TomestoneWeeklyCap],
             Pattern = PatternKind.RegexMatch,
@@ -330,7 +306,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedTribalCurrency",
-            SettingsTab = "Allied Societies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedTribalCurrency,
             Kind = RuleKind.Hide,
@@ -346,7 +321,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedMaterials",
-            SettingsTab = "Allied Societies",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedMaterials,
             Kind = RuleKind.Hide,
@@ -363,7 +337,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedClusters",
-            SettingsTab = "System",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedClusters,
             Kind = RuleKind.Hide,

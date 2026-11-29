@@ -29,7 +29,7 @@ public static partial class ChatStrings
 
     public static readonly LocalizedStrings PutAwayRod = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["釣りを終えた"],
         Eng = ["put", "away", "rod"],
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]

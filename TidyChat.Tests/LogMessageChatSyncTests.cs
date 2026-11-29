@@ -96,7 +96,7 @@ public class LogMessageChatSyncTests
         sync.RememberBlock(1049, Line, "CustomFilter (#1049)", _config, customFilter: true);
 
         Assert.That(Resolve(sync), Is.EqualTo(
-            new LogMessageChatSyncResult(LogMessageChatEffect.PreserveHidden, "CustomFilter (#1049)")));
+            new LogMessageChatSyncResult(LogMessageChatEffect.PreserveHidden, "CustomFilter (#1049)", CustomFilter: true)));
     }
 
     [Test]

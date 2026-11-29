@@ -14,7 +14,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLootRoll",
-            SettingsTab = "Party",
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowLootRoll,
             LogMessageIds = [1231],
@@ -25,7 +24,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCastLot",
-            SettingsTab = "Party",
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowCastLot,
             LogMessageIds = [5180],
@@ -40,7 +38,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOthersLootRoll",
-            SettingsTab = "Party",
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowOthersLootRoll,
             LogMessageIds = [1231],
@@ -50,7 +47,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOthersCastLot",
-            SettingsTab = "Party",
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowOthersCastLot,
             LogMessageIds = [5180],
@@ -60,7 +56,6 @@ public static partial class Rules
         new()
         {
             Name = "HideOthersObtain",
-            SettingsTab = "Party",
             Channel = ChatType.LootRoll,
             Setting = c => c.HideOthersObtain,
             Kind = RuleKind.Hide,
@@ -73,7 +68,6 @@ public static partial class Rules
         new()
         {
             Name = "HideOthersObtain",
-            SettingsTab = "Party",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideOthersObtain,
             Kind = RuleKind.Hide,
@@ -87,7 +81,6 @@ public static partial class Rules
         new()
         {
             Name = "HideOthersObtain",
-            SettingsTab = "Party",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideOthersObtain,
             Kind = RuleKind.Hide,
@@ -105,7 +98,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.Gathering,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,
@@ -117,7 +109,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.LootRoll,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,
@@ -128,7 +119,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,
@@ -140,7 +130,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,
@@ -153,7 +142,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,
@@ -167,7 +155,6 @@ public static partial class Rules
         {
             // shares templates with ShowGatheringCollectableObtains; this hide must win via activeHideMatch
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,
@@ -180,7 +167,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedShards",
-            SettingsTab = "Gathering",
             Channel = ChatType.System,
             Setting = c => c.HideObtainedShards,
             Kind = RuleKind.Hide,

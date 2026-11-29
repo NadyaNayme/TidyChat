@@ -297,6 +297,19 @@ internal static class LogMessageDecider
         return hasDedicatedShowRule;
     }
 
+    // numbers used by more than one option need the word checks to tell those options apart
+    private static readonly Lazy<HashSet<uint>> SharedNumbers = new(() =>
+    [
+        .. Rules.AllRules
+            .SelectMany(rule => (rule.LogMessageIds ?? []).Select(id => (Id: id, rule.Name)))
+            .Distinct()
+            .GroupBy(pair => pair.Id)
+            .Where(group => group.Count() > 1)
+            .Select(group => group.Key)
+    ]);
+
+    internal static bool IsSharedNumber(uint logMessageId) => SharedNumbers.Value.Contains(logMessageId);
+
     internal static bool LogMessageRuleApplies(uint logMessageId, string normalizedText, LocalizedFilterRule rule,
         Configuration configuration, out string? matchDetail)
     {
@@ -321,6 +334,13 @@ internal static class LogMessageDecider
 
         var idMatches = rule.LogMessageIds?.Contains(logMessageId) == true;
         var obtainMarkerRule = ObtainCurrencyHelper.HasObtainMarkerConstraint(rule);
+
+        if (idMatches && !obtainMarkerRule && !rule.NeedsWords && !SharedNumbers.Value.Contains(logMessageId) &&
+            LogMessageCatalog.IsDistinctive(logMessageId))
+        {
+            matchDetail = "own message number";
+            return true;
+        }
 
         if (idMatches && rule.ShouldBlock(configuration) && !obtainMarkerRule && !RuleUsesTextChecks(rule))
         {

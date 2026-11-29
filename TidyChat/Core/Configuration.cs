@@ -20,7 +20,6 @@ public class Configuration : IPluginConfiguration
     [NonSerialized] private IDalamudPluginInterface? pluginInterface;
 
     public ulong TtlMessagesBlocked { get; set; } = 0;
-    public bool Enabled { get; set; } = true;
     public bool EnableDebugMode { get; set; } = false;
     public bool DebugIncludeChannel { get; set; } = false;
     public bool EnableSmolMode { get; set; } = false;

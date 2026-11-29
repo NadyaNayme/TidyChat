@@ -119,7 +119,7 @@ public static partial class ChatStrings
 
     public static readonly LocalizedStrings GatheringSenses = new()
     {
-        Jpn = ["感じ"],
+        Jpn = ["レベル"],
         Eng = ["you", "sense"],
         Deu = ["güte"],
         Fra = ["grade"]
@@ -145,7 +145,7 @@ public static partial class ChatStrings
     {
         Jpn = ["採集回数", "復し"],
         Eng = ["granted", "an", "additional", "gathering", "attempt"],
-        Deu = ["weiteren", "sammelversuch"],
+        Deu = ["gibt einen weiteren", "belastbarkeit"],
         Fra = ["une", "fois", "supplémentaire"]
     };
 
@@ -260,7 +260,7 @@ public static partial class ChatStrings
 
     public static readonly LocalizedStrings StellarMissionLogCommittedPlain = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["ミッションログに記録した"],
         Eng = ["committed", "mission", "log"],
         Deu = ["missionslog", "verzeichnet"],
         Fra = ["complétion", "enregistrée", "missions"]

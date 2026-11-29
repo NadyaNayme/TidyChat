@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSanctuaryMessage",
-            SettingsTab = "Housing",
             Channel = ChatType.System,
             Setting = c => c.ShowSanctuaryMessage,
             LogMessageIds = [732, 733],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowHousingWardMessage",
-            SettingsTab = "Housing",
             Channel = ChatType.System,
             Setting = c => c.ShowHousingWardMessage,
             LogMessageIds = [3379],
@@ -28,7 +26,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowHousingLotteryMessage",
-            SettingsTab = "Housing",
             Channel = ChatType.System,
             Setting = c => c.ShowHousingLotteryMessage,
             RegexChecks = [ChatStrings.HousingLotteryMessageRegex],

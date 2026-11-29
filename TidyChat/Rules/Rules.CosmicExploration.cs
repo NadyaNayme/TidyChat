@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.GatheringSystem,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds =
@@ -19,7 +18,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [11154],
@@ -30,7 +28,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10764],
@@ -41,7 +38,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10804],
@@ -52,7 +48,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10781],
@@ -63,7 +58,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarAbleToExecute",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.Gathering,
             Setting = FilterMasterAccessors.StellarAbleToExecute,
             LogMessageIds = [5533, 11365],
@@ -74,7 +68,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarBuffEffectGain",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.GatheringSystem,
             Setting = FilterMasterAccessors.StellarBuffEffectGain,
             LogMessageIds = [11366],
@@ -85,7 +78,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10770],
@@ -96,7 +88,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10771],
@@ -107,7 +98,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10766],
@@ -118,7 +108,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10822],
@@ -129,7 +118,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10769],
@@ -140,7 +128,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10815],
@@ -151,7 +138,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10779],
@@ -162,7 +148,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [11197],
@@ -173,7 +158,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10878],
@@ -184,7 +168,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10879],
@@ -195,7 +178,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarGpRecovery",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.StellarGpRecovery,
             LogMessageIds = [11174],
@@ -206,7 +188,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarGpRecovery",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.StellarGpRecovery,
             LogMessageIds = [11174],
@@ -217,7 +198,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarGpRecovery",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.StellarGpRecovery,
             LogMessageIds = [11175],
@@ -228,7 +208,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10946],
@@ -239,7 +218,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [11379],
@@ -250,7 +228,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [11383],
@@ -261,7 +238,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10828],
@@ -272,7 +248,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [10827],
@@ -283,7 +258,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [11200],
@@ -294,7 +268,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowStellarMissionMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowStellarMissionMessages,
             LogMessageIds = [11165],
@@ -305,7 +278,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicExplorationMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicExplorationMessages,
             LogMessageIds = [10830],
@@ -316,7 +288,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicExplorationMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicExplorationMessages,
             LogMessageIds = [10884, 10881, 10807, 11334, 11335],
@@ -327,7 +298,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicExplorationMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicExplorationMessages,
             LogMessageIds = [10787, 10788, 10789],
@@ -338,7 +308,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicExplorationMessages",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicExplorationMessages,
             LogMessageIds = [10790],
@@ -349,7 +318,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowCosmicRewards,
             LogMessageIds = [10800],
@@ -360,9 +328,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicContainers",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowCosmicContainers,
+            NeedsWords = true,
             LogMessageIds = [10750],
             StringChecks = [ChatStrings.CosmicContainerObtain],
             Pattern = PatternKind.StringMatch,
@@ -371,9 +339,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicRewards,
+            NeedsWords = true,
             LogMessageIds = [10872],
             StringChecks = [ChatStrings.CosmocreditObtain],
             Pattern = PatternKind.StringMatch,
@@ -382,7 +350,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicRewards,
             LogMessageIds = [10859],
@@ -393,9 +360,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicRewards,
+            NeedsWords = true,
             LogMessageIds = [10873],
             StringChecks = [ChatStrings.OizysCreditObtain],
             Pattern = PatternKind.StringMatch,
@@ -404,9 +371,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicRewards,
+            NeedsWords = true,
             LogMessageIds = [10873],
             StringChecks = [ChatStrings.AuxesiaCreditObtain],
             Pattern = PatternKind.StringMatch,
@@ -415,9 +382,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicRewards,
+            NeedsWords = true,
             LogMessageIds = [11331],
             StringChecks = [ChatStrings.OizysDronebitsObtain],
             Pattern = PatternKind.StringMatch,
@@ -426,18 +393,16 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicRewards",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicRewards,
             LogMessageIds = [10883],
-            StringChecks = [ChatStrings.ObtainedSingleItem],
+            StringChecks = [ChatStrings.CosmicItemObtain],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
         },
         new()
         {
             Name = "ShowCosmicClassPointsAndDataset",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicClassPointsAndDataset,
             LogMessageIds = [10874],
@@ -448,7 +413,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicClassPointsAndDataset",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowCosmicClassPointsAndDataset,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
@@ -459,7 +423,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicDailyProgress",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicDailyProgress,
             LogMessageIds = [10875],
@@ -470,7 +433,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicDailyProgress",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicDailyProgress,
             LogMessageIds = [11156],
@@ -481,7 +443,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicDailyProgress",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicDailyProgress,
             LogMessageIds = [10877],
@@ -492,7 +453,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicDailyProgress",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicDailyProgress,
             LogMessageIds = [10876],
@@ -503,7 +463,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCosmicClassPointsAndDataset",
-            SettingsTab = "Cosmic Exploration",
             Channel = ChatType.Progress,
             Setting = c => c.ShowCosmicClassPointsAndDataset,
             LogMessageIds = [10803],

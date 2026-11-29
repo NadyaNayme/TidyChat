@@ -16,7 +16,7 @@ public sealed partial class TidyChatPlugin
 
     private void OnLogMessageInner(ILogMessage message)
     {
-        if (!Configuration.Enabled || message.IsHandled)
+        if (message.IsHandled)
         {
             return;
         }

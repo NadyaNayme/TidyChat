@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCaughtFish",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowCaughtFish,
             LogMessageIds = [1116],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowReelInLine",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowReelInLine,
             LogMessageIds = [5584, 3511],
@@ -29,7 +27,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLoseBait",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowLoseBait,
             LogMessageIds = [1117],
@@ -40,7 +37,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLoseBait",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowLoseBait,
             LogMessageIds = [1119],
@@ -50,7 +46,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLoseBait",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowLoseBait,
             LogMessageIds = [1119],
@@ -61,7 +56,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCaughtFish",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowCaughtFish,
             LogMessageIds = [11333],
@@ -76,7 +70,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMooching",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMooching,
             LogMessageIds = [1121],
@@ -87,7 +80,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMooching",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMooching,
             LogMessageIds = [3510, 3593, 3594],
@@ -97,7 +89,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMooching",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMooching,
             LogMessageIds = [3510],
@@ -108,7 +99,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMooching",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMooching,
             LogMessageIds = [3593],
@@ -119,7 +109,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMooching",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMooching,
             LogMessageIds = [3594],
@@ -130,7 +119,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSwimbaitMessages",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowSwimbaitMessages,
             LogMessageIds = [5556, 5557, 5559],
@@ -140,7 +128,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSwimbaitMessages",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowSwimbaitMessages,
             LogMessageIds = [5556],
@@ -151,7 +138,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSwimbaitMessages",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowSwimbaitMessages,
             LogMessageIds = [5557],
@@ -162,7 +148,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSwimbaitMessages",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowSwimbaitMessages,
             LogMessageIds = [5559],
@@ -173,7 +158,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCurrentFishingHole",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowCurrentFishingHole,
             LogMessageIds = [1110],
@@ -183,7 +167,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCurrentFishingHole",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowCurrentFishingHole,
             LogMessageIds = [1110],
@@ -194,7 +177,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDiscoveredFishingHole",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowDiscoveredFishingHole,
             LogMessageIds = [1130, 3513, 3579],
@@ -205,7 +187,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMeasuringIlms",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMeasuringIlms,
             LogMessageIds = [3512, 3559],
@@ -216,7 +197,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLureBiteFeelingMessages",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowLureBiteFeelingMessages,
             LogMessageIds = [5565, 5569],
@@ -225,7 +205,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLureAttemptMessages",
-            SettingsTab = "Fishing",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowLureAttemptMessages,
             LogMessageIds = [5566, 5567, 5568, 5570, 5571, 5572],

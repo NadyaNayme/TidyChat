@@ -27,7 +27,7 @@ public static partial class ChatStrings
     /// <seealso href="https://xivapi.com/LogMessage/5912?pretty=true">You use … Success!</seealso>
     public static readonly LocalizedStrings CraftingAbilitySuccess = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["成功"],
         Eng = ["you", "use", "success"],
         Deu = ["setzt", "erfolg"],
         Fra = ["utilisez", "succès"]
@@ -37,7 +37,7 @@ public static partial class ChatStrings
     /// <seealso href="https://xivapi.com/LogMessage/5913?pretty=true">You use … Failure!</seealso>
     public static readonly LocalizedStrings CraftingAbilityFailure = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["失敗"],
         Eng = ["you", "use", "failure"],
         Deu = ["setzt", "fehlschlag"],
         Fra = ["NeedsLocalization"]
@@ -138,10 +138,10 @@ public static partial class ChatStrings
     /// <seealso href="https://xivapi.com/LogMessage/11366?pretty=true">Stellar mission buff effect gain.</seealso>
     public static readonly LocalizedStrings BuffEffectGain = new()
     {
-        Jpn = ["NeedsLocalization"],
+        Jpn = ["」の効果"],
         Eng = ["gain", "effect"],
         Deu = ["NeedsLocalization"],
-        Fra = ["NeedsLocalization"]
+        Fra = ["de l'effet"]
     };
 
     public static readonly LocalizedStrings DesynthedItem = new()

@@ -4,11 +4,14 @@ using Lumina.Excel.Sheets;
 using Lumina.Text.Payloads;
 using Lumina.Text.ReadOnly;
 using System.Text;
+using System.Text.RegularExpressions;
 using TidyChat.Localization.Data;
 namespace TidyChat.Data;
 
-public static class LogMessageCatalog
+public static partial class LogMessageCatalog
 {
+    [GeneratedRegex("\u0001(?:\\s*\u0001)*", RegexOptions.None, 1000)]
+    private static partial Regex MacroRun();
 
     public static readonly uint[] SharedObtainTemplateIds = [657, 1259];
 
@@ -18,6 +21,7 @@ public static class LogMessageCatalog
     private static readonly Dictionary<uint, byte> LogKindById = [];
 
     private static readonly HashSet<uint> SoundMacroIds = [];
+    private static Lumina.Excel.ExcelSheet<LogMessage>? s_sheet;
     private static uint[] s_systemTemplateIds = [];
 
     private static readonly HashSet<uint> RuntimeOnlyIds =
@@ -45,6 +49,7 @@ public static class LogMessageCatalog
         TemplateTextById.Clear();
         LogKindById.Clear();
         SoundMacroIds.Clear();
+        s_sheet = null;
         IsLoaded = false;
 
         foreach (var (id, text) in templates)
@@ -78,6 +83,7 @@ public static class LogMessageCatalog
         TemplateTextById.Clear();
         LogKindById.Clear();
         SoundMacroIds.Clear();
+        s_sheet = sheet;
         IsLoaded = false;
 
         try
@@ -157,9 +163,11 @@ public static class LogMessageCatalog
 
     // a template that is almost all parameters ("  line .", "  rod.") matches unrelated lines, so it can't identify one by text
     public static bool MatchesAnyDistinctive(IEnumerable<uint> logMessageIds, string normalizedText) =>
-        MatchesAny(logMessageIds.Where(id => TemplateTokensById.TryGetValue(id, out var tokens) &&
-                                             tokens.Sum(token => token.Text.Count(char.IsLetter)) >= 8),
-            normalizedText);
+        MatchesAny(logMessageIds.Where(IsDistinctive), normalizedText);
+
+    public static bool IsDistinctive(uint logMessageId) =>
+        TemplateTokensById.TryGetValue(logMessageId, out var tokens) &&
+        tokens.Sum(token => token.Text.Count(char.IsLetter)) >= 8;
 
     public static bool HasTemplate(uint logMessageId) => TemplateTextById.ContainsKey(logMessageId);
 
@@ -167,6 +175,20 @@ public static class LogMessageCatalog
 
     public static bool TryGetTemplateText(uint logMessageId, out string templateText) =>
         TemplateTextById.TryGetValue(logMessageId, out templateText!);
+
+    public static string? ExampleLine(uint logMessageId)
+    {
+        var marked = s_sheet?.GetRowOrDefault(logMessageId) is { } row
+            ? BuildMarkedText(row.Text)
+            : TemplateTextById.GetValueOrDefault(logMessageId);
+        if (string.IsNullOrWhiteSpace(marked))
+        {
+            return null;
+        }
+
+        var line = MacroRun().Replace(marked, "…").Replace("….…", "…", StringComparison.Ordinal).Trim();
+        return line.Any(char.IsLetter) ? line : null;
+    }
 
     public static bool TryGetCompactLine(uint logMessageId, out string line)
     {

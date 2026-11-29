@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAttachedMateria",
-            SettingsTab = "Materia",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAttachedMateria,
             LogMessageIds = [1201],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOvermeldFailure",
-            SettingsTab = "Materia",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowOvermeldFailure,
             LogMessageIds = [1202],
@@ -29,7 +27,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMateriaExtract",
-            SettingsTab = "Materia",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowMateriaExtract,
             LogMessageIds = [1200],
@@ -44,7 +41,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMateriaRetrieved",
-            SettingsTab = "Materia",
             Channel = ChatType.System,
             Setting = c => c.ShowMateriaRetrieved,
             LogMessageIds = [1953, 1954]
@@ -52,7 +48,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMateriaRetrieved",
-            SettingsTab = "Materia",
             Channel = ChatType.System,
             Setting = c => c.ShowMateriaRetrieved,
             LogMessageIds = [1953],
@@ -63,7 +58,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMateriaRetrieved",
-            SettingsTab = "Materia",
             Channel = ChatType.System,
             Setting = c => c.ShowMateriaRetrieved,
             LogMessageIds = [1954],
@@ -74,7 +68,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMateriaShatters",
-            SettingsTab = "Materia",
             Channel = ChatType.System,
             Setting = c => c.ShowMateriaShatters,
             LogMessageIds = [1955]
@@ -82,7 +75,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMateriaShatters",
-            SettingsTab = "Materia",
             Channel = ChatType.System,
             Setting = c => c.ShowMateriaShatters,
             LogMessageIds = [1955],

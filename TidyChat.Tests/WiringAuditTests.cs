@@ -4,7 +4,6 @@ using System.Text.RegularExpressions;
 using TidyChat.Localization.Data;
 using TidyChat.Localization.Resources;
 using TidyChat.Settings;
-using TidyChat.Settings.Search;
 namespace TidyChat.Tests;
 
 [TestFixture]
@@ -44,13 +43,6 @@ public class WiringAuditTests
         nameof(Configuration.ShowAllOtherGathering),
         nameof(Configuration.ShowStellarMissionMessages),
         nameof(Configuration.ShowOthersLootRoll)
-    ];
-
-    private static readonly string[] KnownSettingsTabs =
-    [
-        "System", "Currencies", "Allied Societies", "Gold Saucer", "Progress", "Crafting",
-        "Cosmic Exploration", "Desynthesis", "Fishing", "Gathering", "Materia", "Exploration", "Housing",
-        "Glamour", "Deep Dungeons", "General", "Emotes", "Party", "Duty", "Free Company", "Economy"
     ];
 
     private static bool HasObtainMarkerConstraint(LocalizedFilterRule rule) =>
@@ -150,7 +142,7 @@ public class WiringAuditTests
         foreach (var rule in Rules.AllRules)
         {
             index++;
-            var id = $"{rule.Name}[#{index} {rule.SettingsTab}/{rule.Channel}]";
+            var id = $"{rule.Name}[#{index} {rule.Channel}]";
             var hasMarker = HasObtainMarkerConstraint(rule);
 
             switch (rule.Pattern)
@@ -183,18 +175,6 @@ public class WiringAuditTests
         }
 
         Assert.That(failures, Is.Empty, string.Join("\n", failures));
-    }
-
-    [Test]
-    public void Every_settings_tab_name_is_known_to_search_location_mapping()
-    {
-        var unknown = Rules.AllRules
-            .Select(r => r.SettingsTab)
-            .Distinct(StringComparer.Ordinal)
-            .Where(tab => !KnownSettingsTabs.Contains(tab, StringComparer.Ordinal))
-            .ToList();
-        Assert.That(unknown, Is.Empty,
-            $"SettingsTab values missing from SettingsSearchIndex.FormatRuleLocation: {string.Join(", ", unknown)}");
     }
 
     [Test]
@@ -289,64 +269,5 @@ public class WiringAuditTests
         }
 
         Assert.That(failures, Is.Empty, string.Join("\n", failures));
-    }
-
-    [Test]
-    public void Search_label_keys_reference_real_config_properties_and_language_strings()
-    {
-        var map = GetSettingsPropertyLabelKeys();
-        var failures = new List<string>();
-        foreach ((var propertyName, var labelKey) in map)
-        {
-            if (typeof(Configuration).GetProperty(propertyName) is null)
-            {
-                failures.Add($"SettingsPropertyLabelKeys[\"{propertyName}\"]: no such Configuration property");
-            }
-
-            var label = typeof(Languages).GetProperty(labelKey,
-                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-            if (label is null || label.PropertyType != typeof(string))
-            {
-                failures.Add($"SettingsPropertyLabelKeys[\"{propertyName}\"]: Languages.{labelKey} does not exist");
-            }
-        }
-
-        Assert.That(failures, Is.Empty, string.Join("\n", failures));
-    }
-
-    [Test]
-    public void Every_config_bool_is_searchable_with_an_explicit_label()
-    {
-        var map = GetSettingsPropertyLabelKeys();
-        var skipped = GetSearchSkippedProperties();
-
-        var unlabeled = typeof(Configuration)
-            .GetProperties(BindingFlags.Instance | BindingFlags.Public)
-            .Where(p => p.PropertyType == typeof(bool) && p.CanRead && p.CanWrite)
-            .Where(p => p.GetCustomAttribute<ObsoleteAttribute>() is null)
-            .Where(p => !skipped.Contains(p.Name))
-            .Where(p => !map.ContainsKey(p.Name))
-            .Select(p => p.Name)
-            .ToList();
-
-        Assert.That(unlabeled, Is.Empty,
-            "Config bools without an explicit search label fall back to fuzzy matching, which can pair the " +
-            $"wrong checkbox text: {string.Join(", ", unlabeled)}");
-    }
-
-    private static Dictionary<string, string> GetSettingsPropertyLabelKeys()
-    {
-        var field = typeof(SettingsPropertyLabelKeys)
-            .GetField("ByPropertyName", BindingFlags.NonPublic | BindingFlags.Static);
-        Assert.That(field, Is.Not.Null, "SettingsPropertyLabelKeys.ByPropertyName field not found (renamed?)");
-        return (Dictionary<string, string>)field!.GetValue(null)!;
-    }
-
-    private static HashSet<string> GetSearchSkippedProperties()
-    {
-        var field = typeof(SettingsSearchIndex)
-            .GetField("SkippedProperties", BindingFlags.NonPublic | BindingFlags.Static);
-        Assert.That(field, Is.Not.Null, "SettingsSearchIndex.SkippedProperties field not found (renamed?)");
-        return (HashSet<string>)field!.GetValue(null)!;
     }
 }

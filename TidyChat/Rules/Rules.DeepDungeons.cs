@@ -7,18 +7,24 @@ public static partial class Rules
         new()
         {
             Name = "ShowObtainedPomander",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedPomander,
-            LogMessageIds = [7220, 7221, 7222],
+            LogMessageIds = [7220, 7221],
             StringChecks = [ChatStrings.ObtainedPomander],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
         },
         new()
         {
+            Name = "ShowObtainedPomander",
+            Channel = ChatType.System,
+            Setting = c => c.ShowObtainedPomander,
+            LogMessageIds = [7222],
+            PreferLogMessageCatalog = true
+        },
+        new()
+        {
             Name = "ShowCairnGlows",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowCairnGlows,
             LogMessageIds = [7242],
@@ -29,7 +35,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowRestoresLifeToFallen",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowRestoresLifeToFallen,
             LogMessageIds = [7243],
@@ -40,7 +45,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCairnActivates",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowCairnActivates,
             LogMessageIds = [7245],
@@ -51,7 +55,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTransference",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowTransference,
             LogMessageIds = [7246, 7247, 7248],
@@ -62,7 +65,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAetherpoolIncrease",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowAetherpoolIncrease,
             LogMessageIds = [7250],
@@ -73,7 +75,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAetherpoolUnchanged",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowAetherpoolUnchanged,
             LogMessageIds = [7251],
@@ -84,7 +85,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPomanderEffects",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowPomanderEffects,
             LogMessageIds = [7254],
@@ -95,7 +95,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPomanderEffects",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowPomanderEffects,
             LogMessageIds = [7255, 7256, 7257, 7258, 7259, 7260, 7261, 7263, 7264],
@@ -104,7 +103,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTrapTriggered",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
             LogMessageIds = [7224, 7225, 7226, 7227, 7228, 7229, 9210, 10278, 11247],
@@ -113,7 +111,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTrapTriggered",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
             StringChecks = [ChatStrings.DeepDungeonLandmineTriggered],
@@ -122,7 +119,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTrapTriggered",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
             StringChecks = [ChatStrings.DeepDungeonTrapTriggered],
@@ -131,7 +127,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTrapTriggered",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
             StringChecks = [ChatStrings.DeepDungeonDetonatorTriggered],
@@ -140,7 +135,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFloorNumber",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowFloorNumber,
             LogMessageIds = [7249],
@@ -151,7 +145,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFloorNumber",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowFloorNumber,
             LogMessageIds = [7270, 9218],
@@ -162,7 +155,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFloorNumber",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowFloorNumber,
             LogMessageIds = [7265],
@@ -173,7 +165,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSenseAccursedHoard",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowSenseAccursedHoard,
             LogMessageIds = [7272],
@@ -184,7 +175,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDoNotSenseAccursedHoard",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowDoNotSenseAccursedHoard,
             LogMessageIds = [7273],
@@ -195,7 +185,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDiscoverAccursedHoard",
-            SettingsTab = "Deep Dungeons",
             Channel = ChatType.System,
             Setting = c => c.ShowDiscoverAccursedHoard,
             LogMessageIds = [7274],

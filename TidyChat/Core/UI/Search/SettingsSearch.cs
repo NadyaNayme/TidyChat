@@ -11,6 +11,8 @@ internal static class SettingsSearch
 
     public static bool IsActive => !string.IsNullOrWhiteSpace(s_query);
 
+    public static void Clear() => s_clearNextFrame = true;
+
     public static void DrawSearchBar()
     {
         if (s_clearNextFrame)

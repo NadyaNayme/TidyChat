@@ -9,7 +9,8 @@ public enum LogMessageChatEffect
     PreserveHidden
 }
 
-public readonly record struct LogMessageChatSyncResult(LogMessageChatEffect Effect, string? DecidingRuleName);
+public readonly record struct LogMessageChatSyncResult(LogMessageChatEffect Effect, string? DecidingRuleName,
+    bool CustomFilter = false);
 
 // carries each hook verdict to the chat line it prints; entries expire so a leftover can't claim a later line (#132)
 internal sealed class LogMessageChatSync(Func<long>? now = null)
@@ -29,6 +30,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
     private sealed record Entry(uint? Id, Kind Kind, string? Text, HashSet<string>? Texts, string? Rule, long ExpiresAt);
 
     private readonly List<Entry> _entries = [];
+    private readonly List<(uint Id, HashSet<string> Texts, long ExpiresAt)> _seen = [];
     private readonly Func<long> _now = now ?? (static () => Environment.TickCount64);
     private readonly Lock _lock = new();
 
@@ -67,7 +69,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
                  Take(e => TextMatches(e, candidates))) is { } claimed)
             {
                 return IsBlock(claimed)
-                    ? new(LogMessageChatEffect.PreserveHidden, claimed.Rule ?? "LogMessage")
+                    ? new(LogMessageChatEffect.PreserveHidden, claimed.Rule ?? "LogMessage", IsCustomFilter(claimed))
                     : new(LogMessageChatEffect.PreserveVisible, "LogMessage");
             }
 
@@ -85,7 +87,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
             if (Take(e => IsCustomFilter(e) && TemplateMatches(e, chatType, normalizedText)) is { } custom)
             {
                 return IsBlock(custom)
-                    ? new(LogMessageChatEffect.PreserveHidden, custom.Rule ?? "LogMessage")
+                    ? new(LogMessageChatEffect.PreserveHidden, custom.Rule ?? "LogMessage", CustomFilter: true)
                     : new(LogMessageChatEffect.PreserveVisible, "LogMessage");
             }
 
@@ -123,6 +125,43 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
             Prune();
             _entries.Add(new(logMessageId, kind, text, texts, ruleName, _now() + LifetimeMs));
         }
+    }
+
+    // debug labels only: the number of a recent hook message with this text, whatever was decided about it
+    public void RememberSeen(uint logMessageId, string? text, Configuration config)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+
+        lock (_lock)
+        {
+            var current = _now();
+            _seen.RemoveAll(seen => seen.ExpiresAt <= current);
+            _seen.Add((logMessageId, TextVariants(text, config), current + LifetimeMs));
+        }
+    }
+
+    public uint? NumberFor(string rawTextValue, string extractedTextValue, string normalizedText)
+    {
+        string[] candidates =
+        [
+            .. new[] { rawTextValue, extractedTextValue, normalizedText }
+                .Where(text => !string.IsNullOrWhiteSpace(text)).Select(Comparable)
+        ];
+        lock (_lock)
+        {
+            var current = _now();
+            foreach (var seen in _seen)
+            {
+                if (seen.ExpiresAt > current && candidates.Any(seen.Texts.Contains))
+                {
+                    return seen.Id;
+                }
+            }
+        }
+        return null;
     }
 
     private Entry? Take(Func<Entry, bool> match)

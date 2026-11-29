@@ -21,9 +21,9 @@ public static partial class ChatStrings
     };
     public static readonly LocalizedStrings JoinParty = new()
     {
-        Jpn = ["パーティー", "参加"],
+        Jpn = ["のパーティに参加しました"],
         Eng = ["you", "join"],
-        Deu = ["trittst", "gruppe"],
+        Deu = ["der gruppe von", "beigetreten"],
         Fra = ["vous", "rejoignez", "l'équipe"]
     };
     /// <see href="https://xivapi.com/LogMessage/7444?pretty=true">Cross-world party formed.</see>

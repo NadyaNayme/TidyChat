@@ -92,6 +92,6 @@ public static partial class ChatStrings
         Jpn = ["mgp", "手に入れた"],
         Eng = ["you", "obtain", "mgp"],
         Deu = ["mgp", "erhalten"],
-        Fra = ["obtenez", "pgs"]
+        Fra = ["pgs"]
     };
 }

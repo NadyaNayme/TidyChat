@@ -14,7 +14,7 @@ public class RuleFallbackTests
     public void Rejects_generic_obtain_text_fallback_for_specialized_rules()
     {
         var desynth = FindRuleByString("ShowDesynthesisObtains", ChatStrings.DesynthesisObtain);
-        var cosmic = FindRuleByString("ShowCosmicRewards", ChatStrings.ObtainedSingleItem);
+        var cosmic = FindRuleByString("ShowCosmicRewards", ChatStrings.CosmicItemObtain);
 
         Assert.That(ObtainCurrencyHelper.ShouldRejectCatalogTextFallback(desynth), Is.True);
         Assert.That(ObtainCurrencyHelper.ShouldRejectCatalogTextFallback(cosmic), Is.True);

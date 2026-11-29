@@ -19,6 +19,7 @@ internal static class ObtainCurrencyHelper
     private static readonly LocalizedStrings[] GenericObtainStringChecks =
     [
         ChatStrings.ObtainedSingleItem,
+        ChatStrings.CosmicItemObtain,
         ChatStrings.QuestItemObtain,
         ChatStrings.ObtainedItemQuantity,
         ChatStrings.DesynthesisObtain

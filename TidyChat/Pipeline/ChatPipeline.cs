@@ -40,6 +40,11 @@ internal sealed partial class ChatPipeline
     // the corpus replay calls this for recorded hook rows, so it must stay free of game side effects
     internal void RememberLogMessageVerdict(uint id, string? text, LogMessageVerdict verdict)
     {
+        if (Configuration.EnableDebugMode)
+        {
+            _logSync.RememberSeen(id, text, Configuration);
+        }
+
         switch (verdict)
         {
             case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
@@ -85,6 +90,11 @@ internal sealed partial class ChatPipeline
         var logSync = LogMessageHelper.ParticipatesInLogMessageChatSync(chatType)
             ? _logSync.Resolve(chatType, rawTextValue, extractedTextValue, normalizedText, Configuration)
             : new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
+        if (logSync is { Effect: LogMessageChatEffect.PreserveHidden, CustomFilter: false } &&
+            ChannelSwitchOff(chatType, Configuration.FilterSystemMessages))
+        {
+            logSync = new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
+        }
         if (logSync.Effect == LogMessageChatEffect.PreserveHidden)
         {
             // hook decisions apply on combat channels too (buff gain 603, aetheryte ticket 503/535); only chat-side rules skip them
@@ -102,7 +112,8 @@ internal sealed partial class ChatPipeline
                 if (Configuration.EnableDebugMode && !message.Message.TextValue.StartsWith("[TidyChat]", StringComparison.Ordinal))
                 {
                     message.Message = BuildDebugString(chatType, message.Message, logMessageRules,
-                        Configuration.DebugIncludeChannel, true);
+                        Configuration.DebugIncludeChannel, true,
+                        _logSync.NumberFor(rawTextValue, extractedTextValue, normalizedText));
                 }
                 else
                 {

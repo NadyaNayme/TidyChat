@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCompletionTime",
-            SettingsTab = "Duty",
             Channel = ChatType.Progress,
             Setting = c => c.ShowCompletionTime,
             LogMessageIds = [4679],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainExperience",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainExperience,
             LogMessageIds = [588, 589, 4466, 7300, 10953],
@@ -29,7 +27,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainMettle",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainMettle,
             LogMessageIds = [9635],
@@ -40,7 +37,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainExperience",
-            SettingsTab = "Progress",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowGainExperience,
             LogMessageIds = [549],
@@ -51,7 +47,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainExperience",
-            SettingsTab = "Progress",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowGainExperience,
             LogMessageIds = [549],
@@ -62,7 +57,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainPvpExp",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainPvpExp,
             LogMessageIds = [659],
@@ -73,7 +67,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainPvpRank",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainPvpRank,
             LogMessageIds = [660],
@@ -84,7 +77,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainSeriesExp",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainSeriesExp,
             LogMessageIds = [7556],
@@ -95,7 +87,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGainSeriesExp",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainSeriesExp,
             LogMessageIds = [7557],
@@ -106,7 +97,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpZoneAnnouncements",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11308],
@@ -117,7 +107,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpZoneAnnouncements",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11311],
@@ -128,7 +117,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpZoneAnnouncements",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11312],
@@ -139,7 +127,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpZoneAnnouncements",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11313],
@@ -150,7 +137,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpZoneAnnouncements",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11368],
@@ -161,7 +147,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpZoneAnnouncements",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             RegexChecks = [ChatStrings.FrontlineObjectiveAnnouncementRegex],
@@ -170,7 +155,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpCombatMessages",
-            SettingsTab = "Progress",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowPvpCombatMessages,
             LogMessageIds = [557, 558, 559, 560],
@@ -180,7 +164,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPvpCombatMessages",
-            SettingsTab = "Progress",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowPvpCombatMessages,
             RegexChecks = [ChatStrings.PvpCombatMessageRegex],
@@ -189,7 +172,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowEarnAchievement",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowEarnAchievement,
             LogMessageIds = [952],
@@ -200,7 +182,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOtherEarnedAchievement",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowOtherEarnedAchievement,
             LogMessageIds = [952],
@@ -211,7 +192,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLevelUps",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowLevelUps,
             LogMessageIds = [590],
@@ -222,18 +202,16 @@ public static partial class Rules
         new()
         {
             Name = "ShowLevelUps",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowLevelUps,
             LogMessageIds = [591],
-            StringChecks = [ChatStrings.OtherLevelUp],
+            StringChecks = [ChatStrings.ClassLevelUp],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
         },
         new()
         {
             Name = "ShowAbilityUnlock",
-            SettingsTab = "Progress",
             Channel = ChatType.Progress,
             Setting = c => c.ShowAbilityUnlock,
             LogMessageIds = [552],
@@ -244,7 +222,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOtherLevelUps",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowOtherLevelUps,
             LogMessageIds = [3921, 9454],
@@ -255,7 +232,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDesynthesisLevel",
-            SettingsTab = "Desynthesis",
             Channel = ChatType.Progress,
             Setting = c => c.ShowDesynthesisLevel,
             LogMessageIds = [4325],
@@ -269,7 +245,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFirstClearAward",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowFirstClearAward,
             LogMessageIds = [4225],
@@ -280,7 +255,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSecondChanceAward",
-            SettingsTab = "Progress",
             Channel = ChatType.System,
             Setting = c => c.ShowSecondChanceAward,
             LogMessageIds = [7975],
@@ -295,7 +269,6 @@ public static partial class Rules
         new()
         {
             Name = "HideRouletteBonus",
-            SettingsTab = "Progress",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideRouletteBonus,
             Kind = RuleKind.Hide,
@@ -304,7 +277,6 @@ public static partial class Rules
         new()
         {
             Name = "HideAdventurerInNeedBonus",
-            SettingsTab = "Progress",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideAdventurerInNeedBonus,
             Kind = RuleKind.Hide,

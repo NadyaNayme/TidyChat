@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSRankHunt",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowSRankHunt,
             LogMessageIds = [9331]
@@ -15,7 +14,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSRankHunt",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowSRankHunt,
             RegexChecks = [ChatStrings.HuntSRankRelayRegex],
@@ -24,7 +22,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSSRankHunt",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowSSRankHunt,
             LogMessageIds = [9332]
@@ -32,7 +29,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSSRankHunt",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowSSRankHunt,
             RegexChecks = [ChatStrings.HuntSSRankRelayRegex],
@@ -45,7 +41,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowHuntSlain",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowHuntSlain,
             LogMessageIds = [4411]
@@ -57,7 +52,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarkBillMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowMarkBillMessages,
             LogMessageIds = [4412],
@@ -68,7 +62,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarkBillMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowMarkBillMessages,
             LogMessageIds = [4415],
@@ -79,7 +72,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarkBillMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowMarkBillMessages,
             LogMessageIds = [4416],
@@ -91,7 +83,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarkBillMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowMarkBillMessages,
             LogMessageIds = [9330, 9333],
@@ -101,7 +92,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarkBillMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowMarkBillMessages,
             LogMessageIds = [9330],
@@ -112,7 +102,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMarkBillMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowMarkBillMessages,
             LogMessageIds = [9333],
@@ -127,7 +116,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowHostilePresence",
-            SettingsTab = "Exploration",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowHostilePresence,
             LogMessageIds = [3240],
@@ -138,7 +126,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSpideySenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowSpideySenses,
             LogMessageIds = [2600],
@@ -149,7 +136,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLocationDiscovered",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowLocationDiscovered,
             LogMessageIds = [88],
@@ -160,7 +146,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAetherCompass",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowAetherCompass,
             LogMessageIds = [3712],
@@ -175,7 +160,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasureCofferSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasureCofferSenses,
             LogMessageIds = [10965, 10966],
@@ -185,7 +169,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasureCofferSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasureCofferSenses,
             LogMessageIds = [10965],
@@ -196,7 +179,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasureCofferSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasureCofferSenses,
             LogMessageIds = [10966],
@@ -207,7 +189,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasurePotSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasurePotSenses,
             LogMessageIds = [9003, 9004, 9005, 9006, 10986, 10987, 10988, 10989, 10996, 10997],
@@ -217,7 +198,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasurePotSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasurePotSenses,
             LogMessageIds = [9003, 9004, 9005, 9006, 10986, 10987, 10988, 10989],
@@ -228,7 +208,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasurePotSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasurePotSenses,
             LogMessageIds = [10997],
@@ -239,7 +218,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTreasurePotSenses",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowTreasurePotSenses,
             LogMessageIds = [10996],
@@ -254,7 +232,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowVistaMessages",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowVistaMessages,
             LogMessageIds = [1272, 1273]
@@ -266,7 +243,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowQuestReminder",
-            SettingsTab = "Exploration",
             Channel = ChatType.System,
             Setting = c => c.ShowQuestReminder,
             RegexChecks = [ChatStrings.SayQuestReminderRegex],

@@ -1,10 +1,13 @@
 using Dalamud.Interface.Components;
+using Dalamud.Interface.Utility;
+using System.Numerics;
 namespace TidyChat.Settings.Tabs;
 
 internal static class ChatHistoryTab
 {
     public static void DrawContent(Configuration configuration)
     {
+        Panel.Begin("historyOptions");
         var chatHistoryFilter = configuration.ChatHistoryFilter;
         if (ImGui.Checkbox(Languages.ChatHistoryTab_EnableChatHistoryFilter, ref chatHistoryFilter))
         {
@@ -24,19 +27,27 @@ internal static class ChatHistoryTab
         }
 
         ImGuiComponents.HelpMarker(Languages.ChatHistoryTab_IgnoreMessagesSentByPlayerHelpMarker);
+        Panel.End();
 
+        Panel.Begin("historyLimits");
         var chatHistoryLength = configuration.ChatHistoryLength;
-        ImGui.SetNextItemWidth(120f);
+        ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
         if (ImGui.InputInt(Languages.ChatHistoryTab_LengthOfChatHistory, ref chatHistoryLength))
         {
             configuration.ChatHistoryLength = Math.Clamp(chatHistoryLength, 1, 1000);
             configuration.OnSettingChanged();
         }
 
-        ImGui.TextUnformatted(Languages.ChatHistoryTab_LengthOfChatHistoryWarningMessage);
+        if (configuration.ChatHistoryLength > 50)
+        {
+            using (ImRaii.PushColor(ImGuiCol.Text, new Vector4(1f, 0.78f, 0.25f, 1f)))
+            {
+                ImGui.TextWrapped(Languages.ChatHistoryTab_LengthOfChatHistoryWarningMessage);
+            }
+        }
 
         var chatHistoryTimer = configuration.ChatHistoryTimer;
-        ImGui.SetNextItemWidth(120f);
+        ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
         if (ImGui.InputInt(Languages.ChatHistoryTab_ChatHistoryTimer, ref chatHistoryTimer))
         {
             configuration.ChatHistoryTimer = Math.Clamp(chatHistoryTimer, 0, 3600);
@@ -44,71 +55,17 @@ internal static class ChatHistoryTab
         }
 
         ImGuiComponents.HelpMarker(Languages.ChatHistoryTab_ChatHistoryTimerHelpMarker);
+        Panel.End();
 
-        ImGui.NewLine();
-
-        #region Channels
-
+        Panel.Begin("historyChannels");
+        ImGui.TextColored(new Vector4(0.85f, 0.72f, 0.35f, 1f), Languages.ChatHistoryTab_SelectChannels);
         var chatHistoryChannels = configuration.ChatHistoryChannels;
-        ImGui.TextUnformatted(Languages.ChatHistoryTab_SelectChannels);
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_EmotesChannel, ref chatHistoryChannels, 1 << 1))
+        UiHelp.DrawChannelChips(configuration, ref chatHistoryChannels, "chatHistory");
+        if (chatHistoryChannels != configuration.ChatHistoryChannels)
         {
             configuration.ChatHistoryChannels = chatHistoryChannels;
             configuration.OnSettingChanged();
         }
-
-        ImGui.SameLine(90f);
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_LootChannel, ref chatHistoryChannels, 1 << 5))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_LootRollsChannel, ref chatHistoryChannels, 1 << 6))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        ImGui.SameLine(90f);
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_CraftingChannel, ref chatHistoryChannels, 1 << 8))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_GatheringChannel, ref chatHistoryChannels, 1 << 9))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        ImGui.SameLine(90f);
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_TalkingChannel, ref chatHistoryChannels, 1 << 2))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_LoginLogoutChannel, ref chatHistoryChannels, 1 << 7))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        ImGui.SameLine(90f);
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_ProgressChannel, ref chatHistoryChannels, 1 << 4))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        if (ImGui.CheckboxFlags(Languages.ChatHistoryTab_SystemChannel, ref chatHistoryChannels, 1 << 3))
-        {
-            configuration.ChatHistoryChannels = chatHistoryChannels;
-            configuration.OnSettingChanged();
-        }
-
-        #endregion Channels
+        Panel.End();
     }
 }

@@ -247,13 +247,12 @@ public static partial class ChatStrings
         Fra = new(@"^vous recevez \d+ ", RegexOptions, RegexTimeout)
     };
 
-    /// <see href="https://xivapi.com/LogMessage/2600?pretty=true">You sense something foul may be lurking in the distance.</see>
-    public static readonly LocalizedRegex SpideySensesRegex = new()
+    public static readonly LocalizedRegex GatheringSensesRegex = new()
     {
-        Jpn = new(@"気配を感じ", RegexOptions, RegexTimeout),
+        Jpn = new(@"(?:m行くとレベル|を感知した)", RegexOptions, RegexTimeout),
         Eng = new("you sense", RegexOptions, RegexTimeout),
-        Deu = new(@"du spürst", RegexOptions, RegexTimeout),
-        Fra = new("(vous|you) (percevez|ressentez)", RegexOptions, RegexTimeout)
+        Deu = new(@"der güte", RegexOptions, RegexTimeout),
+        Fra = new(@"(?:grade \d|vous détectez)", RegexOptions, RegexTimeout)
     };
 
     /// <see href="https://xivapi.com/LogMessage/588?pretty=true">Gain experience (588, 589, 4466, …)</see>
@@ -321,7 +320,7 @@ public static partial class ChatStrings
         Jpn = new(@"^手配書に記載されたリスキーモブの気配を、.+方向から感じる", RegexOptions, RegexTimeout),
         Eng = new(@"^you sense your mark to the .+\.$", RegexOptions, RegexTimeout),
         Deu = new(@"^du spürst das gesuchte hochwild .+ von dir!?\s*$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous ressentez la présence d'un monstre d'élite au .+$", RegexOptions, RegexTimeout)
+        Fra = new(@"^vous ressentez la présence d'un monstre d'élite (?:au |à l)", RegexOptions, RegexTimeout)
     };
 
     /// <see href="https://xivapi.com/LogMessage/9333?pretty=true">You no longer sense the presence of your mark...</see>
@@ -406,8 +405,8 @@ public static partial class ChatStrings
     {
         Jpn = new(@"回収に成功", RegexOptions, RegexTimeout),
         Eng = new(@"^you receive .+\.$", RegexOptions, RegexTimeout),
-        Deu = new(@".+zurückgewonnen\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous récupérez .+\.$", RegexOptions, RegexTimeout)
+        Deu = new(@".+ zurückgewonnen!$", RegexOptions, RegexTimeout),
+        Fra = new(@"^vous récupérez .+!$", RegexOptions, RegexTimeout)
     };
 
     #endregion Materia
@@ -418,19 +417,19 @@ public static partial class ChatStrings
     /// <seealso href="https://xivapi.com/LogMessage/10?pretty=true">Legacy friend request line.</seealso>
     public static readonly LocalizedRegex FriendRequestSentRegex = new()
     {
-        Jpn = new(@"^フレンド申請を送りました。", RegexOptions, RegexTimeout),
+        Jpn = new(@"^.+へフレンド申請をしました。", RegexOptions, RegexTimeout),
         Eng = new(@"^you send a friend request to .+\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du sendest .+ eine freundschaftsanfrage\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous envoyez une demande d.ami à .+\.$", RegexOptions, RegexTimeout)
+        Deu = new(@"^du hast .+ eine freundschaftsanfrage gesendet\.", RegexOptions, RegexTimeout),
+        Fra = new(@"^vous envoyez une requête d.ami à .+\.", RegexOptions, RegexTimeout)
     };
 
     /// <see href="https://xivapi.com/LogMessage/78?pretty=true">… is now on your friend list.</see>
     public static readonly LocalizedRegex FriendListAddedRegex = new()
     {
-        Jpn = new(@"^のフレンドリストに追加されました。$", RegexOptions, RegexTimeout),
+        Jpn = new(@"^.+がフレンドになりました。$", RegexOptions, RegexTimeout),
         Eng = new(@"^(?:.+ )?is now on your friend list\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ ist jetzt auf deiner freundesliste\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ est désormais sur votre liste d.amis\.?$", RegexOptions, RegexTimeout)
+        Deu = new(@"^.+ wurde deiner freundesliste hinzugefügt\.?$", RegexOptions, RegexTimeout),
+        Fra = new(@"^.+ est maintenant dans votre liste d.amis\.?$", RegexOptions, RegexTimeout)
     };
 
     #endregion Friend list
@@ -449,10 +448,10 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/3791?pretty=true">… initiated a ready check.</see>
     public static readonly LocalizedRegex ReadyCheckInitiatedRegex = new()
     {
-        Jpn = new(@"^がレディチェックを開始しました。$", RegexOptions, RegexTimeout),
+        Jpn = new(@"^.+がレディチェックを開始しました。$", RegexOptions, RegexTimeout),
         Eng = new(@"^(?:.+ )?initiated a ready check\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ hat eine bereitschaftsanfrage gestellt\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ a lancé un appel de préparation\.?$", RegexOptions, RegexTimeout)
+        Deu = new(@"^.+ (?:hat|hast) eine bereitschaftsanfrage gestellt\.?$", RegexOptions, RegexTimeout),
+        Fra = new(@"^un appel de préparation a été lancé par .+\.?$", RegexOptions, RegexTimeout)
     };
 
     /// <see href="https://xivapi.com/LogMessage/3794?pretty=true">Ready check complete.</see>

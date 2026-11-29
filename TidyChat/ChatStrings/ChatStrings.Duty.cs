@@ -36,8 +36,8 @@ public static partial class ChatStrings
     {
         Jpn = ["特殊なレベルシンクが適用されました", "このコンテンツの攻略中は"],
         Eng = ["duty", "level", "synced", "participants", "adjusted"],
-        Deu = ["stufe", "synchronisiert", "teilnehmer"],
-        Fra = ["mission", "niveau", "synchronisé", "participants"]
+        Deu = ["besonderen stufenanpassung"],
+        Fra = ["synchronisation de niveau spéciale"]
     };
     /// <see href="https://xivapi.com/LogMessage/618?pretty=true">Your level has been synced to N.</see>
     public static readonly LocalizedStrings DutyPlayerLevelSynced = new()
@@ -52,7 +52,7 @@ public static partial class ChatStrings
     {
         Jpn = ["アイテムレベルシンク中は", "すべての装備品の性能が", "アイテムレベルシンク以下になるように調整されます"],
         Eng = ["item", "level", "synced", "stats", "adjusted"],
-        Deu = ["gegenstandsstufe", "synchronisiert"],
+        Deu = ["gegenstandsstufe"],
         Fra = ["niveau", "objets", "synchronisé"]
     };
     /// <see href="https://xivapi.com/LogMessage/9795?pretty=true">Alliance temporarily disbanded…</see>
@@ -61,7 +61,7 @@ public static partial class ChatStrings
         Jpn = ["このコンテンツでは", "パーティを編成し直すことが可能です", "アライアンスは一時的に解除されます"],
         Eng = ["reform", "parties", "alliance", "temporarily"],
         Deu = ["gruppen", "allianz", "vorübergehend"],
-        Fra = ["groupes", "alliance", "temporairement"]
+        Fra = ["alliance a été dissoute"]
     };
     /// <see href="https://xivapi.com/LogMessage/619?pretty=true">Your level is no longer synced.</see>
     public static readonly LocalizedStrings LevelNoLongerSynced = new()
@@ -77,7 +77,7 @@ public static partial class ChatStrings
         Jpn = ["全員が特務隊長から報酬を受け取る"],
         Eng = ["the", "guildhest", "will", "end", "soon"],
         Deu = ["das", "gildengeheiß", "endet", "alle", "teilnehmer"],
-        Fra = ["guilde", "allez", "quitter"]
+        Fra = ["opération de guilde va prendre fin"]
     };
     /// <see href="https://xivapi.com/LogMessage/4225?pretty=true">First-clear bonus duty message.</see>
     public static readonly LocalizedStrings FirstClearBonus = new()
@@ -178,7 +178,7 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/902?pretty=true">A party member has withdrawn from the duty.</see>
     public static readonly LocalizedStrings PartyMemberDutyWithdrawn = new()
     {
-        Jpn = ["パーティメンバー", "取り消"],
+        Jpn = ["辞退者が出たので"],
         Eng = ["party", "member", "withdrawn", "duty"],
         Deu = ["teilnahme", "zurückgezogen", "durchgeführt"],
         Fra = ["participants", "effectuer", "recherche"]

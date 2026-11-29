@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTrialMessages",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowTrialMessages,
             LogMessageIds = [5902, 5904, 5906, 5907, 5908],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOtherSynthesis",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowOtherSynthesis,
             LogMessageIds = [1156],
@@ -29,7 +27,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCraftingSynthesisComplete",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowCraftingSynthesisComplete,
             LogMessageIds = [1156, 1157, 1158],
@@ -40,7 +37,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCraftingSynthesisComplete",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowCraftingSynthesisComplete,
             LogMessageIds = [1178],
@@ -52,7 +48,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1150],
@@ -63,7 +58,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1154, 5912],
@@ -74,7 +68,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1155, 5913],
@@ -85,7 +78,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1162],
@@ -96,7 +88,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1164],
@@ -107,7 +98,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1167],
@@ -118,7 +108,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1168, 1169]
@@ -126,7 +115,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1168],
@@ -137,7 +125,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [1169],
@@ -148,7 +135,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowAllOtherCrafting",
-            SettingsTab = "Crafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
             LogMessageIds = [5918],
@@ -159,7 +145,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCraftingBuffEffectGain",
-            SettingsTab = "Crafting",
             Channel = ChatType.GainBuff,
             Setting = FilterMasterAccessors.CraftingBuffEffectGain,
             LogMessageIds = [603],
@@ -170,7 +155,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCraftingAbleToExecute",
-            SettingsTab = "Crafting",
             Channel = ChatType.Gathering,
             Setting = FilterMasterAccessors.CraftingAbleToExecute,
             LogMessageIds = [5533],

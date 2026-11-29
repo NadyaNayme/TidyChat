@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowUserLogins",
-            SettingsTab = "Free Company",
             Channel = ChatType.FreeCompanyLoginLogout,
             Setting = c => c.ShowUserLogins,
             LogMessageIds = [3085]
@@ -15,7 +14,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowUserLogouts",
-            SettingsTab = "Free Company",
             Channel = ChatType.FreeCompanyLoginLogout,
             Setting = c => c.ShowUserLogouts,
             LogMessageIds = [3086],
@@ -26,7 +24,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPartyMemberOffline",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyMemberOffline,
             LogMessageIds = [84],
@@ -37,7 +34,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowExploratoryVoyage",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = c => c.ShowExploratoryVoyage,
             LogMessageIds = [4163]
@@ -45,7 +41,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubaquaticVoyageEmbarked",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubaquaticVoyageEmbarked,
             LogMessageIds = [6057],
@@ -56,7 +51,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubaquaticVoyageFinalized",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubaquaticVoyageFinalized,
             LogMessageIds = [6059],
@@ -67,7 +61,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubaquaticVoyageOtherFinalized",
-            SettingsTab = "Free Company",
             Channel = ChatType.FreeCompanyAnnouncement,
             Setting = FilterMasterAccessors.SubaquaticVoyageOtherFinalized,
             LogMessageIds = [6060],
@@ -78,7 +71,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubaquaticVoyageReturned",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubaquaticVoyageReturned,
             LogMessageIds = [6061]
@@ -86,9 +78,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubmarinePartRepaired",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarinePartRepaired,
+            NeedsWords = true,
             LogMessageIds = [4168],
             StringChecks = [ChatStrings.SubmarinePartRepaired],
             Pattern = PatternKind.StringMatch,
@@ -97,7 +89,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubmarineAttainsRank",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarineAttainsRank,
             LogMessageIds = [6062],
@@ -108,9 +99,9 @@ public static partial class Rules
         new()
         {
             Name = "ShowSubmarineRetrievalLevelsIncreased",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarineRetrievalLevelsIncreased,
+            NeedsWords = true,
             LogMessageIds = [6092],
             StringChecks = [ChatStrings.SubmarineRetrievalLevelsIncreased],
             Pattern = PatternKind.StringMatch,
@@ -119,7 +110,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFreeCompanyMessageBook",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = c => c.ShowFreeCompanyMessageBook,
             LogMessageIds = [3087, 6065, 3127]
@@ -127,7 +117,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFreeCompanyMessageBook",
-            SettingsTab = "Free Company",
             Channel = ChatType.FreeCompanyAnnouncement,
             Setting = c => c.ShowFreeCompanyMessageBook,
             LogMessageIds = [3127],
@@ -138,7 +127,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowFreeCompanyMessageBook",
-            SettingsTab = "Free Company",
             Channel = ChatType.System,
             Setting = c => c.ShowFreeCompanyMessageBook,
             StringChecks = [ChatStrings.CompanyActionExpired],

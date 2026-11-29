@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowRecruitmentSearchResults",
-            SettingsTab = "Duty",
             Channel = ChatType.PeriodicRecruitmentNotification,
             Setting = c => c.ShowRecruitmentSearchResults,
             LogMessageIds = [94],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4670],
@@ -29,7 +27,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4671],
@@ -40,7 +37,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.Progress,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4680],
@@ -51,7 +47,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4681],
@@ -62,7 +57,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4682],
@@ -73,7 +67,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [897],
@@ -84,7 +77,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.Error,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [890],
@@ -95,7 +87,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.Error,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [902],
@@ -106,7 +97,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4676],
@@ -117,7 +107,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4218],
@@ -128,7 +117,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4248],
@@ -139,7 +127,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [979],
@@ -150,7 +137,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyFinder",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [981],
@@ -165,7 +151,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDutyCommenceMessage",
-            SettingsTab = "General",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             LogMessageIds = [1531],
@@ -176,7 +161,6 @@ public static partial class Rules
         new()
         {
             Name = "HideDutyCommenceBriefing",
-            SettingsTab = "System",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
@@ -185,7 +169,6 @@ public static partial class Rules
         new()
         {
             Name = "HideDutyCommenceBriefing",
-            SettingsTab = "System",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
@@ -197,7 +180,6 @@ public static partial class Rules
         new()
         {
             Name = "HideDutyCommenceBriefing",
-            SettingsTab = "System",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
@@ -209,7 +191,6 @@ public static partial class Rules
         new()
         {
             Name = "HideDutyCommenceBriefing",
-            SettingsTab = "System",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
@@ -221,7 +202,6 @@ public static partial class Rules
         new()
         {
             Name = "HideDutyCommenceBriefing",
-            SettingsTab = "System",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
@@ -233,7 +213,6 @@ public static partial class Rules
         new()
         {
             Name = "HideDutyCommenceBriefing",
-            SettingsTab = "System",
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
@@ -249,7 +228,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDungeonMechanicMessages",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds =
@@ -263,7 +241,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDungeonMechanicMessages",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds = [2060],
@@ -274,7 +251,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDungeonMechanicMessages",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds = [2061, 2062, 2065],
@@ -285,7 +261,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowDungeonMechanicMessages",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds = [2069],

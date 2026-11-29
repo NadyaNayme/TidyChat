@@ -25,7 +25,7 @@ namespace TidyChat.Tests;
 [NonParallelizable]
 public class CorpusReplayTests
 {
-    private const string DefaultSqpack =
+    internal const string DefaultSqpack =
         @"C:\Program Files (x86)\SquareEnix\FINAL FANTASY XIV - A Realm Reborn\game\sqpack";
 
     private static readonly JsonSerializerOptions CaptureJson = new() { IncludeFields = true };
@@ -37,6 +37,14 @@ public class CorpusReplayTests
         [2374] = "ShowDungeonMechanicMessages",
         [2824] = "ShowDungeonMechanicMessages",
         [2825] = "ShowDungeonMechanicMessages"
+    };
+
+    // hook text without its parameters failed the word check; the option's own number now decides (chat outcome unchanged)
+    private static readonly Dictionary<uint, string> NumberNowDecides = new()
+    {
+        [60] = "ShowInviteeJoins",
+        [1531] = "ShowDutyCommenceMessage",
+        [3512] = "ShowMeasuringIlms"
     };
 
     // chat lines whose recorded outcome changed on purpose after recording, with the outcome now expected
@@ -138,6 +146,8 @@ public class CorpusReplayTests
                 else if (row["verdict"] is JsonObject recorded &&
                          !((string)recorded["source"]! == nameof(VerdictSource.NoRules) &&
                            IdsAddedToRules.TryGetValue(id, out var addedTo) && verdict.Rule == addedTo) &&
+                         !((string)recorded["source"]! == nameof(VerdictSource.None) &&
+                           NumberNowDecides.TryGetValue(id, out var decidedBy) && verdict.Rule == decidedBy) &&
                          ((string)recorded["action"]! != verdict.Action.ToString() ||
                           (string)recorded["source"]! != verdict.Source.ToString() ||
                           (string?)recorded["rule"] != verdict.Rule))
@@ -289,7 +299,7 @@ public class CorpusReplayTests
                 party = row["names"].Deserialize<List<string>>()!;
                 continue;
             }
-            if (kind is not ("lm" or "chat") || plugin is null || !plugin.Configuration.Enabled ||
+            if (kind is not ("lm" or "chat") || plugin is null ||
                 (bool)row["handledBefore"]!)
             {
                 continue;

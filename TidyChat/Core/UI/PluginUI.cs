@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.Numerics;
 using System.Reflection;
 using TidyChat.Settings.Search;
-using TidyChat.Settings.Tabs;
 namespace TidyChat.Settings.UI;
 
 internal class PluginUI : Window, IDisposable
@@ -17,31 +16,31 @@ internal class PluginUI : Window, IDisposable
 
     private const string WindowId = "TidyChat";
 
-    private static readonly (Func<string> GetLabel, Action<Configuration> Draw)[] TabDefinitions =
-    [
-        (() => Languages.ConfigWindow_GeneralTabHeader, GeneralTab.Draw),
-        (() => Languages.ConfigWindow_SystemTabHeader, SystemTab.Draw),
-        (() => Languages.ConfigWindow_ProgressTabHeader, ProgressTab.Draw),
-        (() => Languages.ConfigWindow_EmotesTabHeader, EmotesTab.Draw),
-        (() => Languages.ConfigWindow_PartyTabHeader, PartyTab.Draw),
-        (() => Languages.ConfigWindow_DutyTabHeader, DutyTab.Draw),
-        (() => Languages.ConfigWindow_ExplorationTabHeader, ExplorationTab.Draw),
-        (() => Languages.ConfigWindow_HousingTabHeader, HousingTab.Draw),
-        (() => Languages.ConfigWindow_DeepDungeonsTabHeader, DeepDungeonsTab.Draw),
-        (() => Languages.ConfigWindow_FreeCompanyTabHeader, FreeCompanyTab.Draw),
-        (() => Languages.ConfigWindow_EconomyTabHeader, EconomyTab.Draw),
-        (() => Languages.ConfigWindow_CurrenciesTabHeader, CurrenciesTab.Draw),
-        (() => Languages.ConfigWindow_AlliedSocietiesTabHeader, AlliedSocietiesTab.Draw),
-        (() => Languages.ConfigWindow_GoldSaucerTabHeader, GoldSaucerTab.Draw),
-        (() => Languages.ConfigWindow_GlamourTabHeader, GlamourTab.Draw),
-        (() => Languages.ConfigWindow_MateriaTabHeader, MateriaTab.Draw),
-        (() => Languages.ConfigWindow_CraftingTabHeader, CraftingTab.Draw),
-        (() => Languages.ConfigWindow_DesynthesisTabHeader, DesynthesisTab.Draw),
-        (() => Languages.ConfigWindow_GatheringTabHeader, GatheringTab.Draw),
-        (() => Languages.ConfigWindow_FishingTabHeader, FishingTab.Draw),
-        (() => Languages.ConfigWindow_CosmicExplorationTabHeader, CosmicExplorationTab.Draw),
-        (() => Languages.ConfigWindow_ToolsTabHeader, ToolsTab.Draw)
-    ];
+    private static float IconColumnWidth => ImGui.GetFontSize() * 1.5f;
+
+    private static readonly Dictionary<string, FontAwesomeIcon> PageIcons = new(StringComparer.Ordinal)
+    {
+        ["Overview"] = FontAwesomeIcon.Home,
+        ["Look"] = FontAwesomeIcon.PaintBrush,
+        ["System"] = FontAwesomeIcon.Cog,
+        ["Progress"] = FontAwesomeIcon.ChartLine,
+        ["Loot"] = FontAwesomeIcon.Coins,
+        ["Crafting"] = FontAwesomeIcon.Hammer,
+        ["Gathering"] = FontAwesomeIcon.Leaf,
+        ["Emotes"] = FontAwesomeIcon.Smile,
+        ["Party"] = FontAwesomeIcon.Users,
+        ["DeepDungeons"] = FontAwesomeIcon.Dungeon,
+        ["Exploration"] = FontAwesomeIcon.Compass,
+        ["Retainers"] = FontAwesomeIcon.Store,
+        ["FreeCompany"] = FontAwesomeIcon.Flag,
+        ["Gear"] = FontAwesomeIcon.Tshirt,
+        ["GoldSaucer"] = FontAwesomeIcon.Dice,
+        ["Cosmic"] = FontAwesomeIcon.Rocket,
+        ["CustomFilters"] = FontAwesomeIcon.Filter,
+        ["Highlights"] = FontAwesomeIcon.Highlighter,
+        ["ChatHistory"] = FontAwesomeIcon.History,
+        ["Troubleshooting"] = FontAwesomeIcon.Bug
+    };
 
     private readonly Configuration configuration;
     private bool appliedDefaultWidth;
@@ -49,9 +48,7 @@ internal class PluginUI : Window, IDisposable
 
     private float cachedLayoutScale = -1f;
     private float? cachedMinWindowWidth;
-    private Action<Configuration> selectedTab = GeneralTab.Draw;
-    private (string Label, Action<Configuration> Draw)[]? sortedTabs;
-    private string? sortedTabsCulture;
+    private SettingsPage selectedPage = SettingsPages.All[0];
     public PluginUI(Configuration configuration) : base($"Tidy Chat###{WindowId}")
     {
         this.configuration = configuration;
@@ -76,8 +73,6 @@ internal class PluginUI : Window, IDisposable
         cachedLayoutScale = -1f;
         cachedCultureName = null;
         cachedMinWindowWidth = null;
-        sortedTabs = null;
-        sortedTabsCulture = null;
     }
 
     public override void OnClose()
@@ -86,8 +81,11 @@ internal class PluginUI : Window, IDisposable
         base.OnClose();
     }
 
+    public override void PostDraw() => RelicTheme.Pop();
+
     public override void PreDraw()
     {
+        RelicTheme.Push();
         var minWidth = GetMinimumWindowWidth();
 
         SizeConstraints = new WindowSizeConstraints
@@ -123,31 +121,47 @@ internal class PluginUI : Window, IDisposable
         if (SettingsSearch.IsActive)
         {
             SettingsSearchIndex.DrawResults(configuration);
-            DrawWikiFooter();
             return;
         }
 
-        var tabs = GetTabs();
-        var selectedIndex = Array.FindIndex(tabs, tab => tab.Draw == selectedTab);
-        if (selectedIndex < 0)
+        if (SettingsPages.RequestedPage is { } requested)
         {
-            selectedTab = GeneralTab.Draw;
-            selectedIndex = 0;
+            selectedPage = SettingsPages.All.FirstOrDefault(page => string.Equals(page.Key, requested, StringComparison.Ordinal)) ?? selectedPage;
+            SettingsPages.RequestedPage = null;
         }
 
-        var sidebarWidth = GetSidebarWidth(tabs);
+        var sidebarWidth = GetSidebarWidth();
         var avail = ImGui.GetContentRegionAvail();
 
         using (ImRaii.Child("##tidychatConfigSidebar", new(sidebarWidth, avail.Y), true))
         {
             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0f, 2f)))
             {
-                for (var i = 0; i < tabs.Length; i++)
+                foreach (var group in SettingsPages.Groups)
                 {
-                    if (ImGui.Selectable(tabs[i].Label, selectedIndex == i, ImGuiSelectableFlags.None,
-                            new(sidebarWidth - ImGui.GetStyle().WindowPadding.X * 2f, 0f)))
+                    if (!string.Equals(group, SettingsPages.Groups[0], StringComparison.Ordinal))
                     {
-                        selectedTab = tabs[i].Draw;
+                        ImGuiHelpers.ScaledDummy(0f, 10f);
+                    }
+                    ImGui.TextDisabled(SettingsPages.Text("Group_" + group));
+                    foreach (var page in SettingsPages.All.Where(page => string.Equals(page.Group, group, StringComparison.Ordinal)))
+                    {
+                        var startX = ImGui.GetCursorPosX();
+                        if (ImGui.Selectable($"##page{page.Key}", selectedPage == page,
+                                ImGuiSelectableFlags.None, new(sidebarWidth - ImGui.GetStyle().WindowPadding.X * 2f, 0f)))
+                        {
+                            selectedPage = page;
+                        }
+                        if (PageIcons.TryGetValue(page.Key, out var icon))
+                        {
+                            ImGui.SameLine(startX);
+                            using (ImRaii.PushFont(UiBuilder.IconFont))
+                            {
+                                ImGui.TextColored(RelicTheme.Gold, icon.ToIconString());
+                            }
+                        }
+                        ImGui.SameLine(startX + IconColumnWidth);
+                        ImGui.TextUnformatted(SettingsPages.Text("Page_" + page.Key));
                     }
                 }
             }
@@ -157,38 +171,20 @@ internal class PluginUI : Window, IDisposable
 
         using (ImRaii.Child("##tidychatConfigContent", new(0f, avail.Y)))
         {
-            tabs[selectedIndex].Draw(configuration);
-            DrawWikiFooter();
+            SettingsPages.DrawPage(selectedPage, configuration);
         }
     }
 
-    private (string Label, Action<Configuration> Draw)[] GetTabs()
-    {
-        var cultureName = Languages.Culture?.Name ?? string.Empty;
-        if (sortedTabs is { } cachedTabs &&
-            string.Equals(sortedTabsCulture, cultureName, StringComparison.Ordinal))
-        {
-            return cachedTabs;
-        }
-
-        sortedTabs = [.. TabDefinitions.Select(tab => (tab.GetLabel(), tab.Draw))];
-        sortedTabsCulture = cultureName;
-        return sortedTabs;
-    }
-
-    private float GetSidebarWidth((string Label, Action<Configuration> Draw)[] tabs)
+    private float GetSidebarWidth()
     {
         InvalidateLayoutCacheIfNeeded();
 
         var style = ImGui.GetStyle();
-        var maxLabelWidth = 0f;
+        var maxLabelWidth = SettingsPages.All.Select(page => SettingsPages.Text("Page_" + page.Key))
+            .Concat(SettingsPages.Groups.Select(group => SettingsPages.Text("Group_" + group)))
+            .Max(label => ImGui.CalcTextSize(label).X);
 
-        for (var i = 0; i < tabs.Length; i++)
-        {
-            maxLabelWidth = Math.Max(maxLabelWidth, ImGui.CalcTextSize(tabs[i].Label).X);
-        }
-
-        return maxLabelWidth + style.FramePadding.X * 2f + style.WindowPadding.X * 2f + SidebarExtraPadding;
+        return maxLabelWidth + IconColumnWidth + style.FramePadding.X * 2f + style.WindowPadding.X * 2f + SidebarExtraPadding;
     }
 
     private float GetMinimumWindowWidth()
@@ -207,7 +203,7 @@ internal class PluginUI : Window, IDisposable
                           + style.FramePadding.X * 2f
                           + style.WindowPadding.X * 2f;
 
-        width = GetSidebarWidth(GetTabs())
+        width = GetSidebarWidth()
                 + style.ItemInnerSpacing.X
                 + Math.Max(MinContentWidth, searchWidth)
                 + style.WindowPadding.X * 2f
@@ -231,29 +227,6 @@ internal class PluginUI : Window, IDisposable
         cachedLayoutScale = layoutScale;
         cachedCultureName = cultureName;
         cachedMinWindowWidth = null;
-        sortedTabs = null;
-        sortedTabsCulture = null;
-    }
-
-    private static void DrawWikiFooter()
-    {
-        ImGui.Spacing();
-        ImGui.Separator();
-        ImGui.Spacing();
-
-        using (ImRaii.PushColor(ImGuiCol.Button, 0x80FA8600))
-        using (ImRaii.PushColor(ImGuiCol.ButtonActive, 0x2BBB3200))
-        using (ImRaii.PushColor(ImGuiCol.ButtonHovered, 0x6ED86400))
-        {
-            if (ImGui.Button(Languages.SettingsTabFooter_WikiPageButtonText))
-            {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = "https://github.com/NadyaNayme/TidyChat/wiki",
-                    UseShellExecute = true
-                });
-            }
-        }
     }
 
     private static void DrawTitleBarVersion(int customTitleBarButtonCount, bool showAdditionalOptionsButton)

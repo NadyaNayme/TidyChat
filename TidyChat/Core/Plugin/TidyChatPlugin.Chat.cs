@@ -5,11 +5,6 @@ public sealed partial class TidyChatPlugin
 {
     private void OnChat(IHandleableChatMessage message)
     {
-        if (!Configuration.Enabled)
-        {
-            Log.Verbose("Tidy Chat is not enabled");
-            return;
-        }
         if (message.IsHandled)
         {
             return;

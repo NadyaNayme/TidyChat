@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowSpiritboundGear",
-            SettingsTab = "Materia",
             Channel = ChatType.System,
             Setting = c => c.ShowSpiritboundGear,
             LogMessageIds = [744],
@@ -22,7 +21,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserOutfit",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserOutfit,
             LogMessageIds = [4529],
@@ -33,7 +31,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserOutfit",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserOutfit,
             StringChecks = [ChatStrings.GlamourOutfitStored],
@@ -42,7 +39,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserOutfit",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserOutfit,
             StringChecks = [ChatStrings.GlamourOutfitInto],
@@ -51,7 +47,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserProjection",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserProjection,
             LogMessageIds = [4380, 4534],
@@ -62,7 +57,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserProjection",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserProjection,
             LogMessageIds = [4381],
@@ -73,7 +67,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserProjection",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserProjection,
             LogMessageIds = [4383],
@@ -84,7 +77,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourDresserProjection",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserProjection,
             StringChecks = [ChatStrings.GlamourDresserProjection],
@@ -93,7 +85,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourArmoireMessages",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourArmoireMessages,
             LogMessageIds = [624],
@@ -104,7 +95,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourArmoireMessages",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourArmoireMessages,
             LogMessageIds = [625],
@@ -115,7 +105,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTryOnGlamourPreview",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.TryOnGlamourPreview,
             LogMessageIds = [3911],
@@ -126,7 +115,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGearDyeApplied",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GearDyeApplied,
             LogMessageIds = [10508],
@@ -137,7 +125,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTryOnGlamourCast",
-            SettingsTab = "Glamour",
             Channel = ChatType.GlamourNotifications,
             Setting = FilterMasterAccessors.TryOnGlamourCast,
             LogMessageIds = [4309],
@@ -148,7 +135,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourPlateProjected",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourPlateProjected,
             LogMessageIds = [4364],
@@ -159,7 +145,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourPlatePartialApply",
-            SettingsTab = "Glamour",
             Channel = ChatType.Error,
             Setting = FilterMasterAccessors.GlamourPlatePartialApply,
             LogMessageIds = [4378],
@@ -170,7 +155,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGearsetGlamourRestoreFailed",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GearsetGlamourRestoreFailed,
             LogMessageIds = [1900],
@@ -181,7 +165,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGlamourPlateProjected",
-            SettingsTab = "Glamour",
             Channel = ChatType.GlamourNotifications,
             Setting = FilterMasterAccessors.GlamourPlateProjected,
             StringChecks = [ChatStrings.GlamourPlateProjected],
@@ -194,7 +177,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGearsetEquipped",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = c => c.ShowGearsetEquipped,
             LogMessageIds = [700, 755],
@@ -205,7 +187,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGearItemsRepaired",
-            SettingsTab = "Economy",
             Channel = ChatType.System,
             Setting = c => c.ShowGearItemsRepaired,
             LogMessageIds = [1385, 1388],
@@ -216,7 +197,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowJobChange",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = c => c.ShowJobChange,
             LogMessageIds = [561],
@@ -227,7 +207,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPortraitMessages",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = c => c.ShowPortraitMessages,
             LogMessageIds = [5865],
@@ -238,7 +217,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGearsetEquipped",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = c => c.ShowGearsetEquipped,
             LogMessageIds = [788],
@@ -249,7 +227,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowJobChange",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = c => c.ShowJobChange,
             LogMessageIds = [756],
@@ -260,7 +237,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowJobChange",
-            SettingsTab = "Glamour",
             Channel = ChatType.System,
             Setting = c => c.ShowJobChange,
             LogMessageIds = [1281],

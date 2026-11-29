@@ -7,7 +7,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowMgpSpending",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowMgpSpending,
             LogMessageIds = [4735],
@@ -18,7 +17,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedMGP",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedMGP,
             Kind = RuleKind.Hide,
@@ -30,7 +28,6 @@ public static partial class Rules
         new()
         {
             Name = "HideObtainedMGP",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedMGP,
             Kind = RuleKind.Hide,
@@ -43,7 +40,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGoldSaucerSwingMinigames",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4784, 4789],
@@ -54,7 +50,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGoldSaucerSwingMinigames",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4785, 4790],
@@ -65,7 +60,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGoldSaucerSwingMinigames",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4786, 4791],
@@ -76,7 +70,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGoldSaucerSwingMinigames",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4787, 4792],
@@ -87,7 +80,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowGoldSaucerSwingMinigames",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4788, 4793],
@@ -98,7 +90,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTripleTriadAllowed",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowTripleTriadAllowed,
             LogMessageIds = [4763],
@@ -109,7 +100,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowTripleTriadNotAllowed",
-            SettingsTab = "Gold Saucer",
             Channel = ChatType.System,
             Setting = c => c.ShowTripleTriadNotAllowed,
             LogMessageIds = [4764],

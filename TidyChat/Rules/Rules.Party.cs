@@ -9,7 +9,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowCommendations",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowCommendations,
             LogMessageIds = [926],
@@ -20,7 +19,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInstancedAreaMessages",
-            SettingsTab = "Duty",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.InstancedAreaMessages,
             LogMessageIds = [1350],
@@ -35,7 +33,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInviteSent",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowInviteSent,
             LogMessageIds = [1],
@@ -46,7 +43,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInviteeJoins",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowInviteeJoins,
             LogMessageIds = [60],
@@ -57,7 +53,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLeftParty",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowLeftParty,
             LogMessageIds = [4, 69],
@@ -67,7 +62,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowLeftParty",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowLeftParty,
             LogMessageIds = [4, 69],
@@ -78,7 +72,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPartyDisband",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDisband,
             LogMessageIds = [73],
@@ -89,7 +82,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPartyDissolved",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDissolved,
             LogMessageIds = [72],
@@ -100,7 +92,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPartyDissolved",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDissolved,
             LogMessageIds = [7447],
@@ -111,7 +102,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInvitedBy",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowInvitedBy,
             LogMessageIds = [3],
@@ -122,7 +112,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInvitedBy",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowInvitedBy,
             LogMessageIds = [1885],
@@ -133,7 +122,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowInvitedBy",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowInvitedBy,
             LogMessageIds = [1895],
@@ -144,7 +132,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowJoinParty",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowJoinParty,
             LogMessageIds = [61],
@@ -155,7 +142,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowJoinParty",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowJoinParty,
             LogMessageIds = [7444],
@@ -170,7 +156,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowPartyCountdown",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyCountdown,
             LogMessageIds = [5255, 5256, 5260, 5261, 5264],
@@ -184,7 +169,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowReadyCheckMessages",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3790, 3791, 3794],
@@ -194,7 +178,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowReadyCheckMessages",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3790],
@@ -205,7 +188,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowReadyCheckMessages",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3791],
@@ -216,7 +198,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowReadyCheckMessages",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3794],
@@ -231,7 +212,6 @@ public static partial class Rules
         new()
         {
             Name = "ShowOfferedTeleport",
-            SettingsTab = "Party",
             Channel = ChatType.System,
             Setting = c => c.ShowOfferedTeleport,
             LogMessageIds = [440],

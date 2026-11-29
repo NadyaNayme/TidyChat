@@ -1,15 +1,16 @@
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
-using System.Numerics;
 namespace TidyChat.Settings.Tabs;
 
 internal static class WhitelistTab
 {
-    private static PlayerName m_placeholder = new();
+    // typed text only takes effect when the field is left, so half-typed patterns can't hide or show chat
+    private static readonly Dictionary<PlayerName, string> PendingText = [];
 
     public static void DrawContent(Configuration configuration)
     {
+        Panel.Begin("whitelistOptions");
         var sentByWhitelistPlayer = configuration.SentByWhitelistPlayer;
         if (ImGui.Checkbox(Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayer, ref sentByWhitelistPlayer))
         {
@@ -26,203 +27,132 @@ internal static class WhitelistTab
             configuration.OnSettingChanged();
         }
         ImGuiComponents.HelpMarker(Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker);
+        Panel.End();
 
-        ImGui.TextWrapped(Languages.WhitelistTab_ExplanationMessage);
-        ImGui.Spacing();
-        ImGui.TextWrapped(Languages.WhitelistTab_FilteringNote);
-        ImGui.Spacing();
-
-        ImGui.TextUnformatted(Languages.WhitelistTab_SelectChannelsHeader);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.WhitelistTab_ChannelsHelpMarker);
-        ImGui.SameLine();
-        ImGui.TextUnformatted(Languages.WhitelistTab_FiltersHeader);
+        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Plus, SettingsPages.Text("Settings_AddFilter")))
+        {
+            configuration.Whitelist.Insert(0, new PlayerName());
+            configuration.OnSettingChanged();
+        }
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(Languages.WhitelistTab_FiltersHelpMarker);
-        ImGui.SameLine();
-        ImGui.TextUnformatted(Languages.WhitelistTab_Allow);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.WhitelistTab_AllowBlockHelpMarker);
-        ImGui.Spacing();
+        ImGui.PushTextWrapPos();
+        ImGui.TextDisabled(Languages.WhitelistTab_FilteringNote);
+        ImGui.PopTextWrapPos();
+        ImGuiHelpers.ScaledDummy(0f, 4f);
 
-        var outer_height = new Vector2(640f, 400f);
+        if (configuration.Whitelist.Count == 0)
         {
-            using var whitelistTable = ImRaii.Table("##whitelistTable", 4,
-                ImGuiTableFlags.NoHostExtendX | ImGuiTableFlags.ScrollY | ImGuiTableFlags.Borders |
-                ImGuiTableFlags.RowBg, outer_height);
-            if (!whitelistTable)
-            {
-                return;
-            }
-
-            ImGui.TableSetupScrollFreeze(0, 1);
-            ImGui.TableSetupColumn(Languages.WhitelistTab_SelectChannelsHeader, ImGuiTableColumnFlags.WidthFixed, 148f);
-            ImGui.TableSetupColumn(Languages.WhitelistTab_FiltersHeader, ImGuiTableColumnFlags.WidthStretch);
-            ImGui.TableSetupColumn(Languages.WhitelistTab_Allow, ImGuiTableColumnFlags.WidthFixed, 128f);
-            ImGui.TableSetupColumn("##DeleteColumn", ImGuiTableColumnFlags.WidthFixed, 36f);
-            ImGui.TableHeadersRow();
-            var list = configuration.Whitelist.ToList();
-            for (var i = -1; i < list.Count; i++)
-            {
-                ImGui.TableNextRow();
-                var alias = i < 0 ? m_placeholder : list[i];
-
-                #region Channels Column
-
-                ImGui.TableNextColumn();
-                ImGui.Spacing();
-                if (ImGui.CollapsingHeader($"{Languages.WhitelistTab_ChannelsHeader}: {UiHelp.ChannelSummary(alias.WhitelistedChannels)}###whitelist{i}ChannelsHeader"))
-                {
-                    UiHelp.DrawChannelCheckboxes(configuration, ref alias.WhitelistedChannels, $"whitelist{i}");
-                }
-
-                ImGui.Spacing();
-
-                #endregion Channels Column
-
-                #region Player Column
-
-                ImGui.TableNextColumn();
-                ImGui.Spacing();
-                if (i == -1)
-                {
-                    ImGui.TextUnformatted(Languages.WhitelistTab_MessageContains);
-                }
-
-                ImGui.SetNextItemWidth(-1);
-                if (ImGui.InputText($"##whitelist{i}FirstNameInput", ref alias.FirstName, 120,
-                        ImGuiInputTextFlags.EnterReturnsTrue))
-                {
-                    if (i == -1)
-                    {
-                        configuration.Whitelist.Insert(0, alias);
-                        m_placeholder = new();
-                    }
-
-                    configuration.OnSettingChanged();
-                }
-
-                if (i != -1 && alias.IsLogMessageId)
-                {
-                    DrawLogMessageIdPreview(alias);
-                }
-
-                if (i != -1 && !alias.IsRegex && !alias.IsLogMessageId)
-                {
-                    var matchPreview = alias.MatchMode == PlayerNameMatchMode.ExactSender
-                        ? Languages.WhitelistTab_MatchModeExactSender
-                        : Languages.WhitelistTab_MatchModeMessageContains;
-                    ImGui.SetNextItemWidth(-1);
-                    using var matchModeCombo = ImRaii.Combo($"##whitelist{i}MatchMode", matchPreview);
-                    if (matchModeCombo)
-                    {
-                        if (ImGui.Selectable(Languages.WhitelistTab_MatchModeMessageContains,
-                                alias.MatchMode == PlayerNameMatchMode.MessageContains))
-                        {
-                            alias.MatchMode = PlayerNameMatchMode.MessageContains;
-                            configuration.OnSettingChanged();
-                        }
-                        if (ImGui.Selectable(Languages.WhitelistTab_MatchModeExactSender,
-                                alias.MatchMode == PlayerNameMatchMode.ExactSender))
-                        {
-                            alias.MatchMode = PlayerNameMatchMode.ExactSender;
-                            configuration.OnSettingChanged();
-                        }
-                    }
-                }
-
-                ImGuiHelpers.ScaledDummy(10f);
-
-                #endregion Player Column
-
-                #region Allow Column
-
-                ImGui.TableNextColumn();
-                ImGui.Spacing();
-                if (i == -1)
-                { }
-                else
-                {
-                    var previewValue = "";
-                    if (alias.AllowMessage)
-                    {
-                        previewValue = Languages.WhitelistTab_Allow;
-                    }
-                    else
-                    {
-                        previewValue = Languages.WhitelistTab_Block;
-                    }
-                    ImGui.SetNextItemWidth(-1);
-                    using var allowCombo = ImRaii.Combo($"##whitelist{i}AllowSetting", previewValue);
-                    if (allowCombo)
-                    {
-                        if (ImGui.Selectable($"{Languages.WhitelistTab_Allow}##{i}", alias.AllowMessage))
-                        {
-                            alias.AllowMessage = true;
-                            configuration.OnSettingChanged();
-                        }
-
-                        if (ImGui.Selectable($"{Languages.WhitelistTab_Block}##{i}", !alias.AllowMessage))
-                        {
-                            alias.AllowMessage = false;
-                            configuration.OnSettingChanged();
-                        }
-                    }
-                }
-
-                #endregion Allow Column
-
-                #region Delete Column
-
-                ImGui.TableNextColumn();
-                ImGui.Spacing();
-                using (ImRaii.PushId($"Delete{i}"))
-                {
-                    if (i != -1 && ImGuiComponents.IconButton(FontAwesomeIcon.Trash))
-                    {
-                        configuration.Whitelist.Remove(list[i]);
-                        configuration.OnSettingChanged();
-                    }
-                }
-
-                #endregion Delete Column
-            }
+            ImGui.TextDisabled(SettingsPages.Text("Settings_NoFilters"));
         }
 
-        ImGui.Spacing();
-        ImGui.TextWrapped(Languages.WhitelistTab_ExactNameMatchWhitelistExplanation);
+        var list = configuration.Whitelist.ToList();
+        for (var i = 0; i < list.Count; i++)
+        {
+            DrawFilter(configuration, list[i], i);
+        }
+
+        ImGui.PushTextWrapPos();
+        ImGui.TextDisabled(Languages.WhitelistTab_ExactNameMatchWhitelistExplanation);
+        ImGui.PopTextWrapPos();
     }
 
-    private static void DrawLogMessageIdPreview(PlayerName alias)
+    private static void DrawFilter(Configuration configuration, PlayerName filter, int index)
     {
-        var ids = alias.GetLogMessageIds();
-        if (ids.Length == 0)
+        Panel.Begin($"filter{index}");
+        var style = ImGui.GetStyle();
+
+        var choiceWidth = Math.Max(ImGui.CalcTextSize(Languages.WhitelistTab_Allow).X,
+            ImGui.CalcTextSize(Languages.WhitelistTab_Block).X) + style.FramePadding.X * 2f + ImGui.GetFrameHeight();
+        ImGui.SetNextItemWidth(choiceWidth);
+        using (var combo = ImRaii.Combo($"##allow{index}", filter.AllowMessage ? Languages.WhitelistTab_Allow : Languages.WhitelistTab_Block))
         {
-            return;
+            if (combo)
+            {
+                if (ImGui.Selectable(Languages.WhitelistTab_Allow, filter.AllowMessage))
+                {
+                    filter.AllowMessage = true;
+                    configuration.OnSettingChanged();
+                }
+                if (ImGui.Selectable(Languages.WhitelistTab_Block, !filter.AllowMessage))
+                {
+                    filter.AllowMessage = false;
+                    configuration.OnSettingChanged();
+                }
+            }
         }
 
-        foreach (var id in ids)
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - ImGui.GetFrameHeight() - style.ItemSpacing.X);
+        var text = PendingText.GetValueOrDefault(filter, filter.FirstName);
+        if (ImGui.InputTextWithHint($"##filter{index}", SettingsPages.Text("Settings_FilterHint"), ref text, 120))
         {
-            if (LogMessageCatalog.TryGetCompactLine(id, out var line) ||
-                LogMessageCatalog.TryGetTemplateText(id, out line))
+            PendingText[filter] = text;
+        }
+        if (ImGui.IsItemDeactivatedAfterEdit() && PendingText.Remove(filter, out var committed))
+        {
+            filter.FirstName = committed;
+            configuration.OnSettingChanged();
+        }
+
+        ImGui.SameLine();
+        using (ImRaii.PushId($"delete{index}"))
+        {
+            if (ImGuiComponents.IconButton(FontAwesomeIcon.Trash))
             {
-                ImGui.TextDisabled($"#{id}: {TruncatePreview(line, 72)}");
+                configuration.Whitelist.Remove(filter);
+                configuration.OnSettingChanged();
+            }
+        }
+
+        if (filter.IsLogMessageId)
+        {
+            DrawLogMessageIdPreview(filter);
+        }
+        else if (!filter.IsRegex && !string.IsNullOrWhiteSpace(filter.FirstName))
+        {
+            var mode = filter.MatchMode == PlayerNameMatchMode.ExactSender
+                ? Languages.WhitelistTab_MatchModeExactSender
+                : Languages.WhitelistTab_MatchModeMessageContains;
+            ImGui.SetNextItemWidth(ImGui.CalcTextSize(Languages.WhitelistTab_MatchModeMessageContains).X +
+                                   style.FramePadding.X * 2f + ImGui.GetFrameHeight());
+            using var matchModeCombo = ImRaii.Combo($"##matchMode{index}", mode);
+            if (matchModeCombo)
+            {
+                if (ImGui.Selectable(Languages.WhitelistTab_MatchModeMessageContains,
+                        filter.MatchMode == PlayerNameMatchMode.MessageContains))
+                {
+                    filter.MatchMode = PlayerNameMatchMode.MessageContains;
+                    configuration.OnSettingChanged();
+                }
+                if (ImGui.Selectable(Languages.WhitelistTab_MatchModeExactSender,
+                        filter.MatchMode == PlayerNameMatchMode.ExactSender))
+                {
+                    filter.MatchMode = PlayerNameMatchMode.ExactSender;
+                    configuration.OnSettingChanged();
+                }
+            }
+        }
+
+        ImGui.TextDisabled(Languages.WhitelistTab_ChannelsHeader);
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(Languages.WhitelistTab_ChannelsHelpMarker);
+        UiHelp.DrawChannelChips(configuration, ref filter.WhitelistedChannels, $"filter{index}");
+        Panel.End();
+    }
+
+    private static void DrawLogMessageIdPreview(PlayerName filter)
+    {
+        foreach (var id in filter.GetLogMessageIds())
+        {
+            if (LogMessageCatalog.ExampleLine(id) is { } line)
+            {
+                ImGui.TextDisabled($"#{id}: {line}");
             }
             else
             {
-                ImGui.TextDisabled(string.Format(Languages.WhitelistTab_LogMessagePreviewUnavailable, id));
+                ImGui.TextDisabled(string.Format(CultureInfo.CurrentCulture, Languages.WhitelistTab_LogMessagePreviewUnavailable, id));
             }
         }
-    }
-
-    private static string TruncatePreview(string text, int maxChars)
-    {
-        var oneLine = text.Replace('\n', ' ').Replace('\r', ' ').Trim();
-        if (oneLine.Length <= maxChars)
-        {
-            return oneLine;
-        }
-
-        return oneLine[..(maxChars - 1)] + "…";
     }
 }

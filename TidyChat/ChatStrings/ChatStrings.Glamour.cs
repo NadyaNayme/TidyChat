@@ -6,7 +6,7 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/10508?pretty=true">You use a pot of … dye to change Dye N of … to …</see>
     public static readonly LocalizedStrings GearDyeApplied = new()
     {
-        Jpn = ["染め"],
+        Jpn = ["に染色しました"],
         Eng = ["use", "dye", "change"],
         Deu = ["farbe", "benutzt"],
         Fra = ["teignez", "teinture"]
@@ -22,7 +22,7 @@ public static partial class ChatStrings
     /// <see href="https://xivapi.com/LogMessage/4309?pretty=true">You cast a glamour …</see>
     public static readonly LocalizedStrings TryOnGlamourCast = new()
     {
-        Jpn = ["武器投影"],
+        Jpn = ["武具投影した"],
         Eng = [" a glamour"],
         Deu = ["projizierst"],
         Fra = ["un mirage"]

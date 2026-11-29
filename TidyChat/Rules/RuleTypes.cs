@@ -31,7 +31,6 @@ public enum ObtainMarker
 public class LocalizedFilterRule
 {
     public required string Name { get; set; }
-    public required string SettingsTab { get; set; }
     public ChatType Channel { get; set; }
     public IList<LocalizedRegex>? RegexChecks { get; set; }
     public IList<LocalizedStrings>? StringChecks { get; set; }
@@ -41,6 +40,9 @@ public class LocalizedFilterRule
     public uint[]? LogMessageIds { get; set; }
 
     public bool PreferLogMessageCatalog { get; set; }
+
+    // the words pick one item out of a message number that prints for many items, so the number alone can't decide
+    public bool NeedsWords { get; init; }
 
     // hide in chat only, no PreventOriginal, so other plugins (and SFX) still see the event
 

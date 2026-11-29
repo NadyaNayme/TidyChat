@@ -35,6 +35,13 @@ public static partial class ChatStrings
         Deu = ["NeedsLocalization"],
         Fra = ["NeedsLocalization"]
     };
+    public static readonly LocalizedStrings CosmicItemObtain = new()
+    {
+        Jpn = ["を手に入れた"],
+        Eng = ["you", "obtain"],
+        Deu = ["erhalten"],
+        Fra = ["obtenu"]
+    };
 
     public static readonly LocalizedStrings InventoryItemAdded = new()
     {
@@ -57,7 +64,7 @@ public static partial class ChatStrings
         Jpn = ["bind属性"],
         Eng = ["bound", "you"],
         Deu = ["an dich gebunden"],
-        Fra = ["lié à vous"]
+        Fra = ["maintenant lié", "à vous"]
     };
 
     public static readonly LocalizedStrings ObtainMaterialsMarker = new()
