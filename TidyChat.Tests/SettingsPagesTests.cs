@@ -13,8 +13,8 @@ public class SettingsPagesTests
     // no UI on purpose: always-on rules, legacy migration sources, the master switch's own commands, tool pages' own controls
     private static readonly HashSet<string> BoolsWithoutToggle = new(StringComparer.Ordinal)
     {
-        nameof(Configuration.ShowGlamourAltered),
-        nameof(Configuration.ShowLureMessages),
+        nameof(Configuration.ShowGlamourDresserOutfit),
+        nameof(Configuration.ShowLureAttemptMessages),
         nameof(Configuration.ShowPartyDissolved),
         nameof(Configuration.ShowPartyCountdown),
         nameof(Configuration.ShowReadyCheckMessages),
