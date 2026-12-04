@@ -59,4 +59,34 @@ public class ChannelSwitchTests
         Assert.That(Hidden(new Configuration { FilterSystemMessages = true, ShowConfigChangeMessages = false },
             before: "Usage: /tidychat"), Is.True);
     }
+
+    private static bool Silenced(Configuration config, int parameterCount = 0) =>
+        new ChatPipeline { Configuration = config }.SilencesAtSource(ChangesSaved, parameterCount,
+            LogMessageDecider.Decide(ChangesSaved, 0, Line, config));
+
+    [Test]
+    public void Hidden_lines_are_silenced_at_the_source_only_when_asked()
+    {
+        var hide = new Configuration { FilterSystemMessages = true, ShowConfigChangeMessages = false };
+        Assert.That(Silenced(hide), Is.False);
+        hide.SilenceHiddenLines = true;
+        Assert.That(Silenced(hide), Is.True);
+        Assert.That(Silenced(new Configuration { SilenceHiddenLines = true, FilterSystemMessages = true, ShowConfigChangeMessages = true }), Is.False);
+        Assert.That(Silenced(new Configuration { SilenceHiddenLines = true, FilterSystemMessages = false, ShowConfigChangeMessages = false }), Is.False);
+        Assert.That(Silenced(new Configuration { SilenceHiddenLines = true, FilterSystemMessages = true, ShowConfigChangeMessages = false, EnableDebugMode = true }), Is.False);
+    }
+
+    [Test]
+    public void Silencing_leaves_filled_in_lines_to_a_text_allow_filter()
+    {
+        var config = new Configuration
+        {
+            SilenceHiddenLines = true, FilterSystemMessages = true, ShowConfigChangeMessages = false,
+            Whitelist = [new() { FirstName = "Alphinaud", AllowMessage = true }]
+        };
+        Assert.That(Silenced(config, parameterCount: 1), Is.False);
+        Assert.That(Silenced(config), Is.True);
+        config.Whitelist[0].WhitelistedChannels = (int)TidyChat.Utility.ChatFlags.Channels.PlayerChannels;
+        Assert.That(Silenced(config, parameterCount: 1), Is.True);
+    }
 }

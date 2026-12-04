@@ -67,7 +67,7 @@ public sealed partial class TidyChatPlugin
     private void ReloadGameDataCaches(bool validateRuleIds)
     {
         LoadTomestones(DataManager.GetExcelSheet<TomestonesItem>());
-        LoadTribalCurrencies(DataManager.GetExcelSheet<Item>());
+        LoadTribalCurrencies(DataManager.GetExcelSheet<BeastTribe>());
         LoadFishingFlavorMessages(DataManager.GetExcelSheet<FishingSpot>(), DataManager.GetExcelSheet<FishParameter>());
         LogMessageCatalog.Load(DataManager, Log);
         ItemMarkerCatalog.Load(DataManager, Log);
@@ -116,21 +116,20 @@ public sealed partial class TidyChatPlugin
         Log.Information($"Loaded {Tomestones.Count} tomestones: {string.Join(", ", Tomestones.Select(t => t.Name))}");
     }
 
-    internal static void LoadTribalCurrencies(Lumina.Excel.ExcelSheet<Item> sheet)
+    // ItemMarkerCatalog.Load reads the ids set here, so this runs first
+    internal static void LoadTribalCurrencies(Lumina.Excel.ExcelSheet<BeastTribe> sheet)
     {
         List<TomestoneInfo> currencies = [];
         try
         {
-            foreach (var itemId in ItemMarkerCatalog.Items.TribalCurrency)
+            foreach (var row in sheet)
             {
-                var row = sheet.GetRow(itemId);
-                var name = $"{row.Name}".Trim();
-                if (string.IsNullOrWhiteSpace(name))
+                if (row.CurrencyItem.ValueNullable is not { } item || $"{item.Name}".Trim() is not { Length: > 0 } name)
                 {
                     continue;
                 }
 
-                currencies.Add(new(itemId, name));
+                currencies.Add(new(item.RowId, name));
             }
 
             currencies.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
@@ -141,6 +140,7 @@ public sealed partial class TidyChatPlugin
         }
 
         TribalCurrencies = currencies.AsReadOnly();
+        ItemMarkerCatalog.Items.TribalCurrency = [.. currencies.Select(currency => currency.RowId)];
         Log.Information(
             $"Loaded {TribalCurrencies.Count} allied society currencies: {string.Join(", ", TribalCurrencies.Select(c => c.Name))}");
     }

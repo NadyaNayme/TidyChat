@@ -2030,6 +2030,12 @@ LogMessage-ID - #588 oder #748,4578. Blockiert oder erlaubt diese Spielmeldung a
   <data name="Setting_IncludeChatTag_Help" xml:space="preserve">
     <value>Von Tidy Chat gekürzte oder umgeschriebene Zeilen beginnen mit [TidyChat].</value>
   </data>
+  <data name="Setting_SilenceHiddenLines" xml:space="preserve">
+    <value>Ausgeblendete Zeilen auch ohne Ton und Flugtext</value>
+  </data>
+  <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
+    <value>Töne beim Betreten und Verlassen der Gruppe, Beute-Flugtext und ähnliche Effekte entfallen bei Zeilen, die Tidy Chat ausblendet.</value>
+  </data>
   <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
     <value>Alle Chatzeilen werden kleingeschrieben angezeigt.</value>
   </data>

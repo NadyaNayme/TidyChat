@@ -1,5 +1,5 @@
-using Lumina.Text.ReadOnly;
 using System.Threading;
+using Flags = TidyChat.Utility.ChatFlags;
 using static TidyChat.TidyChatPlugin;
 namespace TidyChat.Pipeline;
 
@@ -38,10 +38,7 @@ internal sealed partial class ChatPipeline
     // the corpus replay calls this for recorded hook rows, so it must stay free of game side effects
     internal void RememberLogMessageVerdict(uint id, string? text, LogMessageVerdict verdict)
     {
-        if (Configuration.EnableDebugMode)
-        {
-            _logSync.RememberSeen(id, text, Configuration);
-        }
+        _logSync.RememberSeen(id, text, Configuration);
 
         switch (verdict)
         {
@@ -61,6 +58,26 @@ internal sealed partial class ChatPipeline
                 _logSync.RememberAllow(id, text, customFilter: false, Configuration);
                 break;
         }
+    }
+
+    // a line stopped at the source prints nothing, so only stop the ones the chat side would surely hide too
+    internal bool SilencesAtSource(uint id, int parameterCount, LogMessageVerdict verdict)
+    {
+        if (!Configuration.SilenceHiddenLines || Configuration.EnableDebugMode || verdict.Action is not VerdictAction.Block ||
+            LogMessageCatalog.GetChatTypeForId(id) is not { } chatType ||
+            !LogMessageHelper.ParticipatesInLogMessageChatSync(chatType) || chatType is ChatType.Echo)
+        {
+            return false;
+        }
+        if (verdict.Source is not (VerdictSource.CustomFilterId or VerdictSource.CustomFilterText) &&
+            ChannelSwitchOff(chatType, Configuration.FilterSystemMessages))
+        {
+            return false;
+        }
+        // a game-filled name can make the printed line match an Allow filter the hook text missed (#133)
+        return parameterCount == 0 || !Configuration.Whitelist.Any(entry =>
+            entry.AllowMessage && !entry.IsLogMessageId && !string.IsNullOrWhiteSpace(entry.FirstName) &&
+            Flags.CheckFlags(entry.WhitelistedChannels, chatType));
     }
 
     private void LogBlockedChat(IReadOnlyList<string> rules, string messageText)

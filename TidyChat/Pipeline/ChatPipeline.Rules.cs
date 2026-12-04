@@ -244,7 +244,8 @@ internal sealed partial class ChatPipeline
 
         if (hidden &&
             PluginChatPassthroughHelper.ShouldAllow(chatType, message.SourceKind, message.TargetKind,
-                message.Sender.TextValue, normalizedText, Configuration.PlayerName, PartyNames()))
+                message.Sender.TextValue, normalizedText, Configuration.PlayerName, PartyNames(),
+                _logSync.PrintedByGame(rawTextValue, extractedTextValue, normalizedText)))
         {
             hidden = false;
             TrackMatchedRule(matchedRules, PluginChatPassthroughHelper.PassthroughRuleName);
@@ -503,7 +504,8 @@ internal static class PluginChatPassthroughHelper
         string senderText,
         string normalizedText,
         string? playerName,
-        IEnumerable<string> partyMemberNames)
+        IEnumerable<string> partyMemberNames,
+        bool printedByGame = true)
     {
         if (chatType is ChatType.StandardEmote or ChatType.CustomEmote)
         {
@@ -532,6 +534,7 @@ internal static class PluginChatPassthroughHelper
             return true;
         }
 
-        return LogMessageCatalog.IsLoaded && !LogMessageCatalog.MatchesAnySystemTemplate(normalizedText);
+        return LogMessageCatalog.IsLoaded &&
+               (!printedByGame || !LogMessageCatalog.MatchesAnySystemTemplate(normalizedText));
     }
 }

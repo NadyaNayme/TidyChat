@@ -1,11 +1,16 @@
 using ChatTwo.Code;
+using Dalamud.Game;
 using Dalamud.Game.Text;
+using Dalamud.Game.Text.SeStringHandling;
+using Dalamud.Game.Text.SeStringHandling.Payloads;
 using NUnit.Framework;
 using TidyChat.Data;
 using TidyChat.Pipeline;
+using TidyChat.Settings;
 namespace TidyChat.Tests;
 
 [TestFixture]
+[NonParallelizable]
 public class PluginChatPassthroughTests
 {
     [SetUp]
@@ -184,5 +189,32 @@ public class PluginChatPassthroughTests
             "other player does a thing.",
             "Player Name",
             []), Is.False);
+    }
+
+    [TestCase("Dalamud 15.0.4.2 loaded. 34 plugin(s) loaded.", XivChatType.SystemMessage)]
+    [TestCase("    》 Tidy Chat v3.2.0.0 loaded.", XivChatType.RetainerSale)]
+    [TestCase("The following plugins were updated:", XivChatType.SystemMessage)]
+    public void Only_a_game_message_behind_the_line_hides_it(string line, XivChatType channel)
+    {
+        L10N.Language = ClientLanguage.English;
+        TidyChatPlugin.Log ??= CorpusReplayTests.NoopLog.Create();
+        LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [52] = "Following .", [7922] = "“” loaded." },
+            logKind: (byte)ChatType.System);
+
+        Assert.That(Hidden(null), Is.False);
+        Assert.That(Hidden(52), Is.EqualTo(line.StartsWith("The following", StringComparison.Ordinal)));
+        Assert.That(Hidden(7922), Is.EqualTo(line.EndsWith("loaded.", StringComparison.Ordinal)));
+
+        bool Hidden(uint? gameMessage)
+        {
+            var pipeline = new ChatPipeline { Configuration = new Configuration(), PartyNames = static () => [] };
+            if (gameMessage is { } id)
+            {
+                pipeline.RememberLogMessageVerdict(id, null, default);
+            }
+            var message = new FakeChatMessage { LogKind = channel, Message = new SeString(new TextPayload(line)) };
+            pipeline.HandleChat(message, line, line);
+            return message.IsHandled;
+        }
     }
 }

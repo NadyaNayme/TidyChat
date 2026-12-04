@@ -1984,6 +1984,12 @@ ID LogMessage - #588 ou #748,4578. Bloque ou autorise ce message du jeu par son 
   <data name="Setting_IncludeChatTag_Help" xml:space="preserve">
     <value>Les lignes raccourcies ou reformulées par Tidy Chat commencent par [TidyChat].</value>
   </data>
+  <data name="Setting_SilenceHiddenLines" xml:space="preserve">
+    <value>Les lignes masquées coupent aussi leur son et leur texte flottant</value>
+  </data>
+  <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
+    <value>Les sons d'arrivée ou de départ de l'équipe, le texte flottant du butin et les effets similaires ne se jouent plus pour les lignes masquées par Tidy Chat.</value>
+  </data>
   <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
     <value>Toutes les lignes du chat s'affichent en minuscules.</value>
   </data>

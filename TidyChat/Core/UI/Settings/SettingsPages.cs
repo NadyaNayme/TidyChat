@@ -13,6 +13,7 @@ internal static partial class SettingsPages
             new("Display",
                 [
                     new(nameof(Configuration.IncludeChatTag)),
+                    new(nameof(Configuration.SilenceHiddenLines)),
                     new(nameof(Configuration.EnableSmolMode)),
                     new(nameof(Configuration.NormalizeBlocks), Children:
                         [

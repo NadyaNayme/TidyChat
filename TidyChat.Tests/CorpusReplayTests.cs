@@ -50,7 +50,10 @@ public class CorpusReplayTests
     private static readonly (Regex Text, bool Hidden)[] AcceptedChatChanges =
     [
         // bait lines only showed through the fishing-hole template's lone word "line"
-        (new Regex(@"^You apply .+ to your line\.$", RegexOptions.None, TimeSpan.FromSeconds(1)), true)
+        (new Regex(@"^You apply .+ to your line\.$", RegexOptions.None, TimeSpan.FromSeconds(1)), true),
+        // quest texts the game prints without a LogMessage, so they can't be told from plugin lines
+        (new Regex("^There is something in the water|wounds indicate that it was felled|^You have unlocked the Parley",
+            RegexOptions.None, TimeSpan.FromSeconds(1)), false)
     ];
 
     private ClientLanguage _language;
@@ -79,9 +82,9 @@ public class CorpusReplayTests
 
         var gameData = new GameData(sqpack, new LuminaOptions { DefaultExcelLanguage = Lumina.Data.Language.English });
         LogMessageCatalog.Load(gameData.GetExcelSheet<LogMessage>()!, log);
+        TidyChatPlugin.LoadTribalCurrencies(gameData.GetExcelSheet<BeastTribe>()!);
         ItemMarkerCatalog.Load(gameData.GetExcelSheet<Item>()!, log);
         TidyChatPlugin.LoadTomestones(gameData.GetExcelSheet<TomestonesItem>()!);
-        TidyChatPlugin.LoadTribalCurrencies(gameData.GetExcelSheet<Item>()!);
         TidyChatPlugin.LoadFishingFlavorMessages(gameData.GetExcelSheet<FishingSpot>()!,
             gameData.GetExcelSheet<FishParameter>()!);
         ServerAnnouncementCatalog.Load(gameData.GetExcelSheet<Lobby>(), gameData.GetExcelSheet<Addon>(),

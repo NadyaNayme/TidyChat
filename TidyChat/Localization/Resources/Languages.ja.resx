@@ -1984,6 +1984,12 @@ LogMessage ID - #588や#748,4578。そのゲームメッセージをIDでブロ�
   <data name="Setting_IncludeChatTag_Help" xml:space="preserve">
     <value>Tidy Chatが短縮・書き換えた行の先頭に[TidyChat]が付きます。</value>
   </data>
+  <data name="Setting_SilenceHiddenLines" xml:space="preserve">
+    <value>非表示の行の効果音とフライテキストも止める</value>
+  </data>
+  <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
+    <value>パーティ参加・離脱の効果音や戦利品のフライテキストなど、Tidy Chatが非表示にした行の演出が再生されなくなります。</value>
+  </data>
   <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
     <value>チャットの英字をすべて小文字で表示します。</value>
   </data>

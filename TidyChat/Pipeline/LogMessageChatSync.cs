@@ -16,6 +16,8 @@ public readonly record struct LogMessageChatSyncResult(LogMessageChatEffect Effe
 internal sealed class LogMessageChatSync(Func<long>? now = null)
 {
     internal const long LifetimeMs = 2000;
+    // a loading screen can hold the chat line back for seconds after its game message
+    internal const long SeenLifetimeMs = 10_000;
 
     private enum Kind
     {
@@ -126,19 +128,28 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         }
     }
 
-    // debug labels only: the number of a recent hook message with this text, whatever was decided about it
     public void RememberSeen(uint logMessageId, string? text, Configuration config)
     {
-        if (string.IsNullOrWhiteSpace(text))
+        lock (_lock)
         {
-            return;
+            var current = _now();
+            _seen.RemoveAll(seen => seen.ExpiresAt <= current);
+            _seen.Add((logMessageId, string.IsNullOrWhiteSpace(text) ? [] : TextVariants(text, config), current + SeenLifetimeMs));
+        }
+    }
+
+    // plugins print without a game message, so a line no recent one explains is theirs
+    public bool PrintedByGame(string rawTextValue, string extractedTextValue, string normalizedText)
+    {
+        if (NumberFor(rawTextValue, extractedTextValue, normalizedText) is not null)
+        {
+            return true;
         }
 
         lock (_lock)
         {
             var current = _now();
-            _seen.RemoveAll(seen => seen.ExpiresAt <= current);
-            _seen.Add((logMessageId, TextVariants(text, config), current + LifetimeMs));
+            return _seen.Any(seen => seen.ExpiresAt > current && LogMessageCatalog.Matches(seen.Id, normalizedText));
         }
     }
 

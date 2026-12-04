@@ -26,6 +26,7 @@ public class Configuration : IPluginConfiguration
     public bool NormalizeBlocks { get; set; } = false;
     public bool AlwaysNormalizeBlocks { get; set; } = false;
     public bool IncludeChatTag { get; set; } = true;
+    public bool SilenceHiddenLines { get; set; } = false;
     public string PlayerName { get; set; } = "";
     public IList<PlayerName> Whitelist { get; set; } = [];
     public bool EnableChatHighlights { get; set; } = false;

@@ -24,7 +24,7 @@ public static class ItemMarkerCatalog
 
         try
         {
-            var tracked = new HashSet<uint>(Items.AllTracked);
+            var tracked = new HashSet<uint>([.. Items.AllTracked, .. Items.TribalCurrency]);
             foreach (var row in sheet)
             {
                 if (!tracked.Contains(row.RowId))
@@ -127,35 +127,12 @@ public static class ItemMarkerCatalog
 
         public static readonly uint[] ElementalClusters = [14, 15, 16, 17, 18, 19];
 
-        public static readonly uint[] TribalCurrency =
-        [
-            21076, // Steel Amalj'ok (Amalj'aa)
-            21075, // Sylphic Goldleaf (Sylphs)
-            21078, // Titan Cobaltpiece (Kobolds)
-            21077, // Rainbowtide Psashp (Sahagin)
-            21073, // Ixali Oaknot (Ixal)
-            21074, // Vanu Whitebone (Vanu Vanu)
-            21079, // Black Copper Gil (Vath)
-            21080, // Carved Kupo Nut (Moogles)
-            21081, // Kojin Sango (Kojin)
-            21935, // Ananta Dreamstaff (Ananta)
-            22525, // Namazu Koban (Namazu)
-            28186, // Fae Fancy (Pixies)
-            28187, // Qitari Compliment (Qitari)
-            28188, // Hammered Frogment (Dwarves)
-            36657, // Arkasodara Pana (Arkasodara)
-            37854, // Omicron Omnitoken (Omicron)
-            38952, // Loporrit Carat (Loporrit)
-            44472, // Pelu Pelplume (Pelupelu)
-            48084, // Mamool Ja Nanook (Mamool Ja)
-            46178 // Yok Huy Ward (Yok Huy)
-        ];
+        public static uint[] TribalCurrency { get; internal set; } = [];
 
         public static readonly uint[] AllTracked =
         [
             WolfMarks, StormSeal, SerpentSeal, FlameSeal, AlliedSeals, CenturioSeals, Venture, Nuts,
-            ..ElementalAll,
-            ..TribalCurrency
+            ..ElementalAll
         ];
     }
 }

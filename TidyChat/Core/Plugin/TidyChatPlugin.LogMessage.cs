@@ -1,4 +1,5 @@
 using Lumina.Text.ReadOnly;
+using System.Threading;
 namespace TidyChat;
 
 public sealed partial class TidyChatPlugin
@@ -25,10 +26,18 @@ public sealed partial class TidyChatPlugin
         var text = LogMessageHelper.TryExtractText(message, out var extracted) ? extracted : null;
         var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
         var id = message.LogMessageId;
-        // the hook never hides a line itself: the chat side does, so sounds and flytext survive and custom Allow filters get the last word
-        _chat.RememberLogMessageVerdict(id, text ?? LogMessageHelper.StringParameterText(
-            Enumerable.Range(0, message.ParameterCount).Select(i =>
-                message.TryGetStringParameter(i, out var value) ? value.ExtractText() : null)), verdict);
+        if (_chat.SilencesAtSource(id, message.ParameterCount, verdict))
+        {
+            message.PreventOriginal();
+            Interlocked.Increment(ref _chat._sessionBlockedMessages);
+        }
+        else
+        {
+            // otherwise the chat side hides the line, so sounds and flytext survive and custom Allow filters get the last word
+            _chat.RememberLogMessageVerdict(id, text ?? LogMessageHelper.StringParameterText(
+                Enumerable.Range(0, message.ParameterCount).Select(i =>
+                    message.TryGetStringParameter(i, out var value) ? value.ExtractText() : null)), verdict);
+        }
 
         switch (verdict)
         {
