@@ -21,7 +21,7 @@ public class TemplateTokenBoundaryTests
     [Test]
     public void Ward_entry_template_no_longer_matches_a_name_containing_ward()
     {
-        // #132: "ward" used to substring-match "wardr…" in a Doorbell line
+        // #132: "ward" matched "wardrobe"
         Assert.That(LogMessageCatalog.Matches(3379, "[doorbell] raven wardrobe has left the house."), Is.False);
         Assert.That(LogMessageCatalog.Matches(3379, "the lavender beds, ward 8"), Is.True);
     }
@@ -51,7 +51,7 @@ public class TemplateTokenBoundaryTests
     [Test]
     public void Template_with_one_short_word_cannot_identify_a_line_by_text()
     {
-        // 1110 (fishing hole) is all parameters except "line", so it used to claim bait lines
+        // "line" is the only fixed word in 1110, so it also matched bait lines
         Assert.That(LogMessageCatalog.Matches(1110, "you apply a robber ball to your line."), Is.True);
         Assert.That(LogMessageCatalog.MatchesAnyDistinctive([1110], "you apply a robber ball to your line."), Is.False);
         Assert.That(LogMessageCatalog.MatchesAnyDistinctive([7256], "the map for this floor has been revealed!"), Is.True);

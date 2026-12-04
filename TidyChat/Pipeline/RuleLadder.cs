@@ -8,7 +8,6 @@ internal enum LadderResult
     ShowOff
 }
 
-// one precedence for the hook and the chat path: an active hide beats an active show, which beats a show that is off
 internal struct RuleLadder
 {
     private (string Rule, string? Detail)? _hideOn;
@@ -40,7 +39,6 @@ internal struct RuleLadder
         _showOff is { } off ? (LadderResult.ShowOff, off.Rule, off.Detail) :
         (LadderResult.None, null, null);
 
-    // features that keep a line visible whatever the rules say; both paths check these before any rule
     public static (string Rule, string? Detail)? ForcedShow(Configuration config, ChatType? channel,
         uint? logMessageId, string normalizedText, string? displayText = null)
     {
@@ -71,7 +69,7 @@ internal struct RuleLadder
             return (nameof(Configuration.BetterSayReminder), null);
         }
 
-        // the chat path has no ID, so a loot-roll line stands in for the roll and lot IDs
+        // chat lines have no number, so 1231 and 5180 stand in for rolls and lots
         if (logMessageId is not null || channel is ChatType.LootRoll)
         {
             if (LootFilterHelper.ShouldShowOtherPlayerLootRoll(config, logMessageId ?? 1231, normalizedText))
@@ -88,7 +86,6 @@ internal struct RuleLadder
         return null;
     }
 
-    // errors stay visible and obtained items show unless a rule hides them
     public static bool HiddenByDefault(ChatType chatType) =>
         chatType is not (ChatType.Error or ChatType.LootNotice) && IsSpammyChannel(chatType);
 

@@ -29,7 +29,7 @@ public class CorpusReplayTests
 
     private static readonly JsonSerializerOptions CaptureJson = new() { IncludeFields = true };
 
-    // IDs added to a rule after the captures were recorded: the old "no rules" verdict is expected to change to this rule
+    // numbers added to a rule after recording, so their outcome changes to that rule
     private static readonly Dictionary<uint, string> IdsAddedToRules = new()
     {
         [2031] = "ShowObtainedQuestItems",
@@ -38,7 +38,7 @@ public class CorpusReplayTests
         [2825] = "ShowDungeonMechanicMessages"
     };
 
-    // hook text without its parameters failed the word check; the option's own number now decides (chat outcome unchanged)
+    // decided by number now, with the same outcome in chat
     private static readonly Dictionary<uint, string> NumberNowDecides = new()
     {
         [60] = "ShowInviteeJoins",
@@ -46,12 +46,12 @@ public class CorpusReplayTests
         [3512] = "ShowMeasuringIlms"
     };
 
-    // chat lines whose recorded outcome changed on purpose after recording, with the outcome now expected
+    // changed on purpose after recording, with the new outcome
     private static readonly (Regex Text, bool Hidden)[] AcceptedChatChanges =
     [
-        // bait lines only showed through the fishing-hole template's lone word "line"
+        // these only showed because "line" matched the fishing hole message
         (new Regex(@"^You apply .+ to your line\.$", RegexOptions.None, TimeSpan.FromSeconds(1)), true),
-        // quest texts the game prints without a LogMessage, so they can't be told from plugin lines
+        // printed without a game message, just like plugin lines
         (new Regex("^There is something in the water|wounds indicate that it was felled|^You have unlocked the Parley",
             RegexOptions.None, TimeSpan.FromSeconds(1)), false)
     ];
@@ -139,12 +139,11 @@ public class CorpusReplayTests
                 var text = (string?)row["text"];
                 var verdict = LogMessageDecider.Decide(id, row["p"]!.AsArray().Count, text, config);
                 checkedRows++;
-                // older captures hard-blocked on the hook: every line they prevented must still be a block
+                // older recordings stopped lines early, and those must still be blocked
                 if ((bool)row["prevented"]! && verdict.Action is not VerdictAction.Block)
                 {
                     diffs.Add($"{Path.GetFileName(path)} id={id} recorded={(bool)row["prevented"]!} new={verdict} text={text}");
                 }
-                // v2 captures also record the verdict, which tells Allow, no verdict and soft hides apart
                 else if (row["verdict"] is JsonObject recorded &&
                          !((string)recorded["source"]! == nameof(VerdictSource.NoRules) &&
                            IdsAddedToRules.TryGetValue(id, out var addedTo) && verdict.Rule == addedTo) &&
@@ -199,7 +198,7 @@ public class CorpusReplayTests
 
                 var entry = $"{file} ch={(int)row["ch"]!} {diff} text={(string)row["text"]!}";
                 report.Add(entry);
-                // v1 rows lack the login-window flag and extracted text; only v2 files gate the test
+                // older recordings miss some fields, so only newer ones can fail the test
                 if (row["extracted"] is not null)
                 {
                     gated.Add(entry);
@@ -217,7 +216,7 @@ public class CorpusReplayTests
             $"{gated.Count} v2 chat rows differ:\n{string.Join("\n", gated.Take(40))}");
     }
 
-    // dev tool for refactors: dumps every outcome under forced settings, diff two runs to prove no behaviour change
+    // saves every outcome: compare two runs to prove a refactor changed nothing
     [Test]
     [Explicit]
     public void Dump_outcomes_under_forced_settings()
@@ -311,7 +310,7 @@ public class CorpusReplayTests
                 var id = (uint)row["id"]!;
                 var lmText = (string?)row["text"];
                 var verdict = LogMessageDecider.Decide(id, row["p"]!.AsArray().Count, lmText, plugin.Configuration);
-                // older captures hard-blocked this line, so no chat line follows to claim the verdict
+                // older recordings stopped this line early, so no chat line follows
                 if (!(bool)row["prevented"]!)
                 {
                     plugin.RememberLogMessageVerdict(id, lmText ?? LogMessageHelper.StringParameterText(

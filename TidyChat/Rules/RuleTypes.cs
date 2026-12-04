@@ -41,7 +41,7 @@ public class LocalizedFilterRule
 
     public bool PreferLogMessageCatalog { get; set; }
 
-    // the words pick one item out of a message number that prints for many items, so the number alone can't decide
+    // for numbers that print for many items, where only the words tell them apart
     public bool NeedsWords { get; init; }
 
     public ObtainMarker ObtainMarker { get; init; }

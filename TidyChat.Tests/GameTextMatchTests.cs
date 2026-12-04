@@ -12,19 +12,19 @@ namespace TidyChat.Tests;
 [NonParallelizable]
 public class GameTextMatchTests
 {
-    // checks whose words legitimately come from a parameter or a game variant the template text doesn't show
+    // words the game fills in, so the sheet text doesn't show them
     private static readonly HashSet<string> Accepted = new(StringComparer.Ordinal)
     {
-        // the verb or direction sits in a game macro (hast/hat, au nord/à l'est), so the plain template can't show it
+        // hat/hast and au/à depend on the line
         @"de:ShowReadyCheckMessages:/^.+ (?:hat|hast) eine bereitschaftsanfrage gestellt\.?$/",
         "fr:ShowMarkBillMessages:/^vous ressentez la présence d'un monstre d'élite (?:au |à l)/",
-        // generic obtain lines sit on the loot channel, which shows by default; unticked they are hidden by ID
+        // shown by default and hidden by number, so the words don't matter
         "fr:ShowObtainedItems:you+obtain",
         "fr:ShowObtainedQuestItems:you+obtain",
         "ja:ShowObtainedItems:you+obtain",
         "ja:ShowObtainedItems:枚手に入れた",
         "ja:ShowObtainedQuestItems:you+obtain",
-        // the Japanese client prints your own name, not "you", so own rolls and lots can't be told apart by text
+        // Japanese prints your name instead of "you"
         "ja:ShowCastLot:you+ロット",
         "ja:ShowLootRoll:you+ダイス",
     };
@@ -121,7 +121,7 @@ public class GameTextMatchTests
         Assert.That(missing, Is.Empty, string.Join(", ", missing));
     }
 
-    // their words never appeared in their own line, so letting the number decide is the fix, not a loss
+    // these words were never in their own line, so letting the number decide fixes them
     private static readonly HashSet<string> WordsNeverFitTheLine = new(StringComparer.Ordinal)
     {
         "ShowReadyCheckMessages", "ShowMarkBillMessages", "ShowObtainedPomander", "ShowLocationDiscovered",

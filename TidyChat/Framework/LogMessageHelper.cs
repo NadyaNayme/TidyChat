@@ -5,7 +5,7 @@ internal static class LogMessageHelper
     internal const uint InventoryItemAddedLogMessageId = 789;
     internal const uint PlayerCommendationLogMessageId = 926;
 
-    // some messages (4671 Duty Finder party type) are a bare string parameter, which is what chat then prints
+    // some messages (like 4671) are only a filled-in text, and chat prints just that
     internal static string? StringParameterText(IEnumerable<string?> parameters) =>
         string.Join(" ", parameters.Where(p => !string.IsNullOrWhiteSpace(p))) is { Length: > 0 } joined ? joined : null;
 
@@ -90,7 +90,7 @@ internal static class LogMessageHelper
         _ => false
     };
 
-    // player-authored channels never inherit hook decisions, so token collisions can't hide say/party/tell
+    // otherwise a game message with the same words could hide what a player says
     internal static bool ParticipatesInLogMessageChatSync(ChatType chatType)
     {
         if (IsPlayerAuthoredChannel(chatType))

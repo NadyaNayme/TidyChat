@@ -68,7 +68,7 @@ public class ObtainMarkerMatchTests
     [Test]
     public void HideObtainedShards_covers_gathering_obtain_templates()
     {
-        // crystal/shard gathering obtains share the collectable templates; the active hide must win
+        // shards and collectables share these numbers
         var gatheringObtainIds = new uint[] { 3538, 1049, 1050, 1053, 1054 };
 
         var shardRule = Rules.AllRules.FirstOrDefault(rule =>

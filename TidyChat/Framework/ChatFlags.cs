@@ -8,7 +8,7 @@ public static class ChatFlags
         None = 0,
         Debug = 1 << 0,
         Emotes = 1 << 1,
-        PlayerChannels = 1 << 2, // Say, shout, yell, tells, linkshells, party, alliance, novice network, PvP team, echo
+        PlayerChannels = 1 << 2,
         System = 1 << 3,
         Progress = 1 << 4,
         Loot = 1 << 5,

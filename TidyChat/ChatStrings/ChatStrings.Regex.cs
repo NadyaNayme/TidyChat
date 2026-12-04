@@ -130,7 +130,7 @@ public static partial class ChatStrings
         Fra = new(@"^.+ conscience\.$", RegexOptions, RegexTimeout)
     };
 
-    // no bare "equipped" token: 700 is only " equipped." and would hit ARR relic quest lines
+    // "equipped" alone also matches relic quest lines
     public static readonly LocalizedRegex GearsetEquippedRegex = new()
     {
         Jpn = new(@"(?:を装備した。|に装備変更しました。)$", RegexOptions, RegexTimeout),
@@ -187,7 +187,7 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    // quest /say reminder (no LogMessage row): match both "set to Say, use the keyboard…" and the older "in Say, enter a phrase…"
+    // the game has two wordings for this hint: "set to Say" and the older "in Say"
     public static readonly LocalizedRegex SayQuestReminderRegex = new()
     {
         Jpn = new(@"^チャットの会話モードを", RegexOptions, RegexTimeout),
@@ -279,7 +279,7 @@ public static partial class ChatStrings
         Fra = new(@"^(?:vous avez obtenu)\s+une pile de\s+(?<bill>.+?\s+bills?)\.?$", RegexOptions, RegexTimeout)
     };
 
-    // sheet templates hardcode "north"; chat substitutes the real direction
+    // the sheet text always says "north", chat prints the real direction
     public static readonly LocalizedRegex MarkBillSenseDirectionRegex = new()
     {
         Jpn = new(@"^手配書に記載されたリスキーモブの気配を、.+方向から感じる", RegexOptions, RegexTimeout),
@@ -296,7 +296,7 @@ public static partial class ChatStrings
         Fra = new(@"^vous ne ressentez plus la présence du monstre d'élite", RegexOptions, RegexTimeout)
     };
 
-    // anchored to the full line so event lines like the aramitama Lifestream FATE don't match
+    // must match the whole line: "has begun" alone also matches FATE lines
     public static readonly LocalizedRegex DutyHasBegunRegex = new()
     {
         Jpn = new(@"^「(?<duty>.+?)」の攻略を開始した。?$", RegexOptions, RegexTimeout),

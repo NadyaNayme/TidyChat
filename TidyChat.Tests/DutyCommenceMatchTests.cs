@@ -1,7 +1,6 @@
 using NUnit.Framework;
 namespace TidyChat.Tests;
 
-// community report: "the aramitama has begun to disrupt the lifestream." was hidden by ShowDutyCommenceMessage
 [TestFixture]
 public class DutyCommenceMatchTests
 {
@@ -13,11 +12,6 @@ public class DutyCommenceMatchTests
 
     [Test]
     public void English_event_line_containing_has_begun_mid_sentence_does_not_match() => Assert.That(ChatStrings.DutyHasBegunRegex.Eng.IsMatch(AramitamaLine), Is.False);
-
-    [Test]
-    public void Negative_control_old_token_check_matched_the_reported_line() =>
-        // the old ["has", "begun"] token check did match the reported line
-        Assert.That(AramitamaLine, Does.Contain("has").And.Contain("begun"));
 
     [Test]
     public void Japanese_duty_commence_line_matches() => Assert.That(ChatStrings.DutyHasBegunRegex.Jpn.IsMatch("「サスタシャ浸食洞」の攻略を開始した。"), Is.True);

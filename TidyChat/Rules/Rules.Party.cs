@@ -2,8 +2,6 @@ namespace TidyChat;
 
 public static partial class Rules
 {
-    // Rule groups below are interleaved into SystemRules (see Rules.System.cs) to preserve evaluation order.
-
     private static readonly LocalizedFilterRule[] PartyRulesIntro =
     [
         new()

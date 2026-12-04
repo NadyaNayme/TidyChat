@@ -129,7 +129,7 @@ internal static class LogMessageDecider
         }
         var chatType = LogMessageCatalog.GetChatTypeForId(logMessageId) ?? ChatType.System;
 
-        // Allow before Block, matching ApplyWhitelist on the chat path
+        // Allow before Block, same as on the chat side
         foreach (var allow in new[] { true, false })
         {
             foreach (var entry in config.Whitelist)
@@ -194,7 +194,7 @@ internal static class LogMessageDecider
         {
             var inactiveShowRule = ladderRule;
             var inactiveShowMatchDetail = ladderDetail;
-            // Generic error lines stay visible; dedicated show toggles still block when off.
+            // errors stay visible unless their own option is off
             if (LogMessageCatalog.GetChatTypeForId(logMessageId) is ChatType.Error &&
                 !HasDedicatedShowRuleForLogMessageId(logMessageId, matchingRules))
             {
@@ -296,7 +296,7 @@ internal static class LogMessageDecider
         return hasDedicatedShowRule;
     }
 
-    // numbers used by more than one option need the word checks to tell those options apart
+    // several options use these numbers, so only the words can tell them apart
     private static readonly Lazy<HashSet<uint>> SharedNumbers = new(() =>
     [
         .. Rules.AllRules
@@ -314,7 +314,7 @@ internal static class LogMessageDecider
         (Rules.LogMessageIdToRules.TryGetValue(logMessageId, out var rules) &&
          rules.Any(rule => rule.NeedsWords || ObtainCurrencyHelper.HasObtainMarkerConstraint(rule)));
 
-    // ShowX and HideX rules belong to the same option
+    // ShowX and HideX are the same option
     private static string OptionOf(string ruleName) =>
         ruleName.StartsWith("Show", StringComparison.Ordinal) || ruleName.StartsWith("Hide", StringComparison.Ordinal)
             ? ruleName[4..]

@@ -20,7 +20,7 @@ internal sealed partial class ChatPipeline
 
     internal Action<string> EmitBlockedXllog { get; set; } = static _ => { };
 
-    // the corpus replay swaps these for recorded party rows and to skip the unsafe UIState read
+    // replaced in tests, where the game isn't running
     internal Func<IReadOnlyList<string>> PartyNames { get; set; } =
         static () => [.. PartyList.Select(member => member.Name.TextValue)];
 
@@ -35,7 +35,7 @@ internal sealed partial class ChatPipeline
             return rewritten;
         };
 
-    // the corpus replay calls this for recorded hook rows, so it must stay free of game side effects
+    // tests call this without the game, so it must not touch game state
     internal void RememberLogMessageVerdict(uint id, string? text, LogMessageVerdict verdict)
     {
         _logSync.RememberSeen(id, text, Configuration);
@@ -114,12 +114,11 @@ internal sealed partial class ChatPipeline
         }
         if (logSync.Effect == LogMessageChatEffect.PreserveHidden)
         {
-            // hook decisions apply on combat channels too (buff gain 603, aetheryte ticket 503/535); only chat-side rules skip them
+            // combat channels are not exempt: buff 603 and tickets 503/535 are hidden by number
             if (chatType is ChatType.Echo ||
                 IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText))
             {
-                // custom Allow filters outrank built-in rules, so let normal evaluation + the whitelist decide
                 logSync = new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
             }
             else
@@ -165,7 +164,7 @@ internal sealed partial class ChatPipeline
                 }
             }
         }
-        // lines a show rule allowed on the hook still need their improved rewrite (instances, mark bills)
+        // lines that stay visible still get their shorter wording
         else if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText))
         {
             return;

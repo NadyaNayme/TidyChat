@@ -161,7 +161,7 @@ public static partial class LogMessageCatalog
 
     public static bool HasTokens(uint logMessageId) => TemplateTokensById.ContainsKey(logMessageId);
 
-    // a template that is almost all parameters ("  line .", "  rod.") matches unrelated lines, so it can't identify one by text
+    // a message with hardly any fixed words matches unrelated lines
     public static bool MatchesAnyDistinctive(IEnumerable<uint> logMessageIds, string normalizedText) =>
         MatchesAny(logMessageIds.Where(IsDistinctive), normalizedText);
 
@@ -417,7 +417,7 @@ public static partial class LogMessageCatalog
 
     public static bool IsPlayerObtainMessage(string normalizedText) => IsOwnLine(normalizedText);
 
-    // own lines start with the client's word for "you"; Japanese prints the player's name, so text can't tell
+    // Japanese prints your name instead of "you", so the text can't tell
     public static bool IsOwnLine(string normalizedText) => L10N.Language switch
     {
         ClientLanguage.German => normalizedText.StartsWith("du ", StringComparison.Ordinal),

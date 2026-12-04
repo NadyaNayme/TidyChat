@@ -10,7 +10,7 @@ namespace TidyChat.Tests;
 [TestFixture]
 public class SettingsPagesTests
 {
-    // no UI on purpose: always-on rules, legacy migration sources, tool pages' own controls
+    // no toggle on purpose: always on, old settings, or set on a tool page
     private static readonly HashSet<string> BoolsWithoutToggle = new(StringComparer.Ordinal)
     {
         "ShowGlamourAltered",

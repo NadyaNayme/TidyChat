@@ -9,14 +9,12 @@ namespace TidyChat.Tests;
 [TestFixture]
 public class WiringAuditTests
 {
-    // rule accessors that are always active and do not read their config property.
     private static readonly HashSet<string> AlwaysOnAccessorRules = new(StringComparer.Ordinal)
     {
         "ShowDungeonMechanicMessages",
         "ShowQuestEquipmentRequirement",
     };
 
-    // rule names that intentionally have no same-named Configuration property.
     private static readonly HashSet<string> RulesWithoutConfigProperty = new(StringComparer.Ordinal)
     {
         "ShowDungeonMechanicMessages",
@@ -30,7 +28,7 @@ public class WiringAuditTests
         ["ShowInventoryItemAdded"] = nameof(Configuration.HideInventoryItemAdded),
     };
 
-    // master toggles that gate child rules; enabled so child accessors can respond.
+    // must be on, or the rules under them don't react
     private static readonly string[] MasterToggleProperties =
     [
         nameof(Configuration.ShowInstanceMessage),
@@ -86,7 +84,7 @@ public class WiringAuditTests
             var property = typeof(Configuration).GetProperty(name);
             if (property is null || property.PropertyType != typeof(bool))
             {
-                continue; // covered by Rule_names_match_config_properties_or_known_aliases
+                continue;
             }
 
             if (AlwaysOnAccessorRules.Contains(name))

@@ -5,10 +5,10 @@ namespace TidyChat.Settings.Tabs;
 
 internal static class WhitelistTab
 {
-    // typed text only takes effect when the field is left, so half-typed patterns can't hide or show chat
+    // applied when the field is left, so a half-typed filter can't hide chat
     private static readonly Dictionary<PlayerName, string> PendingText = [];
 
-    // a field that is no longer drawn never reports leaving, so the window commits for it
+    // a field that is no longer drawn never reports being left
     public static void CommitPending(Configuration configuration)
     {
         if (PendingText.Count == 0)

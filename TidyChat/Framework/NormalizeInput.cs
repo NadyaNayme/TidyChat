@@ -16,7 +16,7 @@ internal static class NormalizeInput
     private static string _firstInitialLastNameLower = string.Empty;
     private static string _initialsOnlyLower = string.Empty;
 
-    // Japanese and initialled names only match once the player's name is replaced with "you"
+    // rules for Japanese and shortened names only match after your name becomes "you"
     public static string ReplaceName(string normalizedInput, Configuration configuration)
     {
         var playerName = configuration.PlayerName;

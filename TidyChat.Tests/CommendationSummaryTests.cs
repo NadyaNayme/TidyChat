@@ -9,7 +9,7 @@ public class CommendationSummaryTests
     [Test]
     public void Improved_commendations_hide_the_per_commendation_line_even_when_shown()
     {
-        // ShowCommendations used to allow 926 on the hook, so the summary printed next to every original
+        // otherwise the summary prints next to every original line
         var configuration = new Configuration { BetterCommendationMessage = true, ShowCommendations = true };
 
         Assert.That(LogMessageDecider.ShouldHideCommendationForSummary(926, configuration), Is.True);

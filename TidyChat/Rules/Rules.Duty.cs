@@ -154,7 +154,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             LogMessageIds = [1531],
-            // anchored regex, not 1531 tokens: "has begun" alone also matches FATE event lines
             RegexChecks = [ChatStrings.DutyHasBegunRegex],
             Pattern = PatternKind.RegexMatch
         },

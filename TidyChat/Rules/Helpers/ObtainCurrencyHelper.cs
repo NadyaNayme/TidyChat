@@ -217,7 +217,7 @@ internal static class ObtainCurrencyHelper
             }
         }
 
-        // Shared templates 657/1259/1300 often omit the currency name in Lumina tokens even when chat text includes it.
+        // the sheet text of 657, 1259 and 1300 leaves out the currency name
         foreach (var sharedMarker in SharedTemplateCurrencyMarkers)
         {
             if (marker.Equals(sharedMarker))
@@ -444,7 +444,7 @@ internal static class ObtainCurrencyHelper
         return L10N.Get(ChatStrings.ObtainedSeals).IsMatch(normalizedText);
     }
 
-    // with PreferLogMessageCatalog, string checks must not broaden a rule beyond its LogMessage IDs
+    // otherwise the words would widen the rule beyond its own numbers
     public static bool ShouldRejectCatalogTextFallback(LocalizedFilterRule rule)
     {
         if (!rule.PreferLogMessageCatalog || rule.LogMessageIds is not { Length: > 0 })

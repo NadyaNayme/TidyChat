@@ -104,7 +104,7 @@ internal sealed partial class ChatPipeline
     }
     private bool ChannelFilterOff(ChatType chatType) => ChannelSwitchOff(chatType, SystemFilterActive);
 
-    // the short System pause after /? or a party join only lifts text rules; ID hides follow the saved switch
+    // the short pause after /? or a party join must not lift hides by number
     private bool ChannelSwitchOff(ChatType chatType, bool systemFilterOn) =>
         (chatType is ChatType.System or ChatType.RetainerSale && !systemFilterOn) ||
         (chatType is ChatType.Progress or ChatType.BattleSystem && !Configuration.FilterProgressSpam) ||
@@ -203,7 +203,7 @@ internal sealed partial class ChatPipeline
                 }
 
                 TrackMatchedRule(matchedRules, rule.Name);
-                // only an active hide rule may block an error line
+                // errors are only hidden by a hide option that is on
                 if (!errorChannelOnlyHideRules || rule.IsHide)
                 {
                     ladder.Add(rule, rule.Setting(Configuration));
@@ -394,7 +394,7 @@ internal sealed partial class ChatPipeline
         {
             >= 57457 and <= 57483 => i - 57392, // A-Z Blocks
             >= 57487 and <= 57496 => i - 57439, // Number Blocks
-            >= 57521 and <= 57529 => i - 57472, // Hexgonical Numbers
+            >= 57521 and <= 57529 => i - 57472, // Hexagonal Numbers
             >= 57440 and <= 57449 => i - 57392, // Monospace Numbers
             _ => i
         });

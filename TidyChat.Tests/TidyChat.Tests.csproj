@@ -34,10 +34,6 @@
         </Reference>
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Corpus\" />
-    </ItemGroup>
-
     <PropertyGroup>
         <DalamudLibPath Condition="'$(DalamudLibPath)' == ''">$(APPDATA)\XIVLauncher\addon\Hooks\dev</DalamudLibPath>
     </PropertyGroup>

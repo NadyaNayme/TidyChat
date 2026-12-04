@@ -39,7 +39,7 @@ public class LogMessageChatSyncTests
     [Test]
     public void Expired_verdict_cannot_claim_a_later_line()
     {
-        // #132: a ward-entry verdict left behind blocked a much later line containing "ward"
+        // #132: a leftover verdict hid a much later line with "ward" in it
         var sync = Create();
         sync.RememberBlock(null, Line, "HideWard", _config);
 
@@ -90,7 +90,7 @@ public class LogMessageChatSyncTests
     [Test]
     public void Custom_filter_block_beats_an_earlier_allow_for_the_same_text()
     {
-        // 1049 and 1053 fire together with one printed line; a custom Block #1049 must still hide it
+        // 1049 and 1053 fire together for one line
         var sync = Create();
         sync.RememberAllow(1053, Line, customFilter: false, _config);
         sync.RememberBlock(1049, Line, "CustomFilter (#1049)", _config, customFilter: true);

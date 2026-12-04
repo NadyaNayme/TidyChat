@@ -89,7 +89,7 @@ internal static class SettingsSearchIndex
             : 2;
     }
 
-    // the emote rules match any line with "you" in it, so a pasted chat line would always list them
+    // emote rules match any line with "you", so a pasted chat line would list them all
     private static bool IsEmoteRule(LocalizedFilterRule rule) =>
         rule.Channel is ChatType.StandardEmote or ChatType.CustomEmote;
 

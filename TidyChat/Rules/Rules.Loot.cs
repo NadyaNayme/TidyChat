@@ -153,7 +153,6 @@ public static partial class Rules
         },
         new()
         {
-            // shares templates with ShowGatheringCollectableObtains; this hide must win via activeHideMatch
             Name = "HideObtainedShards",
             Channel = ChatType.LootNotice,
             Setting = c => c.HideObtainedShards,

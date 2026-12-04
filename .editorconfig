@@ -1,8 +1,6 @@
 root = true
 
-# TidyChat C# style: dotnet format (whitespace) + IDE analyzers (Debug EnforceCodeStyleInBuild).
-# After edits: dotnet format TidyChat/TidyChat.csproj
-# Compact object initializers ({ A = 1, B = 2 }). Wrapped expression bodies: ") =>" on the declaration line, body on the next.
+# after edits: dotnet format TidyChat/TidyChat.csproj
 
 [*.cs]
 indent_style = space
@@ -42,8 +40,7 @@ dotnet_diagnostic.CA1720.severity = none
 dotnet_diagnostic.CA1724.severity = none
 dotnet_diagnostic.CA1508.severity = none
 
-# Meziantou.Analyzer
-# MA0048: File name must match type name - we deliberately group small related types into shared files.
+# small types share a file on purpose
 dotnet_diagnostic.MA0048.severity = none
 dotnet_diagnostic.IDE0001.severity = warning
 dotnet_diagnostic.IDE0002.severity = warning
@@ -265,7 +262,7 @@ dotnet_style_operator_placement_when_wrapping = beginning_of_line
 dotnet_style_allow_multiple_blank_lines_experimental = false:warning
 dotnet_style_allow_statement_immediately_after_block_experimental = true
 csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false:warning
-# true = ") =>\n    body" (arrow on declaration line); IDE2006 off because it only understands wrap-before-=>.
+# IDE2006 is off: it only supports "=>" at the start of the next line
 csharp_style_allow_blank_line_after_token_in_arrow_expression_clause_experimental = true
 csharp_style_allow_blank_line_after_token_in_conditional_expression_experimental = false:warning
 csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:warning

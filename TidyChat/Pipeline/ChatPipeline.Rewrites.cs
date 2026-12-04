@@ -53,7 +53,7 @@ internal sealed partial class ChatPipeline
     private bool HandleBetterMessages(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText)
     {
-        // a matching custom Allow is the final say, so none of these hides may run past it
+        // a custom Allow filter beats every hide below
         var customAllowed = Configuration.Whitelist.Count > 0 &&
                             IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue,
                                 extractedTextValue, normalizedText);
@@ -62,7 +62,6 @@ internal sealed partial class ChatPipeline
             return true;
         }
 
-        // anchored regex, not 1531 tokens: "has begun" alone also matches FATE event lines
         if (Configuration.BetterDutyCommenceMessage && chatType is ChatType.System &&
             L10N.Get(ChatStrings.DutyHasBegunRegex).IsMatch(normalizedText))
         {

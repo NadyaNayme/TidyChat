@@ -7,7 +7,7 @@ namespace TidyChat.Utility;
 
 internal static class BetterStrings
 {
-    // ImGui's clipboard needs the game; the corpus replay swaps in a no-op
+    // replaced in tests, where ImGui isn't running
     internal static Action<string> SetClipboard { get; set; } = static text => ImGui.SetClipboardText(text);
 
     public static bool IsQuestSayReminder(string normalizedText) =>

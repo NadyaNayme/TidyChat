@@ -56,7 +56,7 @@ internal sealed partial class ChatPipeline
     {
         if (string.IsNullOrWhiteSpace(entry.FirstName))
         {
-            return false; // empty name would Contains-match everything
+            return false; // an empty name is part of every line
         }
 
         if (entry.IsLogMessageId)

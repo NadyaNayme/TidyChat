@@ -33,7 +33,6 @@ public sealed partial class TidyChatPlugin
         }
         else
         {
-            // otherwise the chat side hides the line, so sounds and flytext survive and custom Allow filters get the last word
             _chat.RememberLogMessageVerdict(id, text ?? LogMessageHelper.StringParameterText(
                 Enumerable.Range(0, message.ParameterCount).Select(i =>
                     message.TryGetStringParameter(i, out var value) ? value.ExtractText() : null)), verdict);

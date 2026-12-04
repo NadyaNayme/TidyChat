@@ -116,7 +116,7 @@ public sealed partial class TidyChatPlugin
         Log.Information($"Loaded {Tomestones.Count} tomestones: {string.Join(", ", Tomestones.Select(t => t.Name))}");
     }
 
-    // ItemMarkerCatalog.Load reads the ids set here, so this runs first
+    // must run before ItemMarkerCatalog.Load, which needs these ids
     internal static void LoadTribalCurrencies(Lumina.Excel.ExcelSheet<BeastTribe> sheet)
     {
         List<TomestoneInfo> currencies = [];

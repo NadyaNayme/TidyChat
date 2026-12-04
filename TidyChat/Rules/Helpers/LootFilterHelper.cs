@@ -3,7 +3,6 @@ namespace TidyChat;
 
 internal static class LootFilterHelper
 {
-    // third-person gathering yields ("ren s. obtains 21 wind crystals.") stay under HideObtainedShards
     public static bool ShouldShowOtherPlayerObtain(Configuration configuration, ChatType? chatType,
         string normalizedText) =>
         chatType is ChatType.LootRoll or ChatType.LootNotice &&
@@ -12,7 +11,7 @@ internal static class LootFilterHelper
         !IsHiddenByElementalObtainRule(configuration, normalizedText) &&
         LogMessageCatalog.MatchesOtherPlayerObtain(normalizedText);
 
-    // the other-player-obtain override must not resurrect hidden shards/crystals/clusters
+    // showing other players' loot must not bring back hidden shards
     private static bool IsHiddenByElementalObtainRule(Configuration configuration, string normalizedText) =>
         configuration.HideObtainedShards &&
         ItemMarkerCatalog.MatchesAny(ItemMarkerCatalog.Items.ElementalAll, normalizedText);
@@ -27,7 +26,7 @@ internal static class LootFilterHelper
         configuration.ShowOthersCastLot && logMessageId == 5180 &&
         L10N.Get(ChatStrings.OthersCastLot).IsMatch(normalizedText);
 
-    // chat writes names in the player's display style ("Erin Foo", "Erin F.", "E. Foo", "E. F.") and glues a cross-world home world on
+    // chat can shorten names ("Erin F.", "E. Foo") and adds the home world without a space
     public static bool StartsWithPartyMember(string normalizedText, IEnumerable<string> partyNames) =>
         partyNames.Any(name => NameForms(name.ToLower(CultureInfo.InvariantCulture))
             .Any(form => normalizedText.StartsWith(form, StringComparison.Ordinal)));

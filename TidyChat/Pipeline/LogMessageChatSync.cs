@@ -12,11 +12,11 @@ public enum LogMessageChatEffect
 public readonly record struct LogMessageChatSyncResult(LogMessageChatEffect Effect, string? DecidingRuleName,
     bool CustomFilter = false);
 
-// carries each hook verdict to the chat line it prints; entries expire so a leftover can't claim a later line (#132)
+// entries expire, so a leftover can't hide a later line (#132)
 internal sealed class LogMessageChatSync(Func<long>? now = null)
 {
     internal const long LifetimeMs = 2000;
-    // a loading screen can hold the chat line back for seconds after its game message
+    // a loading screen can delay the chat line by seconds
     internal const long SeenLifetimeMs = 10_000;
 
     private enum Kind
@@ -25,7 +25,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         CustomFilterAllow,
         CustomFilterBlock,
         Block,
-        // a currency hide, not the id's rules, decided it; rechecking those rules on chat would undo it
+        // a hidden currency decided this, and checking the rules again would show it
         NonRuleBlock
     }
 
@@ -65,7 +65,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         lock (_lock)
         {
             Prune();
-            // custom filters are the final say; otherwise the oldest verdict for this text wins (silent duplicates come later)
+            // oldest first: a message can fire again without printing a line
             if ((Take(e => IsCustomFilter(e) && TextMatches(e, candidates)) ??
                  Take(e => TextMatches(e, candidates))) is { } claimed)
             {
@@ -138,7 +138,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         }
     }
 
-    // plugins print without a game message, so a line no recent one explains is theirs
+    // plugins print without a game message behind the line
     public bool PrintedByGame(string rawTextValue, string extractedTextValue, string normalizedText)
     {
         if (NumberFor(rawTextValue, extractedTextValue, normalizedText) is not null)
@@ -202,7 +202,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
         });
     }
 
-    // chat keeps the game's private-use icons (item links, status icons) and drops no-break spaces; the hook text has neither
+    // chat and game messages differ in icons and no-break spaces
     private static readonly Regex Noise = new(@"[- ]", RegexOptions.None, TimeSpan.FromSeconds(1));
     private static readonly Regex Spaces = new(@"\s+", RegexOptions.None, TimeSpan.FromSeconds(1));
 
@@ -229,7 +229,7 @@ internal sealed class LogMessageChatSync(Func<long>? now = null)
     private static bool TemplateMatches(Entry entry, ChatType chatType, string normalizedText) =>
         entry.Id is { } id && LogMessageHelper.PendingTextMatchesOnChannel(id, chatType, normalizedText);
 
-    // the chat text can differ from the hook text, so an ID-only claim must still resolve the same way on it
+    // the chat text can differ, so the rules must reach the same verdict on it
     private static bool RulesStillDecide(uint logMessageId, string normalizedText, Configuration config, bool allow) =>
         Rules.LogMessageIdToRules.TryGetValue(logMessageId, out var rules) &&
         LogMessageDecider.TryResolveLogMessageAllow(logMessageId, normalizedText, rules, config,

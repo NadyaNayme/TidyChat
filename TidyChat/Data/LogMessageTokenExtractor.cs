@@ -3,7 +3,7 @@ namespace TidyChat.Data;
 
 internal readonly record struct TemplateToken(string Text, bool OpenStart, bool OpenEnd)
 {
-    // only macro-glued edges may run into letters (plurals); others need a word break so "ward" ≠ "wardr…" (#132)
+    // whole words only, except next to a filled-in part, or "ward" matches "wardrobe" (#132)
     public bool IsIn(string text)
     {
         var index = text.IndexOf(Text, StringComparison.Ordinal);

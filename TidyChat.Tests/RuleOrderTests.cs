@@ -27,7 +27,7 @@ public class RuleOrderTests
 
 internal static class RuleOrderSnapshot
 {
-    // update both when rule evaluation order intentionally changes
+    // update both after changing the rule order on purpose
     public const int ExpectedRuleCount = 399;
 
     public const string ExpectedOrderHash = "F6F08B04645585029F1E46826FDAD2F7542A77C005287329DC15B5104E0A32AC";

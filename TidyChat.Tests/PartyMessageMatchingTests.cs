@@ -33,7 +33,7 @@ public class PartyMemberOfflineTests
     [Test]
     public void Gone_offline_rule_is_its_own_party_setting_not_fc_logouts()
     {
-        // #133: hiding FC logouts must not hide "x has gone offline." from party members
+        // #133: hiding FC logouts also hid party members going offline
         var rule = Rules.AllRules.Single(r => r.LogMessageIds?.Contains(84u) == true);
 
         Assert.That(rule.Name, Is.EqualTo("ShowPartyMemberOffline"));

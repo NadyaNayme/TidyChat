@@ -10,11 +10,11 @@ internal enum ServerAnnouncementChatAction : byte
 
 internal sealed partial class ChatPipeline
 {
-    // callers must still run FinishChatHandling so custom Allow/Block filters can override
+    // callers must still run FinishChatHandling, or custom filters are skipped
     private ServerAnnouncementChatAction HandleServerAnnouncements(IHandleableChatMessage message, ChatType chatType,
         string normalizedText)
     {
-        // Login announcements usually use System; some clients also deliver them on Notice/Urgent (#24).
+        // some clients get login announcements on Notice or Urgent (#24)
         if (Configuration.ServerAnnouncementMode == ServerAnnouncementMode.ShowAll ||
             chatType is not (ChatType.System or ChatType.Notice or ChatType.Urgent))
         {
