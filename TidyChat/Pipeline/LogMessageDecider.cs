@@ -309,6 +309,11 @@ internal static class LogMessageDecider
 
     internal static bool IsSharedNumber(uint logMessageId) => SharedNumbers.Value.Contains(logMessageId);
 
+    internal static bool NeedsText(uint logMessageId) =>
+        IsSharedNumber(logMessageId) ||
+        (Rules.LogMessageIdToRules.TryGetValue(logMessageId, out var rules) &&
+         rules.Any(rule => rule.NeedsWords || ObtainCurrencyHelper.HasObtainMarkerConstraint(rule)));
+
     // ShowX and HideX rules belong to the same option
     private static string OptionOf(string ruleName) =>
         ruleName.StartsWith("Show", StringComparison.Ordinal) || ruleName.StartsWith("Hide", StringComparison.Ordinal)

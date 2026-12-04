@@ -61,8 +61,20 @@ public class ChannelSwitchTests
     }
 
     private static bool Silenced(Configuration config, int parameterCount = 0) =>
-        new ChatPipeline { Configuration = config }.SilencesAtSource(ChangesSaved, parameterCount,
+        new ChatPipeline { Configuration = config }.SilencesAtSource(ChangesSaved, parameterCount, Line,
             LogMessageDecider.Decide(ChangesSaved, 0, Line, config));
+
+    [Test]
+    public void Unreadable_loot_lines_are_never_silenced()
+    {
+        const uint youObtain = 657;
+        LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [youObtain] = "You obtain ." }, logKind: 62);
+        var config = new Configuration { SilenceHiddenLines = true, FilterObtainedSpam = true };
+        var verdict = new LogMessageVerdict(VerdictAction.Block, VerdictSource.Rule);
+        var pipeline = new ChatPipeline { Configuration = config };
+        Assert.That(pipeline.SilencesAtSource(youObtain, 1, "You obtain a potion.", verdict), Is.True);
+        Assert.That(pipeline.SilencesAtSource(youObtain, 1, null, verdict), Is.False);
+    }
 
     [Test]
     public void Hidden_lines_are_silenced_at_the_source_only_when_asked()
@@ -88,5 +100,33 @@ public class ChannelSwitchTests
         Assert.That(Silenced(config), Is.True);
         config.Whitelist[0].WhitelistedChannels = (int)TidyChat.Utility.ChatFlags.Channels.PlayerChannels;
         Assert.That(Silenced(config, parameterCount: 1), Is.True);
+    }
+
+    private static bool HiddenOnChat(Configuration config, string line)
+    {
+        var message = new FakeChatMessage { LogKind = XivChatType.SystemMessage, Message = new SeString(new TextPayload(line)) };
+        new ChatPipeline { Configuration = config, PartyNames = static () => [] }.HandleChat(message, line, line);
+        return message.IsHandled;
+    }
+
+    [Test]
+    public void A_channel_that_is_off_keeps_lines_that_have_their_own_hide()
+    {
+        const string sale = "Gil earned from market sales has been entrusted to your retainer.";
+        Assert.That(HiddenOnChat(new Configuration { FilterSystemMessages = true, ShowMarketGilEntrustedToRetainer = false }, sale), Is.True);
+        Assert.That(HiddenOnChat(new Configuration { FilterSystemMessages = false, ShowMarketGilEntrustedToRetainer = false }, sale), Is.False);
+    }
+
+    [Test]
+    public void Lines_about_an_allowed_player_beat_a_hide_by_number()
+    {
+        var config = new Configuration
+        {
+            FilterSystemMessages = true, ShowConfigChangeMessages = false, TargetingWhitelistPlayer = true,
+            Whitelist = [new() { FirstName = "Changes", MatchMode = PlayerNameMatchMode.ExactSender }]
+        };
+        Assert.That(Hidden(config), Is.False);
+        config.TargetingWhitelistPlayer = false;
+        Assert.That(Hidden(config), Is.True);
     }
 }

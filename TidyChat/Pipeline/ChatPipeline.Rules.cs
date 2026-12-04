@@ -23,7 +23,10 @@ internal sealed partial class ChatPipeline
     private void FinishChatHandling(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText, ref bool isHandled, List<string> rulesMatched)
     {
-        ApplyFilterOverrides(message, chatType, normalizedText, ref isHandled, rulesMatched);
+        if (!ChannelFilterOff(chatType))
+        {
+            ApplyFilterOverrides(message, chatType, normalizedText, ref isHandled, rulesMatched);
+        }
         CheckChatHistory(message, chatType, ref isHandled, rulesMatched);
         var handledBeforeWhitelist = isHandled;
         ApplyWhitelist(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled);
@@ -110,7 +113,7 @@ internal sealed partial class ChatPipeline
         (chatType is ChatType.Gathering or ChatType.GatheringSystem && !Configuration.FilterGatheringSpam) ||
         (chatType is ChatType.Crafting && !Configuration.FilterCraftingSpam);
 
-    private bool? EvaluateChannelRules(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
+    private bool EvaluateChannelRules(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText, out List<string> rulesMatched)
     {
         var matchedRules = new List<string>();
@@ -120,17 +123,8 @@ internal sealed partial class ChatPipeline
 
         if (ChannelFilterOff(chatType))
         {
-            if (IsWhitelistedBlocked(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
-                    normalizedText) &&
-                !IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
-                    normalizedText))
-            {
-                LogBlockedChat(["CustomFilter (Block)"], message.Message.TextValue);
-                message.PreventOriginal();
-                Interlocked.Increment(ref _sessionBlockedMessages);
-            }
             rulesMatched = matchedRules;
-            return null; // sentinel: caller should return immediately
+            return false;
         }
 
         if (RuleLadder.ForcedShow(Configuration, chatType, null, normalizedText, message.Message.TextValue) is

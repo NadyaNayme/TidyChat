@@ -60,8 +60,8 @@ internal sealed partial class ChatPipeline
         }
     }
 
-    // a line stopped at the source prints nothing, so only stop the ones the chat side would surely hide too
-    internal bool SilencesAtSource(uint id, int parameterCount, LogMessageVerdict verdict)
+    // a silenced line never reaches chat, so nothing there can bring it back
+    internal bool SilencesAtSource(uint id, int parameterCount, string? text, LogMessageVerdict verdict)
     {
         if (!Configuration.SilenceHiddenLines || Configuration.EnableDebugMode || verdict.Action is not VerdictAction.Block ||
             LogMessageCatalog.GetChatTypeForId(id) is not { } chatType ||
@@ -70,14 +70,16 @@ internal sealed partial class ChatPipeline
             return false;
         }
         if (verdict.Source is not (VerdictSource.CustomFilterId or VerdictSource.CustomFilterText) &&
-            ChannelSwitchOff(chatType, Configuration.FilterSystemMessages))
+            (ChannelSwitchOff(chatType, Configuration.FilterSystemMessages) ||
+             (text is null && LogMessageDecider.NeedsText(id))))
         {
             return false;
         }
-        // a game-filled name can make the printed line match an Allow filter the hook text missed (#133)
+        // with a name filled in, the printed line can match an Allow filter that this text missed (#133)
         return parameterCount == 0 || !Configuration.Whitelist.Any(entry =>
             entry.AllowMessage && !entry.IsLogMessageId && !string.IsNullOrWhiteSpace(entry.FirstName) &&
-            Flags.CheckFlags(entry.WhitelistedChannels, chatType));
+            (Flags.CheckFlags(entry.WhitelistedChannels, chatType) ||
+             (Configuration.TargetingWhitelistPlayer && entry.IsGlobalWhitelistPlayerEntry)));
     }
 
     private void LogBlockedChat(IReadOnlyList<string> rules, string messageText)
@@ -188,9 +190,8 @@ internal sealed partial class ChatPipeline
         }
         else
         {
-            var channelResult = EvaluateChannelRules(message, chatType, rawTextValue, extractedTextValue,
-                normalizedText, out rulesMatched);
-            isHandled = channelResult ?? false;
+            isHandled = EvaluateChannelRules(message, chatType, rawTextValue, extractedTextValue, normalizedText,
+                out rulesMatched);
         }
 
         FinishChatHandling(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled,

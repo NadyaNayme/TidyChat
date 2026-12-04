@@ -33,7 +33,10 @@ internal sealed partial class ChatPipeline
                 }
             }
 
-            ApplyGlobalWhitelistOverrides(message, ref isHandled);
+            if (IsAboutAllowedPlayer(message.Sender, message.Message))
+            {
+                isHandled = false;
+            }
         }
         catch (Exception ex)
         {
@@ -41,58 +44,13 @@ internal sealed partial class ChatPipeline
         }
     }
 
-    private void ApplyGlobalWhitelistOverrides(IHandleableChatMessage message, ref bool isHandled)
-    {
-        if (!Configuration.SentByWhitelistPlayer && !Configuration.TargetingWhitelistPlayer)
-        {
-            return;
-        }
+    private bool IsAboutAllowedPlayer(SeString sender, SeString message) =>
+        Configuration.Whitelist.Any(entry => entry.IsGlobalWhitelistPlayerEntry &&
+            ((Configuration.SentByWhitelistPlayer &&
+              string.Equals(sender.TextValue, entry.FirstName, StringComparison.Ordinal)) ||
+             (Configuration.TargetingWhitelistPlayer &&
+              message.TextValue.Contains(entry.FirstName, StringComparison.Ordinal))));
 
-        var senderText = message.Sender.TextValue;
-        var messageText = message.Message.TextValue;
-
-        foreach (var entry in Configuration.Whitelist)
-        {
-            if (!entry.IsGlobalWhitelistPlayerEntry)
-            {
-                continue;
-            }
-
-            if (Configuration.SentByWhitelistPlayer && IsSentByWhitelistEntry(senderText, entry))
-            {
-                isHandled = false;
-                return;
-            }
-
-            if (Configuration.TargetingWhitelistPlayer && TargetsWhitelistEntry(messageText, entry))
-            {
-                isHandled = false;
-                return;
-            }
-        }
-    }
-
-    private static bool IsSentByWhitelistEntry(string senderText, PlayerName entry)
-    {
-        if (entry.IsRegex)
-        {
-            var regex = entry.GetCompiledRegex();
-            return regex != null && regex.IsMatch(senderText);
-        }
-
-        return string.Equals(senderText, entry.FirstName, StringComparison.Ordinal);
-    }
-
-    private static bool TargetsWhitelistEntry(string messageText, PlayerName entry)
-    {
-        if (entry.IsRegex)
-        {
-            var regex = entry.GetCompiledRegex();
-            return regex != null && regex.IsMatch(messageText);
-        }
-
-        return messageText.Contains(entry.FirstName, StringComparison.Ordinal);
-    }
     internal static bool CustomFilterMatches(SeString sender, SeString message, PlayerName entry, ChatType chatType,
         string rawTextValue, string extractedTextValue, string normalizedText)
     {
@@ -162,7 +120,7 @@ internal sealed partial class ChatPipeline
                 return true;
             }
         }
-        return false;
+        return IsAboutAllowedPlayer(sender, message);
     }
 
     private bool IsWhitelistedBlocked(SeString sender, SeString message, ChatType chatType, string rawTextValue,

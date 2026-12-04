@@ -26,7 +26,7 @@ public sealed partial class TidyChatPlugin
         var text = LogMessageHelper.TryExtractText(message, out var extracted) ? extracted : null;
         var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
         var id = message.LogMessageId;
-        if (_chat.SilencesAtSource(id, message.ParameterCount, verdict))
+        if (_chat.SilencesAtSource(id, message.ParameterCount, text, verdict))
         {
             message.PreventOriginal();
             Interlocked.Increment(ref _chat._sessionBlockedMessages);
