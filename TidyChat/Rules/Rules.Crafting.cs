@@ -20,6 +20,7 @@ public static partial class Rules
             Channel = ChatType.Crafting,
             Setting = c => c.ShowOtherSynthesis,
             LogMessageIds = [1156],
+            When = m => m.ByOther,
             StringChecks = [ChatStrings.OtherSynthesis],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -30,6 +31,7 @@ public static partial class Rules
             Channel = ChatType.Crafting,
             Setting = c => c.ShowCraftingSynthesisComplete,
             LogMessageIds = [1156, 1157, 1158],
+            When = m => !m.ByOther,
             StringChecks = [ChatStrings.SynthesisComplete],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

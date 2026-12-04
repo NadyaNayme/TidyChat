@@ -22,6 +22,7 @@ public static partial class Rules
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedQuestItems,
             LogMessageIds = [1232],
+            Numbers = [1259],
             StringChecks = [ChatStrings.QuestItemObtain],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -304,6 +305,7 @@ public static partial class Rules
             Kind = RuleKind.Hide,
             NeedsWords = true,
             LogMessageIds = [2174],
+            When = m => TidyChatPlugin.Tomestones.Any(t => t.ItemId == m.Item),
             RegexChecks = [ChatStrings.TomestoneWeeklyCap],
             Pattern = PatternKind.RegexMatch,
             PreferLogMessageCatalog = true

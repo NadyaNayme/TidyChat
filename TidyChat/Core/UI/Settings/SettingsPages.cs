@@ -99,7 +99,9 @@ internal static partial class SettingsPages
             new("Achievements",
                 [
                     new(nameof(Configuration.ShowEarnAchievement)),
-                    new(nameof(Configuration.ShowOtherEarnedAchievement))
+                    new(nameof(Configuration.ShowOtherEarnedAchievement)),
+                    new(nameof(Configuration.ShowChallengeLogComplete)),
+                    new(nameof(Configuration.ShowChallengeLogProgress))
                 ]),
             new("Relics",
                 [
@@ -194,7 +196,9 @@ internal static partial class SettingsPages
                     new(nameof(Configuration.ShowCaughtFish)),
                     new(nameof(Configuration.ShowLureBiteFeelingMessages)),
                     new(nameof(Configuration.ShowLureAttemptMessages)),
-                    new(nameof(Configuration.ShowFishingFlavorText))
+                    new(nameof(Configuration.ShowFishingFlavorText)),
+                    new(nameof(Configuration.ShowFishGuideEntries)),
+                    new(nameof(Configuration.ShowBaitApplied))
                 ])
         ]),
         new("Channels", "Emotes", [nameof(Configuration.FilterEmoteChannel), nameof(Configuration.FilterCustomEmoteChannel)],
@@ -241,7 +245,9 @@ internal static partial class SettingsPages
                             new(nameof(Configuration.ShowDutyEndedMessage)),
                             new(nameof(Configuration.ShowGuildhestEndedMessage)),
                             new(nameof(Configuration.ShowLevelNoLongerSynced))
-                        ])
+                        ]),
+                    new(nameof(Configuration.ShowArenaSealing)),
+                    new(nameof(Configuration.ShowDutyTimeRemaining))
                 ])
         ]),
         new("Content", "DeepDungeons", [],
@@ -280,6 +286,10 @@ internal static partial class SettingsPages
                         [
                             new(nameof(Configuration.CopyBetterSayReminder))
                         ]),
+                    new(nameof(Configuration.ShowQuestComplete)),
+                    new(nameof(Configuration.ShowQuestProgress)),
+                    new(nameof(Configuration.ShowLevequestObjectives)),
+                    new(nameof(Configuration.ShowCustomDeliveries)),
                     new(nameof(Configuration.ShowLocationDiscovered)),
                     new(nameof(Configuration.ShowVistaMessages)),
                     new(nameof(Configuration.ShowAetherCompass)),

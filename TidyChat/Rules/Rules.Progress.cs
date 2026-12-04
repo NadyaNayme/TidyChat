@@ -175,6 +175,7 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowEarnAchievement,
             LogMessageIds = [952],
+            When = m => !m.ByOther,
             StringChecks = [ChatStrings.PlayerEarnAchievement],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -185,6 +186,7 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowOtherEarnedAchievement,
             LogMessageIds = [952],
+            When = m => m.ByOther,
             StringChecks = [ChatStrings.OtherEarnAchievement],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

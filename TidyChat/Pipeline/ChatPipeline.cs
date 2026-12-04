@@ -18,6 +18,8 @@ internal sealed partial class ChatPipeline
 
     internal Configuration Configuration { get; set; } = null!;
 
+    internal bool ByNumber { get; init; }
+
     internal Action<string> EmitBlockedXllog { get; set; } = static _ => { };
 
     // replaced in tests, where the game isn't running
@@ -65,7 +67,8 @@ internal sealed partial class ChatPipeline
     {
         if (!Configuration.SilenceHiddenLines || Configuration.EnableDebugMode || verdict.Action is not VerdictAction.Block ||
             LogMessageCatalog.GetChatTypeForId(id) is not { } chatType ||
-            !LogMessageHelper.ParticipatesInLogMessageChatSync(chatType) || chatType is ChatType.Echo)
+            !LogMessageHelper.ParticipatesInLogMessageChatSync(chatType) || chatType is ChatType.Echo ||
+            !LogMessageCatalog.PrintsToChat(id))
         {
             return false;
         }
@@ -93,7 +96,8 @@ internal sealed partial class ChatPipeline
         EmitBlockedXllog($"BLOCKED ({rulePart}): {messageText}");
     }
 
-    internal void HandleChat(IHandleableChatMessage message, string rawTextValue, string extractedTextValue)
+    internal void HandleChat(IHandleableChatMessage message, string rawTextValue, string extractedTextValue,
+        GameMessage? game = null)
     {
         var chatType = FromDalamud(message.LogKind);
         var normalizedText = extractedTextValue.ToLower(CultureInfo.CurrentCulture);
@@ -104,7 +108,9 @@ internal sealed partial class ChatPipeline
 
         TryRewriteMarketBoardSaleMessage(message, chatType, normalizedText);
 
-        var logSync = LogMessageHelper.ParticipatesInLogMessageChatSync(chatType)
+        var logSync = ByNumber
+            ? ByNumberResult(game, chatType)
+            : LogMessageHelper.ParticipatesInLogMessageChatSync(chatType)
             ? _logSync.Resolve(chatType, rawTextValue, extractedTextValue, normalizedText, Configuration)
             : new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
         if (logSync is { Effect: LogMessageChatEffect.PreserveHidden, CustomFilter: false } &&
@@ -189,12 +195,51 @@ internal sealed partial class ChatPipeline
         }
         else
         {
-            isHandled = EvaluateChannelRules(message, chatType, rawTextValue, extractedTextValue, normalizedText,
-                out rulesMatched);
+            isHandled = ByNumber
+                ? HidesWithoutVerdict(game, chatType, normalizedText, out rulesMatched)
+                : EvaluateChannelRules(message, chatType, rawTextValue, extractedTextValue, normalizedText,
+                    out rulesMatched);
         }
 
         FinishChatHandling(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled,
             rulesMatched);
+    }
+
+    private LogMessageChatSyncResult ByNumberResult(GameMessage? game, ChatType chatType)
+    {
+        var verdict = game is { } message ? NumberDecider.Decide(message, chatType, Configuration) : default;
+        return verdict.Action switch
+        {
+            VerdictAction.Block => new(LogMessageChatEffect.PreserveHidden, verdict.Rule,
+                verdict.Source is VerdictSource.CustomFilterId),
+            VerdictAction.Allow => new(LogMessageChatEffect.PreserveVisible, verdict.Rule),
+            _ => new(LogMessageChatEffect.None, null)
+        };
+    }
+
+    private bool HidesWithoutVerdict(GameMessage? game, ChatType chatType, string normalizedText,
+        out List<string> rulesMatched)
+    {
+        rulesMatched = [];
+        if (ChannelFilterOff(chatType) ||
+            (Configuration.BetterSayReminder && chatType is ChatType.System && Better.IsQuestSayReminder(normalizedText)))
+        {
+            return false;
+        }
+
+        var step = NumberDecider.DecideByWords(chatType, normalizedText, Configuration, out var decidingRule);
+        if (decidingRule is not null)
+        {
+            rulesMatched.Add(decidingRule);
+        }
+        return step switch
+        {
+            LadderResult.HideOn or LadderResult.ShowOff => true,
+            LadderResult.ShowOn => false,
+            // no number means a plugin or a quest script printed it
+            _ => (game is not null || chatType is ChatType.StandardEmote or ChatType.CustomEmote) &&
+                 RuleLadder.HiddenByDefault(chatType)
+        };
     }
 
     private const ushort Clear7 = ~(~0 << 7);

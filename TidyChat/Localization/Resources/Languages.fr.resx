@@ -1514,6 +1514,39 @@
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>Présence hostile</value>
   </data>
+  <data name="Setting_ShowArenaSealing" xml:space="preserve">
+    <value>Fermeture de l'arène du boss</value>
+  </data>
+  <data name="Setting_ShowDutyTimeRemaining" xml:space="preserve">
+    <value>Temps restant dans une mission</value>
+  </data>
+  <data name="Setting_ShowChallengeLogComplete" xml:space="preserve">
+    <value>Rubriques du carnet d'objectifs achevées</value>
+  </data>
+  <data name="Setting_ShowChallengeLogProgress" xml:space="preserve">
+    <value>Progression et nouvelles rubriques du carnet d'objectifs</value>
+  </data>
+  <data name="Setting_ShowQuestComplete" xml:space="preserve">
+    <value>Quêtes accomplies</value>
+  </data>
+  <data name="Setting_ShowQuestProgress" xml:space="preserve">
+    <value>Quêtes acceptées, avancées et abandonnées</value>
+  </data>
+  <data name="Setting_ShowLevequestObjectives" xml:space="preserve">
+    <value>Objectifs des mandats</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries" xml:space="preserve">
+    <value>Commandes spéciales acceptées</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries_Help" xml:space="preserve">
+    <value>Un client des commandes spéciales accepte vos articles.</value>
+  </data>
+  <data name="Setting_ShowFishGuideEntries" xml:space="preserve">
+    <value>Nouvelles entrées de la nomenclature</value>
+  </data>
+  <data name="Setting_ShowBaitApplied" xml:space="preserve">
+    <value>Appâts accrochés à l'hameçon</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>Coffres pressentis sur l'île de Lunule</value>
   </data>
@@ -1985,10 +2018,10 @@ ID LogMessage - #588 ou #748,4578. Bloque ou autorise ce message du jeu par son 
     <value>Les lignes raccourcies ou reformulées par Tidy Chat commencent par [TidyChat].</value>
   </data>
   <data name="Setting_SilenceHiddenLines" xml:space="preserve">
-    <value>Les lignes masquées coupent aussi leur son et leur texte flottant</value>
+    <value>Les lignes masquées coupent aussi leur son et leur texte à l'écran</value>
   </data>
   <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
-    <value>Les sons d'arrivée ou de départ de l'équipe, le texte flottant du butin et les effets similaires ne se jouent plus pour les lignes masquées par Tidy Chat.</value>
+    <value>Tidy Chat bloque tout le message : le son, le texte flottant du butin et les avis à l'écran d'une ligne masquée disparaissent aussi.</value>
   </data>
   <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
     <value>Toutes les lignes du chat s'affichent en minuscules.</value>

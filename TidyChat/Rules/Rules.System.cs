@@ -338,6 +338,7 @@ public static partial class Rules
             Setting = c => c.ShowAetheryteTicket,
             NeedsWords = true,
             LogMessageIds = [4591],
+            When = m => GameItems.AetheryteTickets.Contains(m.Item),
             StringChecks = [ChatStrings.AetheryteTicketUsed],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

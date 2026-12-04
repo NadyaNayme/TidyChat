@@ -35,6 +35,8 @@ public static partial class Rules
         AddObtainRules(rules);
         rules.AddRange(GoldSaucerRules);
         rules.AddRange(ProgressRules);
+        rules.AddRange(ExtraNumbers);
+        rules.AddRange(NewOptions);
         return rules;
     }
 

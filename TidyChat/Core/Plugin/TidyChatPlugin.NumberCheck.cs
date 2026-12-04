@@ -1,60 +1,71 @@
 #if DEBUG
-using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Lumina.Text.ReadOnly;
 using System.IO;
 namespace TidyChat;
 
 public sealed partial class TidyChatPlugin
 {
-    private readonly SortedDictionary<string, int> _numberTotals = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, int> _numberDetails = new(StringComparer.Ordinal);
-    private readonly string _numberCheckFile = $"number-check-{DateTime.Now:yyyyMMdd-HHmmss}.log";
-    private int _numberLines;
+    private readonly ChatPipeline _numberChat = new() { ByNumber = true, RewriteInstanceMessage = static (message, _) => message };
+    private readonly Dictionary<string, int> _differences = new(StringComparer.Ordinal);
+    private readonly string _differencesFile = $"decisions-{DateTime.Now:yyyyMMdd-HHmmss}.log";
+    private int _comparedLines;
 
-    // the game removes a message from its queue only after printing it
-    private static unsafe uint? ExactMessageNumber(IHandleableChatMessage message)
+    private void HandleAndCompare(IHandleableChatMessage message, string rawText, string extractedText)
     {
-        var module = RaptureLogModule.Instance();
-        return module != null && module->LogMessageQueue.Count > 0 &&
-               message.OriginalMessage.Data.Span.SequenceEqual(module->TempParseMessage[0].AsSpan())
-            ? module->LogMessageQueue[0].LogMessageId
-            : null;
-    }
+        var game = ReadGameMessage(message);
+        var copy = new CopiedMessage(message);
+        _chat.HandleChat(message, rawText, extractedText);
 
-    private void CheckMessageNumber(IHandleableChatMessage message, string rawText, string extractedText)
-    {
+        var chatType = ChatPipeline.FromDalamud(message.LogKind);
+        // these change shared state when handled, so a second run would change what you see
+        if (chatType is ChatType.Action || game?.Id is 6998 or 6999 || LogMessageHelper.IsPlayerAuthoredChannel(chatType) ||
+            Better.IsQuestSayReminder(extractedText.ToLower(CultureInfo.CurrentCulture)))
+        {
+            return;
+        }
+
         try
         {
-            var chatType = ChatPipeline.FromDalamud(message.LogKind);
-            var exact = ExactMessageNumber(message);
-            var isPlayer = LogMessageHelper.IsPlayerAuthoredChannel(chatType);
-            var guess = isPlayer ? null : _chat._logSync.NumberFor(rawText, extractedText, string.Empty);
-            var fits = exact is { } id && LogMessageCatalog.GetChatTypeForId(id) == chatType &&
-                       (!LogMessageCatalog.HasTokens(id) ||
-                        LogMessageCatalog.Matches(id, extractedText.ToLower(CultureInfo.CurrentCulture)));
-            var result = (exact, guess) switch
+            _numberChat.Configuration = Configuration;
+            _numberChat._serverAnnouncementLoginGraceEnd = _chat._serverAnnouncementLoginGraceEnd;
+            _numberChat.HandleChat(copy, rawText, extractedText, game);
+            if (IsHidden(message) != IsHidden(copy))
             {
-                (null, null) => isPlayer ? "player line, no number" : "no number (plugin or direct print)",
-                (null, _) => "WRONG: only the guess found a number",
-                (_, _) when isPlayer => "WRONG: player line with a number",
-                (_, null) => fits ? "exact only, text fits" : "CHECK: exact only, text doesn't fit",
-                _ => exact == guess ? "same number" : fits ? "different, exact fits the text" : "CHECK: different, exact doesn't fit"
-            };
-            _numberTotals[result] = _numberTotals.GetValueOrDefault(result) + 1;
-            if (!isPlayer && (exact is null || exact != guess) && _numberDetails.Count < 1000)
-            {
-                var detail = $"{result} | {chatType} | exact #{exact} guess #{guess} | {extractedText.ReplaceLineEndings(" ")}";
-                _numberDetails[detail] = _numberDetails.GetValueOrDefault(detail) + 1;
+                var verdict = game is { } found ? NumberDecider.Decide(found, chatType, Configuration) : default;
+                var line = $"{(IsHidden(copy) ? "NOW HIDDEN" : "now shown ")} #{game?.Id} {chatType} by={game?.Source} item={game?.Item} " +
+                           $"new={verdict.Action}:{verdict.Rule} | {extractedText.ReplaceLineEndings(" ")}";
+                _differences[line] = _differences.GetValueOrDefault(line) + 1;
             }
-            if (++_numberLines % 25 == 0)
+            if (++_comparedLines % 25 == 0)
             {
-                File.WriteAllLines(Path.Combine(PluginInterface.ConfigDirectory.FullName, _numberCheckFile),
-                    [.. _numberTotals.Select(t => $"{t.Value,6}  {t.Key}"), "", .. _numberDetails.Select(d => $"{d.Value}x {d.Key}")]);
+                File.WriteAllLines(Path.Combine(PluginInterface.ConfigDirectory.FullName, _differencesFile),
+                    [$"{_comparedLines} lines compared, {_differences.Values.Sum()} differ", "", .. _differences.Take(1000).Select(d => $"{d.Value}x {d.Key}")]);
             }
         }
         catch (Exception ex)
         {
-            Log.Warning(ex, "Message number check failed");
+            Log.Warning(ex, "Decision comparison failed");
         }
+    }
+
+    // debug mode labels a line instead of hiding it
+    private static bool IsHidden(IHandleableChatMessage message) =>
+        message.IsHandled || message.Message.TextValue.Contains("[Blocked] ", StringComparison.Ordinal);
+
+    private sealed class CopiedMessage(IHandleableChatMessage source) : IHandleableChatMessage
+    {
+        public XivChatType LogKind { get; } = source.LogKind;
+        public XivChatRelationKind SourceKind { get; } = source.SourceKind;
+        public XivChatRelationKind TargetKind { get; } = source.TargetKind;
+        public ReadOnlySeString OriginalSender { get; } = source.OriginalSender;
+        public ReadOnlySeString OriginalMessage { get; } = source.OriginalMessage;
+        public bool SenderModified => false;
+        public bool MessageModified => false;
+        public SeString Sender { get; set; } = source.Sender;
+        public SeString Message { get; set; } = source.Message;
+        public int Timestamp { get; } = source.Timestamp;
+        public bool IsHandled { get; private set; }
+        public void PreventOriginal() => IsHandled = true;
     }
 }
 #endif

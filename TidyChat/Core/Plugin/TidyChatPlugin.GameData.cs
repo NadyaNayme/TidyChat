@@ -71,6 +71,8 @@ public sealed partial class TidyChatPlugin
         LoadFishingFlavorMessages(DataManager.GetExcelSheet<FishingSpot>(), DataManager.GetExcelSheet<FishParameter>());
         LogMessageCatalog.Load(DataManager, Log);
         ItemMarkerCatalog.Load(DataManager, Log);
+        GameItems.Load(DataManager.GetExcelSheet<LogMessage>(Dalamud.Game.ClientLanguage.English),
+            DataManager.GetExcelSheet<Item>(Dalamud.Game.ClientLanguage.English));
         ServerAnnouncementCatalog.Load(DataManager, Log);
         Rules.RebuildLogMessageIdLookup();
         if (validateRuleIds)
@@ -85,7 +87,7 @@ public sealed partial class TidyChatPlugin
         List<TomestoneInfo> tomestones = [];
         try
         {
-            Dictionary<uint, (uint RowId, string Name)> bestPerSlot = [];
+            Dictionary<uint, (uint RowId, string Name, uint ItemId)> bestPerSlot = [];
             foreach (var row in sheet)
             {
                 var slotId = row.Tomestones.RowId;
@@ -100,12 +102,12 @@ public sealed partial class TidyChatPlugin
                 }
                 if (!bestPerSlot.TryGetValue(slotId, out var existing) || row.RowId > existing.RowId)
                 {
-                    bestPerSlot[slotId] = (row.RowId, name);
+                    bestPerSlot[slotId] = (row.RowId, name, row.Item.RowId);
                 }
             }
-            foreach ((var rowId, var name) in bestPerSlot.Values)
+            foreach (var (rowId, name, itemId) in bestPerSlot.Values)
             {
-                tomestones.Add(new(rowId, name));
+                tomestones.Add(new(rowId, name, itemId));
             }
         }
         catch (Exception ex)
@@ -129,7 +131,7 @@ public sealed partial class TidyChatPlugin
                     continue;
                 }
 
-                currencies.Add(new(item.RowId, name));
+                currencies.Add(new(item.RowId, name, item.RowId));
             }
 
             currencies.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));

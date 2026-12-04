@@ -1560,6 +1560,39 @@
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>Feindliche Präsenz</value>
   </data>
+  <data name="Setting_ShowArenaSealing" xml:space="preserve">
+    <value>Versiegelung der Boss-Arena</value>
+  </data>
+  <data name="Setting_ShowDutyTimeRemaining" xml:space="preserve">
+    <value>Verbleibende Zeit in einem Inhalt</value>
+  </data>
+  <data name="Setting_ShowChallengeLogComplete" xml:space="preserve">
+    <value>Abgeschlossene Einträge der Aktuellen Agenda</value>
+  </data>
+  <data name="Setting_ShowChallengeLogProgress" xml:space="preserve">
+    <value>Fortschritt und neue Einträge der Aktuellen Agenda</value>
+  </data>
+  <data name="Setting_ShowQuestComplete" xml:space="preserve">
+    <value>Abgeschlossene Aufträge</value>
+  </data>
+  <data name="Setting_ShowQuestProgress" xml:space="preserve">
+    <value>Angenommene, fortgesetzte und abgebrochene Aufträge</value>
+  </data>
+  <data name="Setting_ShowLevequestObjectives" xml:space="preserve">
+    <value>Zielvorgaben von Freibriefen</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries" xml:space="preserve">
+    <value>Angenommene Wunschlieferungen</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries_Help" xml:space="preserve">
+    <value>Ein Kunde der Wunschlieferungen nimmt deine Ware entgegen.</value>
+  </data>
+  <data name="Setting_ShowFishGuideEntries" xml:space="preserve">
+    <value>Neue Einträge im Fischverzeichnis</value>
+  </data>
+  <data name="Setting_ShowBaitApplied" xml:space="preserve">
+    <value>Bereitgemachte Köder</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>Gespürte Schatztruhen in Kreszentia</value>
   </data>
@@ -2031,10 +2064,10 @@ LogMessage-ID - #588 oder #748,4578. Blockiert oder erlaubt diese Spielmeldung a
     <value>Von Tidy Chat gekürzte oder umgeschriebene Zeilen beginnen mit [TidyChat].</value>
   </data>
   <data name="Setting_SilenceHiddenLines" xml:space="preserve">
-    <value>Ausgeblendete Zeilen auch ohne Ton und Flugtext</value>
+    <value>Ausgeblendete Zeilen auch ohne Ton und Bildschirmtext</value>
   </data>
   <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
-    <value>Töne beim Betreten und Verlassen der Gruppe, Beute-Flugtext und ähnliche Effekte entfallen bei Zeilen, die Tidy Chat ausblendet.</value>
+    <value>Tidy Chat stoppt die ganze Nachricht. Ton, Beute-Flugtext und Bildschirmhinweise einer ausgeblendeten Zeile entfallen dann auch.</value>
   </data>
   <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
     <value>Alle Chatzeilen werden kleingeschrieben angezeigt.</value>

@@ -332,6 +332,7 @@ public static partial class Rules
             Setting = c => c.ShowCosmicContainers,
             NeedsWords = true,
             LogMessageIds = [10750],
+            When = m => m.Item == 48233,
             StringChecks = [ChatStrings.CosmicContainerObtain],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -416,6 +417,7 @@ public static partial class Rules
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowCosmicClassPointsAndDataset,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
+            When = m => m.Item is >= 51315 and <= 51325,
             StringChecks = [ChatStrings.CosmicToolMasteryPoints],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

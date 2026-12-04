@@ -82,6 +82,7 @@ public static partial class Rules
             Setting = FilterMasterAccessors.SubmarinePartRepaired,
             NeedsWords = true,
             LogMessageIds = [4168],
+            When = m => GameItems.SubmarineParts.Contains(m.Item),
             StringChecks = [ChatStrings.SubmarinePartRepaired],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -103,6 +104,7 @@ public static partial class Rules
             Setting = FilterMasterAccessors.SubmarineRetrievalLevelsIncreased,
             NeedsWords = true,
             LogMessageIds = [6092],
+            When = m => m.Values.Count > 1 && m.Values[1] == 1,
             StringChecks = [ChatStrings.SubmarineRetrievalLevelsIncreased],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

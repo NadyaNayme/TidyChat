@@ -17,6 +17,7 @@ public static partial class Rules
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowLootRoll,
             LogMessageIds = [1231],
+            When = m => !m.ByOther,
             StringChecks = [ChatStrings.LootRoll],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -27,6 +28,7 @@ public static partial class Rules
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowCastLot,
             LogMessageIds = [5180],
+            When = m => !m.ByOther,
             StringChecks = [ChatStrings.CastLot],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -41,6 +43,7 @@ public static partial class Rules
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowOthersLootRoll,
             LogMessageIds = [1231],
+            When = m => m.ByOther,
             RegexChecks = [ChatStrings.NotStartWithYou, ChatStrings.OthersRollNeedOrGreed],
             Pattern = PatternKind.RegexMatch
         },
@@ -50,6 +53,7 @@ public static partial class Rules
             Channel = ChatType.LootRoll,
             Setting = c => c.ShowOthersCastLot,
             LogMessageIds = [5180],
+            When = m => m.ByOther,
             RegexChecks = [ChatStrings.OthersCastLot],
             Pattern = PatternKind.RegexMatch
         },

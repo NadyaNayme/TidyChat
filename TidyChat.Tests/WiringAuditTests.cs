@@ -151,7 +151,7 @@ public class WiringAuditTests
                 case PatternKind.StringMatch when rule.StringChecks is not { Count: > 0 } && !hasMarker:
                     failures.Add($"{id}: StringMatch without StringChecks or marker constraint");
                     break;
-                case PatternKind.None when rule.LogMessageIds is not { Length: > 0 } && !hasMarker:
+                case PatternKind.None when rule.LogMessageIds is not { Length: > 0 } && rule.Numbers is null && !hasMarker:
                     failures.Add($"{id}: no pattern, no LogMessageIds, no marker constraint (cannot match)");
                     break;
             }

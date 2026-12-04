@@ -118,7 +118,7 @@ public static class ItemMarkerCatalog
         public const uint AlliedSeals = 27;
         public const uint CenturioSeals = 10307;
         public const uint Venture = 21072;
-        public const uint Nuts = 41784;
+        public const uint Nuts = 26533;
 
         public static readonly uint[] ElementalAll =
         [
@@ -137,4 +137,4 @@ public static class ItemMarkerCatalog
     }
 }
 
-public sealed record TomestoneInfo(uint RowId, string Name);
+public sealed record TomestoneInfo(uint RowId, string Name, uint ItemId = 0);

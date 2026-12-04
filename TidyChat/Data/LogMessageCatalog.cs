@@ -19,6 +19,7 @@ public static partial class LogMessageCatalog
     private static readonly Dictionary<uint, TemplateToken[]> TemplateTokensById = [];
     private static readonly Dictionary<uint, string> TemplateTextById = [];
     private static readonly Dictionary<uint, byte> LogKindById = [];
+    private static readonly HashSet<uint> OnScreenOnlyIds = [];
 
     private static readonly HashSet<uint> SoundMacroIds = [];
     private static Lumina.Excel.ExcelSheet<LogMessage>? s_sheet;
@@ -48,6 +49,7 @@ public static partial class LogMessageCatalog
         TemplateTokensById.Clear();
         TemplateTextById.Clear();
         LogKindById.Clear();
+        OnScreenOnlyIds.Clear();
         SoundMacroIds.Clear();
         s_sheet = null;
         IsLoaded = false;
@@ -82,6 +84,7 @@ public static partial class LogMessageCatalog
         TemplateTokensById.Clear();
         TemplateTextById.Clear();
         LogKindById.Clear();
+        OnScreenOnlyIds.Clear();
         SoundMacroIds.Clear();
         s_sheet = sheet;
         IsLoaded = false;
@@ -91,6 +94,10 @@ public static partial class LogMessageCatalog
             foreach (var row in sheet)
             {
                 LogKindById[row.RowId] = (byte)row.LogKind.RowId;
+                if ((row.DisplayFlags & 1) == 0)
+                {
+                    OnScreenOnlyIds.Add(row.RowId);
+                }
 
                 var template = row.Text;
                 if (ContainsSoundMacro(template.ToMacroString()))
@@ -158,6 +165,8 @@ public static partial class LogMessageCatalog
         macroString.Contains("<sound(", StringComparison.OrdinalIgnoreCase);
 
     public static bool PlaysSound(uint logMessageId) => SoundMacroIds.Contains(logMessageId);
+
+    public static bool PrintsToChat(uint logMessageId) => !OnScreenOnlyIds.Contains(logMessageId);
 
     public static bool HasTokens(uint logMessageId) => TemplateTokensById.ContainsKey(logMessageId);
 

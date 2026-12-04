@@ -35,6 +35,38 @@ public class CorpusReplayTests
         [2031] = "ShowObtainedQuestItems",
         [2374] = "ShowDungeonMechanicMessages",
         [2824] = "ShowDungeonMechanicMessages",
+        [2012] = "ShowArenaSealing",
+        [2013] = "ShowArenaSealing",
+        [2014] = "ShowArenaSealing",
+        [1532] = "ShowDutyTimeRemaining",
+        [7101] = "ShowDutyTimeRemaining",
+        [3780] = "ShowChallengeLogComplete",
+        [3781] = "ShowChallengeLogProgress",
+        [3782] = "ShowChallengeLogProgress",
+        [3783] = "ShowChallengeLogProgress",
+        [1602] = "ShowQuestComplete",
+        [1601] = "ShowQuestProgress",
+        [1603] = "ShowQuestProgress",
+        [1604] = "ShowQuestProgress",
+        [1358] = "ShowLevequestObjectives",
+        [1421] = "ShowLevequestObjectives",
+        [1521] = "ShowLevequestObjectives",
+        [1788] = "ShowCustomDeliveries",
+        [1793] = "ShowCustomDeliveries",
+        [1796] = "ShowCustomDeliveries",
+        [5392] = "ShowCustomDeliveries",
+        [5502] = "ShowCustomDeliveries",
+        [5509] = "ShowCustomDeliveries",
+        [5511] = "ShowCustomDeliveries",
+        [5524] = "ShowCustomDeliveries",
+        [5540] = "ShowCustomDeliveries",
+        [5547] = "ShowCustomDeliveries",
+        [5554] = "ShowCustomDeliveries",
+        [5587] = "ShowCustomDeliveries",
+        [5590] = "ShowCustomDeliveries",
+        [1114] = "ShowFishGuideEntries",
+        [3522] = "ShowBaitApplied",
+        [5558] = "ShowBaitApplied",
         [2825] = "ShowDungeonMechanicMessages"
     };
 
@@ -56,6 +88,9 @@ public class CorpusReplayTests
             RegexOptions.None, TimeSpan.FromSeconds(1)), false)
     ];
 
+    private static Lumina.Excel.ExcelSheet<LogMessage>? s_messages;
+    private static GameMessage? s_lastMessage;
+    private static Configuration s_config = new();
     private ClientLanguage _language;
     private Func<long> _clock = null!;
     private Action<string> _clipboard = null!;
@@ -84,6 +119,8 @@ public class CorpusReplayTests
         LogMessageCatalog.Load(gameData.GetExcelSheet<LogMessage>()!, log);
         TidyChatPlugin.LoadTribalCurrencies(gameData.GetExcelSheet<BeastTribe>()!);
         ItemMarkerCatalog.Load(gameData.GetExcelSheet<Item>()!, log);
+        GameItems.Load(gameData.GetExcelSheet<LogMessage>()!, gameData.GetExcelSheet<Item>()!);
+        s_messages = gameData.GetExcelSheet<LogMessage>();
         TidyChatPlugin.LoadTomestones(gameData.GetExcelSheet<TomestonesItem>()!);
         TidyChatPlugin.LoadFishingFlavorMessages(gameData.GetExcelSheet<FishingSpot>()!,
             gameData.GetExcelSheet<FishParameter>()!);
@@ -179,8 +216,9 @@ public class CorpusReplayTests
                 rows++;
                 checkedRows++;
                 string? diff = null;
-                var accepted = AcceptedChatChanges.Any(change =>
-                    change.Hidden == message.IsHandled && change.Text.IsMatch((string)row["text"]!));
+                var accepted = (s_lastMessage is { } game && IdsAddedToRules.ContainsKey(game.Id)) ||
+                    AcceptedChatChanges.Any(change =>
+                        change.Hidden == message.IsHandled && change.Text.IsMatch((string)row["text"]!));
                 if (message.IsHandled != (bool)row["hidden"]! && !accepted)
                 {
                     hiddenDiffs++;
@@ -214,6 +252,88 @@ public class CorpusReplayTests
         Assert.That(checkedRows, Is.GreaterThan(0));
         Assert.That(gated, Is.Empty,
             $"{gated.Count} v2 chat rows differ:\n{string.Join("\n", gated.Take(40))}");
+    }
+
+    [Test]
+    public void Items_and_players_decide_without_words()
+    {
+        var tomestone = TidyChatPlugin.Tomestones[0];
+        var config = new Configuration
+        {
+            HideObtainedVenture = true, HideObtainedAlliedSeals = true, HideObtainedNuts = true,
+            ShowLootRoll = true, ShowOthersLootRoll = false
+        };
+        config.HideTomestoneById[tomestone.RowId] = true;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(Decide(2164, [50, (int)tomestone.ItemId]), Is.EqualTo(VerdictAction.Block), "tomestone");
+            Assert.That(Decide(751, [21072, 2]), Is.EqualTo(VerdictAction.Block), "venture");
+            Assert.That(Decide(1232, [18812, 0]), Is.EqualTo(VerdictAction.Allow), "boss loot with allied seals hidden");
+            Assert.That(Decide(3599, [40, 41784, 0]), Is.EqualTo(VerdictAction.Allow), "scrips with Sack of Nuts hidden");
+            Assert.That(Decide(1231, [31450, 0, 29, 1], ChatType.LootRoll), Is.EqualTo(VerdictAction.Allow), "own roll");
+            Assert.That(Decide(1231, [31450, 0, 29, 1], ChatType.LootRoll, XivChatRelationKind.PartyMember),
+                Is.EqualTo(VerdictAction.Block), "party roll");
+        });
+
+        VerdictAction Decide(uint id, int[] values, ChatType channel = ChatType.LootNotice,
+            XivChatRelationKind source = XivChatRelationKind.LocalPlayer) =>
+            NumberDecider.Decide(new GameMessage(id, values, source, XivChatRelationKind.None), channel, config).Action;
+    }
+
+    [Test]
+    [Explicit]
+    public void Number_decisions_match_the_old_ones()
+    {
+        var totals = new Dictionary<string, int>(StringComparer.Ordinal);
+        var samples = new Dictionary<string, string>(StringComparer.Ordinal);
+        var lines = 0;
+        foreach (var seed in Enumerable.Range(0, int.Parse(Environment.GetEnvironmentVariable("TIDYCHAT_SEEDS") ?? "1", System.Globalization.CultureInfo.InvariantCulture)))
+        {
+            foreach (var path in CorpusFiles())
+            {
+                var old = new List<bool>();
+                ReplayChat(path, config => Shuffle(config, seed), (_, _, message) => old.Add(message.IsHandled));
+                var index = 0;
+                ReplayChat(path, config => { Shuffle(config, seed); s_config = config; }, (row, _, message) =>
+                {
+                    lines++;
+                    if (old[index++] == message.IsHandled)
+                    {
+                        return;
+                    }
+                    var text = (string)row["text"]!;
+                    var verdict = s_lastMessage is { } m ? NumberDecider.Decide(m, ChatPipeline.FromDalamud(message.LogKind), s_config) : default;
+
+                    var words = string.Join('/', Rules.AllRules.Where(rule => rule.Channel == ChatPipeline.FromDalamud(message.LogKind) &&
+                        RuleMatcher.MatchesText(rule, text.ToLowerInvariant(), out var ignored)).Select(rule => $"{rule.Name}={rule.Setting(s_config)}").Distinct().Take(5));
+                    var key = $"{(message.IsHandled ? "NOW HIDDEN" : "now shown ")} #{s_lastMessage?.Id} seed={Math.Min(seed, 1)} new={verdict.Action}:{verdict.Rule} old words [{words}]";
+                    totals[key] = totals.GetValueOrDefault(key) + 1;
+                    samples.TryAdd(key, text.ReplaceLineEndings(" "));
+                }, byNumber: true);
+            }
+        }
+        TestContext.Out.WriteLine($"DIFF {totals.Values.Sum()} of {lines} lines");
+        foreach (var (key, count) in totals.OrderBy(pair => pair.Key, StringComparer.Ordinal).ThenByDescending(pair => pair.Value))
+        {
+            TestContext.Out.WriteLine($"DIFF {count}x {key} :: {samples[key]}");
+        }
+    }
+
+    // seed 0 keeps the recorded settings, every other seed flips the show and hide options at random
+    private static void Shuffle(Configuration config, int seed)
+    {
+        config.EnableDebugMode = false;
+        if (seed == 0)
+        {
+            return;
+        }
+        var random = new Random(seed);
+        foreach (var option in typeof(Configuration).GetProperties().Where(p => p.PropertyType == typeof(bool) && p.CanWrite &&
+                     (p.Name.StartsWith("Show", StringComparison.Ordinal) || p.Name.StartsWith("Hide", StringComparison.Ordinal))))
+        {
+            option.SetValue(config, random.Next(2) == 0);
+        }
     }
 
     // saves every outcome: compare two runs to prove a refactor changed nothing
@@ -263,8 +383,9 @@ public class CorpusReplayTests
 
     private static void ReplayChat(string path, Action<Configuration>? tweak,
         Action<JsonObject, int, FakeChatMessage> onChat, Action<JsonObject, int, LogMessageVerdict>? onLogMessage = null,
-        Action<uint?, bool, string?>? onUnclaimed = null)
+        Action<uint?, bool, string?>? onUnclaimed = null, bool byNumber = false)
     {
+        var queue = new List<(uint Id, string? Text, int[] Values)>();
         long frameMs = 0;
         Clock.NowMs = () => frameMs;
         TreasureDungeonHelper.Reset();
@@ -282,7 +403,8 @@ public class CorpusReplayTests
                 plugin ??= new ChatPipeline
                 {
                     PartyNames = () => party,
-                    RewriteInstanceMessage = static (message, _) => message
+                    RewriteInstanceMessage = static (message, _) => message,
+                    ByNumber = byNumber
                 };
                 plugin._logSync.Expired = onUnclaimed;
                 var config = row["config"].Deserialize<Configuration>(CaptureJson)!;
@@ -317,6 +439,11 @@ public class CorpusReplayTests
                         row["p"]!.AsArray().Select(p => p is JsonValue v && v.TryGetValue<string>(out var s) ? s : null)), verdict);
                 }
                 onLogMessage?.Invoke(row, lineNumber, verdict);
+                if (!(bool)row["prevented"]! && PrintsToChat(id))
+                {
+                    queue.Add((id, lmText,
+                        [.. row["p"]!.AsArray().Select(p => p is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0)]));
+                }
                 continue;
             }
             if (kind != "chat")
@@ -337,10 +464,38 @@ public class CorpusReplayTests
             var extracted = (string?)row["extracted"] ?? text;
             plugin._serverAnnouncementLoginGraceEnd =
                 (bool?)row["loginWindow"] == true ? DateTime.MaxValue : DateTime.MinValue;
-            plugin.HandleChat(message, text, extracted);
+            s_lastMessage = NextMessage(queue, message, text);
+            plugin.HandleChat(message, text, extracted, s_lastMessage);
             onChat(row, lineNumber, message);
         }
     }
+
+    private static bool PrintsToChat(uint id) =>
+        (s_messages?.GetRowOrDefault(id)?.DisplayFlags ?? 1) % 2 == 1;
+
+    // the game prints its queue in order, so the first match is the message behind the line
+    private static GameMessage? NextMessage(List<(uint Id, string? Text, int[] Values)> queue, FakeChatMessage message, string text)
+    {
+        var channel = ChatPipeline.FromDalamud(message.LogKind);
+        if (LogMessageHelper.IsPlayerAuthoredChannel(channel))
+        {
+            return null;
+        }
+        var lower = text.ToLowerInvariant();
+        var index = queue.FindIndex(next => LogMessageCatalog.GetChatTypeForId(next.Id) == channel &&
+            (Letters(next.Text ?? string.Empty) == Letters(text) || LogMessageCatalog.Matches(next.Id, lower) ||
+             !LogMessageCatalog.HasTokens(next.Id) || LogMessageCatalog.IsRuntimeOnly(next.Id)));
+        if (index < 0)
+        {
+            return null;
+        }
+        var (id, _, values) = queue[index];
+        queue.RemoveRange(0, index + 1);
+        return new GameMessage(id, values, message.SourceKind, message.TargetKind);
+    }
+
+    private static string Letters(string text) =>
+        new([.. text.ToLowerInvariant().Where(c => char.IsLetterOrDigit(c) && c is < '\uE000' or > '\uF8FF')]);
 
     private static string[] CorpusFiles()
     {

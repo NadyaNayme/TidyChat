@@ -111,6 +111,16 @@ public class Configuration : IPluginConfiguration
 
     public bool ShowSRankHunt { get; set; } = true;
     public bool ShowSSRankHunt { get; set; } = true;
+    public bool ShowArenaSealing { get; set; } = true;
+    public bool ShowDutyTimeRemaining { get; set; } = true;
+    public bool ShowChallengeLogComplete { get; set; } = true;
+    public bool ShowChallengeLogProgress { get; set; } = false;
+    public bool ShowQuestComplete { get; set; } = true;
+    public bool ShowQuestProgress { get; set; } = false;
+    public bool ShowLevequestObjectives { get; set; } = true;
+    public bool ShowCustomDeliveries { get; set; } = true;
+    public bool ShowFishGuideEntries { get; set; } = false;
+    public bool ShowBaitApplied { get; set; } = false;
 
     public bool ShowCommendations { get; set; } = true;
     public bool ShowCompletedVenture { get; set; } = true;

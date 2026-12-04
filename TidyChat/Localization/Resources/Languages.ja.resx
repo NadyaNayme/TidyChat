@@ -1514,6 +1514,39 @@
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>敵の気配</value>
   </data>
+  <data name="Setting_ShowArenaSealing" xml:space="preserve">
+    <value>ボスエリアの封鎖</value>
+  </data>
+  <data name="Setting_ShowDutyTimeRemaining" xml:space="preserve">
+    <value>コンテンツの残り時間</value>
+  </data>
+  <data name="Setting_ShowChallengeLogComplete" xml:space="preserve">
+    <value>攻略手帳のコンプリート</value>
+  </data>
+  <data name="Setting_ShowChallengeLogProgress" xml:space="preserve">
+    <value>攻略手帳の進捗と新しい項目</value>
+  </data>
+  <data name="Setting_ShowQuestComplete" xml:space="preserve">
+    <value>クエストのコンプリート</value>
+  </data>
+  <data name="Setting_ShowQuestProgress" xml:space="preserve">
+    <value>クエストの受注・進行・破棄</value>
+  </data>
+  <data name="Setting_ShowLevequestObjectives" xml:space="preserve">
+    <value>リーヴの任務目的</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries" xml:space="preserve">
+    <value>お得意様への納品</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries_Help" xml:space="preserve">
+    <value>お得意様が納品を受け取ったときの行です。</value>
+  </data>
+  <data name="Setting_ShowFishGuideEntries" xml:space="preserve">
+    <value>魚類図鑑の新しい記録</value>
+  </data>
+  <data name="Setting_ShowBaitApplied" xml:space="preserve">
+    <value>釣り餌の装着</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>クレセントアイルの宝箱の気配</value>
   </data>
@@ -1985,10 +2018,10 @@ LogMessage ID - #588や#748,4578。そのゲームメッセージをIDでブロ�
     <value>Tidy Chatが短縮・書き換えた行の先頭に[TidyChat]が付きます。</value>
   </data>
   <data name="Setting_SilenceHiddenLines" xml:space="preserve">
-    <value>非表示の行の効果音とフライテキストも止める</value>
+    <value>非表示の行の効果音と画面表示も止める</value>
   </data>
   <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
-    <value>パーティ参加・離脱の効果音や戦利品のフライテキストなど、Tidy Chatが非表示にした行の演出が再生されなくなります。</value>
+    <value>メッセージ全体を止めるため、非表示の行の効果音、戦利品のフライテキスト、画面上の通知も表示されなくなります。</value>
   </data>
   <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
     <value>チャットの英字をすべて小文字で表示します。</value>
