@@ -239,7 +239,10 @@ internal sealed partial class ChatPipeline
         if (hidden &&
             PluginChatPassthroughHelper.ShouldAllow(chatType, message.SourceKind, message.TargetKind,
                 message.Sender.TextValue, normalizedText, Configuration.PlayerName, PartyNames(),
-                _logSync.PrintedByGame(rawTextValue, extractedTextValue, normalizedText)))
+                _logSync.PrintedByGame(rawTextValue, extractedTextValue, normalizedText) ||
+                // quest hints and lottery lines have no game message either, but their options must still hide them
+                rules.Any(rule => rule.LogMessageIds is not { Length: > 0 } && rule.Channel == chatType &&
+                                  rule.ShouldBlock(Configuration) && RuleMatcher.MatchesText(rule, normalizedText, out _))))
         {
             hidden = false;
             TrackMatchedRule(matchedRules, PluginChatPassthroughHelper.PassthroughRuleName);

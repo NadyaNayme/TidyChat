@@ -217,4 +217,22 @@ public class PluginChatPassthroughTests
             return message.IsHandled;
         }
     }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void Options_for_lines_without_a_game_message_still_hide_them(bool show)
+    {
+        const string line = "You have submitted a lottery entry for plot 12, ward 3, Mist.";
+        L10N.Language = ClientLanguage.English;
+        TidyChatPlugin.Log ??= CorpusReplayTests.NoopLog.Create();
+        LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [52] = " for ." }, logKind: (byte)ChatType.System);
+        var pipeline = new ChatPipeline
+        {
+            Configuration = new Configuration { ShowHousingLotteryMessage = show }, PartyNames = static () => []
+        };
+        var message = new FakeChatMessage { LogKind = XivChatType.SystemMessage, Message = new SeString(new TextPayload(line)) };
+        pipeline.HandleChat(message, line, line);
+
+        Assert.That(message.IsHandled, Is.EqualTo(!show));
+    }
 }

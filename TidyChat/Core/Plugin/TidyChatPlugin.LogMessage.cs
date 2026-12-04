@@ -108,6 +108,9 @@ public sealed partial class TidyChatPlugin
         string extractedTextValue;
         try { extractedTextValue = new ReadOnlySeString(message.Message.Encode()).ExtractText(); }
         catch { extractedTextValue = rawTextValue; }
+#if DEBUG
+        CheckMessageNumber(message, rawTextValue, extractedTextValue);
+#endif
         _chat.HandleChat(message, rawTextValue, extractedTextValue);
     }
 }
