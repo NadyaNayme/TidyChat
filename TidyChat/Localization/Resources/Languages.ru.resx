@@ -1195,6 +1195,12 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Setting_IncludeChatTag_Help" xml:space="preserve">
     <value>Lines Tidy Chat shortened or rewrote start with [TidyChat].</value>
   </data>
+  <data name="Setting_SilenceHiddenLines" xml:space="preserve">
+    <value>Hidden lines also stop their sound and flying text</value>
+  </data>
+  <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
+    <value>Party join and leave sounds, loot flying text and similar effects don't play for lines Tidy Chat hides.</value>
+  </data>
   <data name="Setting_EnableSmolMode" xml:space="preserve">
     <value>Tiny chat (all lowercase)</value>
   </data>
