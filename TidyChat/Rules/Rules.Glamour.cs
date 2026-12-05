@@ -24,6 +24,7 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserOutfit,
             LogMessageIds = [4529],
+            Numbers = [4529],
             StringChecks = [ChatStrings.GlamourOutfitStored],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true
@@ -41,6 +42,7 @@ public static partial class Rules
             Name = "ShowGlamourDresserOutfit",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserOutfit,
+            Numbers = [],
             StringChecks = [ChatStrings.GlamourOutfitInto],
             Pattern = PatternKind.StringMatch
         },
@@ -79,6 +81,7 @@ public static partial class Rules
             Name = "ShowGlamourDresserProjection",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourDresserProjection,
+            Numbers = [4380],
             StringChecks = [ChatStrings.GlamourDresserProjection],
             Pattern = PatternKind.StringMatch
         },
@@ -138,6 +141,7 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GlamourPlateProjected,
             LogMessageIds = [4364],
+            Numbers = [4364],
             StringChecks = [ChatStrings.GlamourPlateProjected],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

@@ -20,6 +20,14 @@ public sealed partial class TidyChatPlugin
         {
             values[i] = item.Parameters[i].Type is TextParameterType.Integer ? item.Parameters[i].IntValue : 0;
         }
-        return new GameMessage(item.LogMessageId, values, (XivChatRelationKind)item.SourceKind, (XivChatRelationKind)item.TargetKind);
+        return new GameMessage(item.LogMessageId, values, (XivChatRelationKind)item.SourceKind, (XivChatRelationKind)item.TargetKind,
+            $"{item.SourceObjStrId}{item.SourceNameString}", values.Length > 0 ? ReadText(item.Parameters[0]) : "");
     }
+
+    private static unsafe string ReadText(TextParameter parameter) => parameter.Type switch
+    {
+        TextParameterType.String => parameter.StringValue.ToString(),
+        TextParameterType.ReferencedUtf8String => parameter.ReferencedUtf8StringValue->Utf8String.ToString(),
+        _ => ""
+    };
 }

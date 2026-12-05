@@ -166,6 +166,7 @@ public static partial class Rules
             Name = "ShowPvpCombatMessages",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowPvpCombatMessages,
+            Numbers = [557, 558, 559, 560],
             RegexChecks = [ChatStrings.PvpCombatMessageRegex],
             Pattern = PatternKind.RegexMatch
         },

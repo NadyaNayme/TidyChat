@@ -41,6 +41,22 @@ internal static class EnemyCastLogHelper
         return EnemyCastLogAction.None;
     }
 
+    internal static EnemyCastLogAction Handle(GameMessage message, bool hideInstantUses)
+    {
+        if (!message.ByEnemy)
+        {
+            return EnemyCastLogAction.None;
+        }
+        if (message.Id == 501)
+        {
+            RememberReadies(message.Actor, message.Action);
+            return EnemyCastLogAction.RecordReadies;
+        }
+        return message.Id == 533 && (ShouldSuppressUses(message.Actor, message.Action) || hideInstantUses)
+            ? EnemyCastLogAction.SuppressUses
+            : EnemyCastLogAction.None;
+    }
+
     private static bool ShouldSuppressUses(string actor, string ability)
     {
         var actorKey = NormalizeActor(actor);

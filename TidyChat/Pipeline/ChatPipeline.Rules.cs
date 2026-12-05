@@ -21,11 +21,12 @@ internal sealed partial class ChatPipeline
         string.IsNullOrEmpty(ruleName) ? ["LogMessage"] : [ruleName];
 
     private void FinishChatHandling(IHandleableChatMessage message, ChatType chatType, string rawTextValue,
-        string extractedTextValue, string normalizedText, ref bool isHandled, List<string> rulesMatched)
+        string extractedTextValue, string normalizedText, ref bool isHandled, List<string> rulesMatched,
+        GameMessage? game = null)
     {
         if (!ChannelFilterOff(chatType))
         {
-            ApplyFilterOverrides(message, chatType, normalizedText, ref isHandled, rulesMatched);
+            ApplyFilterOverrides(message, chatType, normalizedText, ref isHandled, rulesMatched, game);
         }
         CheckChatHistory(message, chatType, ref isHandled, rulesMatched);
         var handledBeforeWhitelist = isHandled;
@@ -273,8 +274,27 @@ internal sealed partial class ChatPipeline
     }
 
     private void ApplyFilterOverrides(IHandleableChatMessage message, ChatType chatType, string normalizedText,
-        ref bool isHandled, List<string> rulesMatched)
+        ref bool isHandled, List<string> rulesMatched, GameMessage? game)
     {
+        if (ByNumber)
+        {
+            // custom emotes have no message behind them, only the name
+            var isMine = game is { } emote
+                ? emote.Source is XivChatRelationKind.LocalPlayer
+                : Configuration.PlayerName.Length > 0 &&
+                  string.Equals(message.Sender.TextValue, Configuration.PlayerName, StringComparison.Ordinal);
+            if (chatType is ChatType.StandardEmote or ChatType.CustomEmote && isMine)
+            {
+                isHandled = !Configuration.ShowSelfUsedEmotes;
+            }
+            if (chatType is ChatType.LootRoll && Configuration.ShowOnlyPartyMemberRolls &&
+                game?.Source is XivChatRelationKind.AllianceMember or XivChatRelationKind.OtherPlayer)
+            {
+                isHandled = true;
+            }
+            return;
+        }
+
         if (chatType is ChatType.System or ChatType.RetainerSale &&
             MarketBoardSaleHelper.ShouldBlockGilEntrusted(Configuration, normalizedText))
         {

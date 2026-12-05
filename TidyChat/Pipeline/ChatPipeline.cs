@@ -106,7 +106,7 @@ internal sealed partial class ChatPipeline
             normalizedText = NormalizeInput.ReplaceName(normalizedText, Configuration);
         }
 
-        TryRewriteMarketBoardSaleMessage(message, chatType, normalizedText);
+        TryRewriteMarketBoardSaleMessage(message, chatType, normalizedText, game);
 
         var logSync = ByNumber
             ? ByNumberResult(game, chatType)
@@ -164,14 +164,14 @@ internal sealed partial class ChatPipeline
                 {
                     return;
                 }
-                if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText))
+                if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText, game))
                 {
                     return;
                 }
             }
         }
         // lines that stay visible still get their shorter wording
-        else if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText))
+        else if (HandleBetterMessages(message, chatType, rawTextValue, extractedTextValue, normalizedText, game))
         {
             return;
         }
@@ -202,7 +202,7 @@ internal sealed partial class ChatPipeline
         }
 
         FinishChatHandling(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled,
-            rulesMatched);
+            rulesMatched, game);
     }
 
     private LogMessageChatSyncResult ByNumberResult(GameMessage? game, ChatType chatType)
@@ -225,6 +225,11 @@ internal sealed partial class ChatPipeline
             (Configuration.BetterSayReminder && chatType is ChatType.System && Better.IsQuestSayReminder(normalizedText)))
         {
             return false;
+        }
+
+        if (chatType is ChatType.StandardEmote && game is { } emote)
+        {
+            return emote.Source is not XivChatRelationKind.LocalPlayer && emote.Target is not XivChatRelationKind.LocalPlayer;
         }
 
         var step = NumberDecider.DecideByWords(chatType, normalizedText, Configuration, out var decidingRule);

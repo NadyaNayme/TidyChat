@@ -9,6 +9,7 @@ public static partial class Rules
             Name = "FilterEmoteChannel",
             Channel = ChatType.StandardEmote,
             Setting = c => c.FilterEmoteChannel,
+            Numbers = [],
             RegexChecks = [ChatStrings.ContainsPlayerName],
             Pattern = PatternKind.RegexMatch
         },

@@ -108,6 +108,14 @@ internal static class InternalStrings
         Fra = new("Vous avez obtenu {0}.")
     };
 
+    public static readonly LocalizedTidyStrings SoldForFormat = new()
+    {
+        Jpn = new("が{0}ギルで売れました。"),
+        Eng = new(" sold for {0} gil."),
+        Deu = new(" für {0} Gil verkauft."),
+        Fra = new(" vendu pour {0} gils.")
+    };
+
     public static string LastDuty { get; set; } = "";
     public static short CommendationsEarned { get; set; } = 0;
     public static short LastCommendations { get; set; } = 0;

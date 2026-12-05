@@ -122,6 +122,7 @@ public static partial class Rules
             Channel = ChatType.FreeCompanyAnnouncement,
             Setting = c => c.ShowFreeCompanyMessageBook,
             LogMessageIds = [3127],
+            Numbers = [3127],
             StringChecks = [ChatStrings.CompanyActionExpired],
             Pattern = PatternKind.StringMatch,
             PreferLogMessageCatalog = true

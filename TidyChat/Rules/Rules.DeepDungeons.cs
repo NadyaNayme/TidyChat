@@ -113,6 +113,7 @@ public static partial class Rules
             Name = "ShowTrapTriggered",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
+            Numbers = [],
             StringChecks = [ChatStrings.DeepDungeonLandmineTriggered],
             Pattern = PatternKind.StringMatch
         },
@@ -121,6 +122,7 @@ public static partial class Rules
             Name = "ShowTrapTriggered",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
+            Numbers = [],
             StringChecks = [ChatStrings.DeepDungeonTrapTriggered],
             Pattern = PatternKind.StringMatch
         },
@@ -129,6 +131,7 @@ public static partial class Rules
             Name = "ShowTrapTriggered",
             Channel = ChatType.System,
             Setting = c => c.ShowTrapTriggered,
+            Numbers = [],
             StringChecks = [ChatStrings.DeepDungeonDetonatorTriggered],
             Pattern = PatternKind.StringMatch
         },
