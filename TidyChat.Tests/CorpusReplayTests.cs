@@ -281,6 +281,22 @@ public class CorpusReplayTests
             NumberDecider.Decide(new GameMessage(id, values, source, XivChatRelationKind.None), channel, config).Action;
     }
 
+    [TestCase(64u, true, false)]
+    [TestCase(64u, false, true)]
+    [TestCase(1355u, true, true)]
+    public void Messages_without_an_option_show_only_when_they_appear_nowhere_else(uint id, bool option, bool hidden)
+    {
+        var pipeline = new ChatPipeline
+        {
+            ByNumber = true, Configuration = new Configuration { ShowChatOnlyMessages = option }, PartyNames = static () => []
+        };
+        var message = new FakeChatMessage { LogKind = XivChatType.SystemMessage, Message = new SeString(new TextPayload("Erin Foo is now the party leader.")) };
+        pipeline.HandleChat(message, message.Message.TextValue, message.Message.TextValue,
+            new GameMessage(id, [], XivChatRelationKind.OtherPlayer, XivChatRelationKind.None));
+
+        Assert.That(message.IsHandled, Is.EqualTo(hidden));
+    }
+
     [Test]
     [Explicit]
     public void Number_decisions_match_the_old_ones()

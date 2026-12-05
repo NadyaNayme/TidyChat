@@ -1547,6 +1547,12 @@
   <data name="Setting_ShowBaitApplied" xml:space="preserve">
     <value>Appâts accrochés à l'hameçon</value>
   </data>
+  <data name="Setting_ShowChatOnlyMessages" xml:space="preserve">
+    <value>Messages qui n'apparaissent nulle part ailleurs</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages_Help" xml:space="preserve">
+    <value>Avis rares que le jeu n'affiche que dans le chat, comme un changement de chef d'équipe, le coffre de compagnie ou la réponse à vos commandes.</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>Coffres pressentis sur l'île de Lunule</value>
   </data>

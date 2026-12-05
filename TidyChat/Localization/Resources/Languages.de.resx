@@ -1593,6 +1593,12 @@
   <data name="Setting_ShowBaitApplied" xml:space="preserve">
     <value>Bereitgemachte Köder</value>
   </data>
+  <data name="Setting_ShowChatOnlyMessages" xml:space="preserve">
+    <value>Meldungen, die sonst nirgends erscheinen</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages_Help" xml:space="preserve">
+    <value>Seltene Hinweise, die das Spiel nur im Chat ausgibt, etwa ein Wechsel der Gruppenleitung, Einträge der Gesellschaftstruhe und Antworten auf deine Befehle.</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>Gespürte Schatztruhen in Kreszentia</value>
   </data>

@@ -121,6 +121,7 @@ public class Configuration : IPluginConfiguration
     public bool ShowCustomDeliveries { get; set; } = true;
     public bool ShowFishGuideEntries { get; set; } = false;
     public bool ShowBaitApplied { get; set; } = false;
+    public bool ShowChatOnlyMessages { get; set; } = true;
 
     public bool ShowCommendations { get; set; } = true;
     public bool ShowCompletedVenture { get; set; } = true;

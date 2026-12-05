@@ -1933,6 +1933,12 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Setting_ShowBaitApplied" xml:space="preserve">
     <value>Bait applied to your line</value>
   </data>
+  <data name="Setting_ShowChatOnlyMessages" xml:space="preserve">
+    <value>Messages that appear nowhere else</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages_Help" xml:space="preserve">
+    <value>Rare notices the game only prints in chat, such as party leader changes, company chest entries and replies to your commands.</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>Occult Crescent Treasuresight coffer counts</value>
   </data>

@@ -68,6 +68,7 @@ internal static partial class SettingsPages
                 ]),
             new("Other",
                 [
+                    new(nameof(Configuration.ShowChatOnlyMessages)),
                     new(nameof(Configuration.ShowConfigChangeMessages))
                 ])
         ]),

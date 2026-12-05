@@ -238,9 +238,15 @@ internal sealed partial class ChatPipeline
             LadderResult.ShowOn => false,
             // no number means a plugin or a quest script printed it
             _ => (game is not null || chatType is ChatType.StandardEmote or ChatType.CustomEmote) &&
-                 RuleLadder.HiddenByDefault(chatType)
+                 RuleLadder.HiddenByDefault(chatType) && !ShowsNowhereElse(game, chatType)
         };
     }
+
+    // 1425 repeats with every levequest step
+    private bool ShowsNowhereElse(GameMessage? game, ChatType chatType) =>
+        Configuration.ShowChatOnlyMessages && game is { Id: not 1425 } message &&
+        chatType is ChatType.System or ChatType.Progress or ChatType.GlamourNotifications &&
+        LogMessageCatalog.PrintsOnlyToChat(message.Id);
 
     private const ushort Clear7 = ~(~0 << 7);
 

@@ -1547,6 +1547,12 @@
   <data name="Setting_ShowBaitApplied" xml:space="preserve">
     <value>釣り餌の装着</value>
   </data>
+  <data name="Setting_ShowChatOnlyMessages" xml:space="preserve">
+    <value>他に表示されないメッセージ</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages_Help" xml:space="preserve">
+    <value>パーティリーダーの変更、カンパニーチェストの記録、コマンドへの応答など、チャットにしか出ないまれな通知です。</value>
+  </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>クレセントアイルの宝箱の気配</value>
   </data>
