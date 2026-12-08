@@ -29,19 +29,6 @@ public class RuleLadderTests
         Assert.That(ladder.Resolve(), Is.EqualTo((LadderResult.HideOn, HideRules[0].Name, "first")));
     }
 
-    [Test]
-    public void Forced_show_reads_a_loot_roll_line_as_the_roll_id_when_there_is_no_id()
-    {
-        L10N.Language = ClientLanguage.English;
-        var config = new Configuration { ShowOthersLootRoll = true };
-        const string text = "tiziana rolls need on the arcadion orchestrion roll. 42";
-
-        Assert.That(RuleLadder.ForcedShow(config, ChatType.LootRoll, null, text)?.Rule, Is.EqualTo("ShowOthersLootRoll"));
-        Assert.That(RuleLadder.ForcedShow(config, ChatType.LootRoll, 1231, text)?.Rule, Is.EqualTo("ShowOthersLootRoll"));
-        Assert.That(RuleLadder.ForcedShow(config, ChatType.LootRoll, 5180, text), Is.Null);
-        Assert.That(RuleLadder.ForcedShow(config, ChatType.System, null, text), Is.Null);
-    }
-
     [TestCase(ChatType.System, true)]
     [TestCase(ChatType.Crafting, true)]
     [TestCase(ChatType.LootNotice, false)]

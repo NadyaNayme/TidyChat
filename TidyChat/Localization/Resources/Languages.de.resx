@@ -1203,9 +1203,6 @@
   <data name="Setting_ShowActiveHelpEntry" xml:space="preserve">
     <value>Neue Tutorial-Hilfstexte</value>
   </data>
-  <data name="Setting_ShowConfigChangeMessages" xml:space="preserve">
-    <value>Bestätigungen geänderter Einstellungen</value>
-  </data>
   <data name="Setting_ShowGainExperience" xml:space="preserve">
     <value>Erhaltene Routine</value>
   </data>
@@ -1346,9 +1343,6 @@
   </data>
   <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
     <value>Beginn und Ende des Sammelns</value>
-  </data>
-  <data name="Setting_ShowLocationAffects" xml:space="preserve">
-    <value>Sammelstellen-Effekte auf die Sammelrate</value>
   </data>
   <data name="Setting_ShowGatheringYield" xml:space="preserve">
     <value>Sammelstellen-Effekte auf den Ertrag</value>

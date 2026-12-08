@@ -41,9 +41,6 @@ internal static class LogMessageTokenExtractor
     private static readonly Regex SeIconRegex = new(@"[-]", Options, RegexTimeout);
     private static readonly Regex WordRegex = new(@"[\p{L}\p{N}]+", Options, RegexTimeout);
 
-    public static string[] Extract(string templateText) =>
-        [.. ExtractTokens(templateText).Select(token => token.Text)];
-
     public static TemplateToken[] ExtractTokens(string templateText)
     {
         if (string.IsNullOrWhiteSpace(templateText))

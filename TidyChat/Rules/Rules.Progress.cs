@@ -10,9 +10,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowCompletionTime,
             LogMessageIds = [4679],
-            StringChecks = [ChatStrings.CompletionTime],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -20,9 +17,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainExperience,
             LogMessageIds = [588, 589, 4466, 7300, 10953],
-            StringChecks = [ChatStrings.GainExperience],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -30,9 +24,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainMettle,
             LogMessageIds = [9635],
-            StringChecks = [ChatStrings.GainMettle],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -40,19 +31,6 @@ public static partial class Rules
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowGainExperience,
             LogMessageIds = [549],
-            StringChecks = [ChatStrings.GainExperience],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
-        },
-        new()
-        {
-            Name = "ShowGainExperience",
-            Channel = ChatType.BattleSystem,
-            Setting = c => c.ShowGainExperience,
-            LogMessageIds = [549],
-            StringChecks = [ChatStrings.ExpChainBonus],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = false
         },
         new()
         {
@@ -60,9 +38,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainPvpExp,
             LogMessageIds = [659],
-            StringChecks = [ChatStrings.GainPvpExp],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -70,9 +45,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainPvpRank,
             LogMessageIds = [660],
-            StringChecks = [ChatStrings.GainPvpRank],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -80,9 +52,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainSeriesExp,
             LogMessageIds = [7556],
-            StringChecks = [ChatStrings.GainSeriesExp],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -90,9 +59,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowGainSeriesExp,
             LogMessageIds = [7557],
-            StringChecks = [ChatStrings.GainSeriesLevel],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -100,9 +66,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11308],
-            StringChecks = [ChatStrings.WorqorTriumphReduced],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -110,9 +73,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11311],
-            StringChecks = [ChatStrings.WorqorLimitGauge],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -120,9 +80,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11312],
-            StringChecks = [ChatStrings.WorqorAuroras],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -130,9 +87,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11313],
-            StringChecks = [ChatStrings.WorqorHighRankTriumphs],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -140,9 +94,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
             LogMessageIds = [11368],
-            StringChecks = [ChatStrings.WorqorSnowStopped],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -158,17 +109,6 @@ public static partial class Rules
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowPvpCombatMessages,
             LogMessageIds = [557, 558, 559, 560],
-            Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true
-        },
-        new()
-        {
-            Name = "ShowPvpCombatMessages",
-            Channel = ChatType.BattleSystem,
-            Setting = c => c.ShowPvpCombatMessages,
-            Numbers = [557, 558, 559, 560],
-            RegexChecks = [ChatStrings.PvpCombatMessageRegex],
-            Pattern = PatternKind.RegexMatch
         },
         new()
         {
@@ -177,9 +117,6 @@ public static partial class Rules
             Setting = c => c.ShowEarnAchievement,
             LogMessageIds = [952],
             When = m => !m.ByOther,
-            StringChecks = [ChatStrings.PlayerEarnAchievement],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -188,9 +125,6 @@ public static partial class Rules
             Setting = c => c.ShowOtherEarnedAchievement,
             LogMessageIds = [952],
             When = m => m.ByOther,
-            StringChecks = [ChatStrings.OtherEarnAchievement],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -198,9 +132,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowLevelUps,
             LogMessageIds = [590],
-            StringChecks = [ChatStrings.LevelUp],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -208,9 +139,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowLevelUps,
             LogMessageIds = [591],
-            StringChecks = [ChatStrings.ClassLevelUp],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -218,9 +146,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowAbilityUnlock,
             LogMessageIds = [552],
-            StringChecks = [ChatStrings.AbilityUnlock],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -228,9 +153,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowOtherLevelUps,
             LogMessageIds = [3921, 9454],
-            StringChecks = [ChatStrings.OtherLevelUp],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -238,9 +160,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowDesynthesisLevel,
             LogMessageIds = [4325],
-            StringChecks = [ChatStrings.DesynthesisLevel],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
     private static readonly LocalizedFilterRule[] ProgressAwardRules =
@@ -251,9 +170,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowFirstClearAward,
             LogMessageIds = [4225],
-            StringChecks = [ChatStrings.FirstClearBonus],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -261,9 +177,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowSecondChanceAward,
             LogMessageIds = [7975],
-            StringChecks = [ChatStrings.SecondChanceAward],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 

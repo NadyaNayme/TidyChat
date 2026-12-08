@@ -68,8 +68,7 @@ internal static partial class SettingsPages
                 ]),
             new("Other",
                 [
-                    new(nameof(Configuration.ShowChatOnlyMessages)),
-                    new(nameof(Configuration.ShowConfigChangeMessages))
+                    new(nameof(Configuration.ShowChatOnlyMessages))
                 ])
         ]),
         new("Channels", "Progress", [nameof(Configuration.FilterProgressSpam)],
@@ -168,7 +167,6 @@ internal static partial class SettingsPages
                 [
                     new(nameof(Configuration.ShowGatheringSenses)),
                     new(nameof(Configuration.ShowGatheringStartEnd)),
-                    new(nameof(Configuration.ShowLocationAffects)),
                     new(nameof(Configuration.ShowGatheringYield)),
                     new(nameof(Configuration.ShowGatheringAttempts)),
                     new(nameof(Configuration.ShowGatherersBoon)),

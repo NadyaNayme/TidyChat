@@ -17,9 +17,6 @@ public static partial class Rules
             Channel = ChatType.FreeCompanyLoginLogout,
             Setting = c => c.ShowUserLogouts,
             LogMessageIds = [3086],
-            StringChecks = [ChatStrings.UserLoggedOut],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -27,9 +24,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPartyMemberOffline,
             LogMessageIds = [84],
-            StringChecks = [ChatStrings.UserLogout],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -44,9 +38,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubaquaticVoyageEmbarked,
             LogMessageIds = [6057],
-            StringChecks = [ChatStrings.SubaquaticVoyageEmbarked],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -54,9 +45,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubaquaticVoyageFinalized,
             LogMessageIds = [6059],
-            StringChecks = [ChatStrings.SubaquaticVoyageFinalized],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -64,9 +52,6 @@ public static partial class Rules
             Channel = ChatType.FreeCompanyAnnouncement,
             Setting = FilterMasterAccessors.SubaquaticVoyageOtherFinalized,
             LogMessageIds = [6060],
-            StringChecks = [ChatStrings.SubaquaticVoyageFinalized],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -80,12 +65,8 @@ public static partial class Rules
             Name = "ShowSubmarinePartRepaired",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarinePartRepaired,
-            NeedsWords = true,
             LogMessageIds = [4168],
             When = m => GameItems.SubmarineParts.Contains(m.Item),
-            StringChecks = [ChatStrings.SubmarinePartRepaired],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -93,21 +74,14 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarineAttainsRank,
             LogMessageIds = [6062],
-            StringChecks = [ChatStrings.SubmarineAttainsRank],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
             Name = "ShowSubmarineRetrievalLevelsIncreased",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarineRetrievalLevelsIncreased,
-            NeedsWords = true,
             LogMessageIds = [6092],
             When = m => m.Values.Count > 1 && m.Values[1] == 1,
-            StringChecks = [ChatStrings.SubmarineRetrievalLevelsIncreased],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -122,10 +96,6 @@ public static partial class Rules
             Channel = ChatType.FreeCompanyAnnouncement,
             Setting = c => c.ShowFreeCompanyMessageBook,
             LogMessageIds = [3127],
-            Numbers = [3127],
-            StringChecks = [ChatStrings.CompanyActionExpired],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {

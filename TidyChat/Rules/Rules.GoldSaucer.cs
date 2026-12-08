@@ -10,9 +10,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowMgpSpending,
             LogMessageIds = [4735],
-            StringChecks = [ChatStrings.JumboCactpotTicketPurchase],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -21,9 +18,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedMGP,
             Kind = RuleKind.Hide,
             LogMessageIds = [4765],
-            StringChecks = [ChatStrings.ObtainedMgpMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -32,9 +26,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedMGP,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainedMgpMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Mgp
         },
         new()
@@ -43,9 +34,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4784, 4789],
-            StringChecks = [ChatStrings.GoldSaucerTakeUpTool],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -53,9 +41,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4785, 4790],
-            StringChecks = [ChatStrings.GoldSaucerSenseNothing],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -63,9 +48,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4786, 4791],
-            StringChecks = [ChatStrings.GoldSaucerSenseClose],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -73,9 +55,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4787, 4792],
-            StringChecks = [ChatStrings.GoldSaucerSenseVeryClose],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -83,9 +62,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowGoldSaucerSwingMinigames,
             LogMessageIds = [4788, 4793],
-            StringChecks = [ChatStrings.GoldSaucerRightOnTop],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -93,9 +69,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowTripleTriadAllowed,
             LogMessageIds = [4763],
-            StringChecks = [ChatStrings.TripleTriadAllowed],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -103,9 +76,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowTripleTriadNotAllowed,
             LogMessageIds = [4764],
-            StringChecks = [ChatStrings.TripleTriadNotAllowed],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 }

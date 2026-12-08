@@ -2,8 +2,16 @@ using Lumina.Excel.Sheets;
 using System.Text.RegularExpressions;
 namespace TidyChat.Data;
 
+public sealed record TomestoneInfo(uint RowId, string Name, uint ItemId = 0);
+
 internal static partial class GameItems
 {
+    public const uint WolfMarks = 25;
+    public const uint AlliedSeals = 27;
+    public const uint CenturioSeals = 10307;
+    public const uint Venture = 21072;
+    public const uint Nuts = 26533;
+
     private static Dictionary<uint, int> s_itemPosition = [];
 
     public static IReadOnlySet<uint> AetheryteTickets { get; private set; } = new HashSet<uint>();

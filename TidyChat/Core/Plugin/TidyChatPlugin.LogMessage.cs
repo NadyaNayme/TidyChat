@@ -1,3 +1,4 @@
+using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Text.ReadOnly;
 using System.Threading;
 namespace TidyChat;
@@ -16,57 +17,48 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private void OnLogMessageInner(ILogMessage message)
+    private unsafe void OnLogMessageInner(ILogMessage message)
     {
-        if (message.IsHandled)
+        if (message.IsHandled || LogMessageCatalog.GetChatTypeForId(message.LogMessageId) is not { } chatType)
         {
             return;
         }
 
-        var text = LogMessageHelper.TryExtractText(message, out var extracted) ? extracted : null;
-        var verdict = LogMessageDecider.Decide(message.LogMessageId, message.ParameterCount, text, Configuration);
         var id = message.LogMessageId;
-        if (_chat.SilencesAtSource(id, message.ParameterCount, text, verdict))
+        var item = (LogMessageQueueItem*)message.Address;
+        if (item == null || item->LogMessageId != id)
+        {
+            Log.Warning($"LogMessage {id} is not at its queue item; check the queue item layout");
+            return;
+        }
+
+        var game = FromQueue(ref *item);
+
+        var verdict = NumberDecider.Decide(game, chatType, Configuration);
+        if (_chat.SilencesAtSource(game, chatType, verdict))
         {
             message.PreventOriginal();
             Interlocked.Increment(ref _chat._sessionBlockedMessages);
         }
-        else
-        {
-            _chat.RememberLogMessageVerdict(id, text ?? LogMessageHelper.StringParameterText(
-                Enumerable.Range(0, message.ParameterCount).Select(i =>
-                    message.TryGetStringParameter(i, out var value) ? value.ExtractText() : null)), verdict);
-        }
 
         switch (verdict)
         {
-            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
+            case { Source: VerdictSource.CustomFilterId, Action: VerdictAction.Block }:
                 EmitBlockedXllog($"[LogMessage] BLOCKED by custom filter \"{verdict.Rule}\" (ID: {id})");
                 break;
-            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
+            case { Source: VerdictSource.CustomFilterId }:
                 EmitDebugXllog($"[LogMessage] ALLOWED by custom filter \"{verdict.Rule}\" (ID: {id})");
                 break;
-            case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
-                if (verdict.Source is VerdictSource.HiddenTribalCurrency)
-                {
-                    EmitBlockedXllog($"[LogMessage] BLOCKED by allied society currency hide (ID: {id})");
-                }
-                break;
             case { Action: VerdictAction.Block }:
-                EmitBlockedXllog(FormatLogMessageDecision("BLOCKED", verdict.Rule, id, verdict.Detail));
-                if (verdict.Source is VerdictSource.Rule && !string.IsNullOrEmpty(text))
-                {
-                    PrintBetterNoviceNetworkMessage(id);
-                }
+                EmitBlockedXllog($"[LogMessage] BLOCKED by {verdict.Rule} (ID: {id})");
+                PrintBetterNoviceNetworkMessage(id);
                 break;
             case { Action: VerdictAction.Allow }:
-                EmitDebugXllog(FormatLogMessageDecision("ALLOWED", verdict.Rule, id, verdict.Detail));
+                EmitDebugXllog($"[LogMessage] ALLOWED by {verdict.Rule} (ID: {id})");
                 break;
-            case { Source: VerdictSource.NoRules } when Configuration.EnableDebugMode &&
-                                                       _loggedUnmatchedLogMessageIds.Add(id):
-                Log.Debug(text is null
-                    ? $"[LogMessage] Unmatched ID: {id} | Params: {message.ParameterCount}"
-                    : $"[LogMessage] Unmatched ID: {id} | Params: {message.ParameterCount} | Text: {text}");
+            case { Source: VerdictSource.None } when Configuration.EnableDebugMode &&
+                                                    _loggedUnmatchedLogMessageIds.Add(id):
+                Log.Debug($"[LogMessage] Unmatched ID: {id} | Params: {message.ParameterCount}");
                 break;
         }
     }
@@ -88,15 +80,6 @@ public sealed partial class TidyChatPlugin
         }
     }
 
-    private static string FormatLogMessageDecision(string verb, string? ruleName, uint logMessageId,
-        string? matchDetail)
-    {
-        var line = $"[LogMessage] {verb} by {ruleName} (ID: {logMessageId})";
-        return string.IsNullOrEmpty(matchDetail) ? line : $"{line} | {matchDetail}";
-    }
-
-    public static void ClearPendingLogMessageAllows() => Instance?._chat._logSync.Clear();
-
     private void OnChat(IHandleableChatMessage message)
     {
         if (message.IsHandled)
@@ -108,10 +91,6 @@ public sealed partial class TidyChatPlugin
         string extractedTextValue;
         try { extractedTextValue = new ReadOnlySeString(message.Message.Encode()).ExtractText(); }
         catch { extractedTextValue = rawTextValue; }
-#if DEBUG
-        HandleAndCompare(message, rawTextValue, extractedTextValue);
-#else
-        _chat.HandleChat(message, rawTextValue, extractedTextValue);
-#endif
+        _chat.HandleChat(message, rawTextValue, extractedTextValue, ReadGameMessage(message));
     }
 }

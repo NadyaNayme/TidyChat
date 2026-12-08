@@ -54,15 +54,6 @@ public class TreasureDungeonTests
         Assert.That(chamber, Is.EqualTo("3rd"));
     }
 
-    [TestCase("1st", 1)]
-    [TestCase("4th", 4)]
-    [TestCase("3", 3)]
-    public void TryParseChamber_accepts_ordinals_and_digits(string input, int expected)
-    {
-        Assert.That(TreasureDungeonHelper.TryParseChamber(input, out var floor), Is.True);
-        Assert.That(floor, Is.EqualTo(expected));
-    }
-
     [TestCase(1, "1st")]
     [TestCase(3, "3rd")]
     [TestCase(6, "6th")]

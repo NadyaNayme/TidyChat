@@ -8,13 +8,9 @@ public static partial class Rules
     {
         _rules = CreateRules();
         AllRules = [.. _rules];
-        LogMessageIdToRules = BuildLogMessageIdLookup();
     }
 
     public static LocalizedFilterRule[] AllRules { get; }
-
-    public static IReadOnlyDictionary<uint, IReadOnlyList<LocalizedFilterRule>> LogMessageIdToRules { get; private set; } =
-        new Dictionary<uint, IReadOnlyList<LocalizedFilterRule>>();
 
     private static List<LocalizedFilterRule> CreateRules()
     {
@@ -38,35 +34,6 @@ public static partial class Rules
         rules.AddRange(ExtraNumbers);
         rules.AddRange(NewOptions);
         return rules;
-    }
-
-    public static void RebuildLogMessageIdLookup() => LogMessageIdToRules = BuildLogMessageIdLookup();
-
-    private static IReadOnlyDictionary<uint, IReadOnlyList<LocalizedFilterRule>> BuildLogMessageIdLookup()
-    {
-        var mutable = new Dictionary<uint, List<LocalizedFilterRule>>();
-        foreach (var rule in _rules)
-        {
-            if (rule.LogMessageIds is null)
-            {
-                continue;
-            }
-            foreach (var id in rule.LogMessageIds)
-            {
-                if (!mutable.TryGetValue(id, out var list))
-                {
-                    list = [];
-                    mutable[id] = list;
-                }
-                list.Add(rule);
-            }
-        }
-        var result = new Dictionary<uint, IReadOnlyList<LocalizedFilterRule>>(mutable.Count);
-        foreach (var kvp in mutable)
-        {
-            result[kvp.Key] = kvp.Value;
-        }
-        return result;
     }
 
     public static IEnumerable<uint> EnumerateReferencedLogMessageIds()

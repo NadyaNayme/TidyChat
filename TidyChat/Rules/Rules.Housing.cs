@@ -10,9 +10,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowSanctuaryMessage,
             LogMessageIds = [732, 733],
-            StringChecks = [ChatStrings.SanctuaryMessage],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -20,8 +17,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowHousingWardMessage,
             LogMessageIds = [3379],
-            RegexChecks = [ChatStrings.HousingWardEntryRegex],
-            Pattern = PatternKind.RegexMatch
         },
         new()
         {

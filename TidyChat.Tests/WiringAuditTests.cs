@@ -151,7 +151,7 @@ public class WiringAuditTests
                 case PatternKind.StringMatch when rule.StringChecks is not { Count: > 0 } && !hasMarker:
                     failures.Add($"{id}: StringMatch without StringChecks or marker constraint");
                     break;
-                case PatternKind.None when rule.LogMessageIds is not { Length: > 0 } && rule.Numbers is null && !hasMarker:
+                case PatternKind.None when rule.LogMessageIds is not { Length: > 0 } && !hasMarker:
                     failures.Add($"{id}: no pattern, no LogMessageIds, no marker constraint (cannot match)");
                     break;
             }
@@ -166,9 +166,9 @@ public class WiringAuditTests
                 failures.Add($"{id}: StringChecks declared but Pattern is {rule.Pattern} (checks are dead)");
             }
 
-            if (hasMarker && !rule.PreferLogMessageCatalog)
+            if ((rule.LogMessageIds is { Length: > 0 } || hasMarker) && rule.Pattern is not PatternKind.None)
             {
-                failures.Add($"{id}: obtain-marker constraint without PreferLogMessageCatalog (marker is ignored)");
+                failures.Add($"{id}: words on a rule that the message number decides (they are never read)");
             }
         }
 

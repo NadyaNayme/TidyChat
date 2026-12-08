@@ -36,20 +36,6 @@ internal static class TreasureDungeonHelper
         return true;
     }
 
-    internal static bool TryParseChamber(string chamber, out int floor)
-    {
-        floor = 0;
-        if (string.IsNullOrWhiteSpace(chamber))
-        {
-            return false;
-        }
-
-        var digits = new string([.. chamber.TakeWhile(char.IsDigit)]);
-        return digits.Length > 0 &&
-               int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out floor) &&
-               floor is >= 1 and <= 6;
-    }
-
     internal static string FormatChamber(int floor) =>
         L10N.Language switch
         {

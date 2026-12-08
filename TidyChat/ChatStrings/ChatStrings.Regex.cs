@@ -9,107 +9,12 @@ public static partial class ChatStrings
 
     private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
 
-    public static readonly LocalizedRegex ObtainedVenture = new()
-    {
-        Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(@"^you obtain (?:a venture|(?:\d{1,3},)?\d{1,3} ventures)\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous obtenez (?:une venture|\d{1,6} ventures)\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedWolfMarks = new()
-    {
-        Jpn = new(@"(\d{1,3},)?\d{1,3} 対人戦績", RegexOptions, RegexTimeout),
-        Eng = new(@"^you (obtain|obtains) (\d{1,3},)?\d{1,3} wolf marks\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"(\d{1,3},)?\d{1,3} wolfsmarken erhalten\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^(vous|you) (a|avez) reçu \d{1,6} marque de loup\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedAlliedSeals = new()
-    {
-        Jpn = new(@"^同盟記章を(\d{1,3},)?\d{1,3}個手に入れた。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you (obtain|obtains) (\d{1,3},)?\d{1,3} Allied Seals\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"(\d{1,3},)?\d{1,3} jagdabzeichen erhalten\.", RegexOptions, RegexTimeout),
-        Fra = new(@"^(vous|you) obtenez \d{1,6} insignes alliés\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedCenturioSeals = new()
-    {
-        Jpn = new(@"^セントリオ記章を(\d{1,3},)?\d{1,3}個手に入れた。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you (obtain|obtains) (\d{1,3},)?\d{1,3} Centurio Seals\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"(\d{1,3},)?\d{1,3} centurio-abzeichen erhalten\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^(vous|you) obtenez \d{1,6} insignes centurio\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedNuts = new()
-    {
-        Jpn = new(@"^モブハントの戦利品を(\d{1,3},)?\d{1,3}個手に入れた。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you (obtain|obtains) (\d{1,3},)?\d{1,3} sacks of Nuts\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"(\d{1,3},)?\d{1,3} kupo-trophaë\.", RegexOptions, RegexTimeout),
-        Fra = new(@"^(vous|you) obtenez \d{1,6} insignes de chasse\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedSeals = new()
-    {
-        Jpn = new(@"の軍票(\d{1,3},)?\d{1,3}枚を手に入れた。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you (obtain|obtains) (\d{1,3},)?\s?\d{1,3}(\(\+\d{1,2}\%\))? (Flame|Storm|Serpent) Seals\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"(flottentaler|ordenstaler|legionstaler) erhalten", RegexOptions, RegexTimeout),
-        Fra = new(@"^(vous|you) obtenez \d{1,6} sceaux (de|des) (Immortels|Deux Vipères|Maelstrom)\.$",
-            RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedTribalCurrency = new()
-    {
-        Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(
-            @"^you (obtain|obtains) (a|an|\d{1,3}) (Steel (Amalj'ok|Amalj'oks)|Sylphic (Goldleaf|Goldleaves)|Titan (Cobaltpiece|Cobaltpieces)|(Rainbowtide Psashp|Psashps)|Ixali (oaknot|oaknots)|Vanu (Whitebone|Whitebones)|Black Copper (Gil|Gils)|Carved Kupo (Nut|Nuts)|Kojin (Sango|Sangos)|Ananta Dreamstaves|Ananta Dreamstaffs|Namazu (Koban|Kobans)|Fae (Fancy|Fancies)|Qitari (Compliment|Compliments)|Hammered (Frogment|Fragments)|Arkasodara (Pana|Panas)|Omicron (omnitoken|omnitokens)|Loporrit (carat|carats)|Pelu (Pelplume|Pelplumes)|Mamool Ja (Nanook|Nanooks)|Yok Huy (Ward|Wards))\.$",
-            RegexOptions, RegexTimeout),
-        Deu = new(
-            @"^(du|you) hast (einen|\d{1,3}) (Stahl-Amalj'ok|Sylphen-goldblatt|Titan-koboldeistenstück|Regenbogenwellen-Psashp|Ixal-eichenmünze|Vanu-Weißknochen|Schwarzkupfer-Gil|Kupo-Schnitznuss|Kohin-Koralle|Ananta-Traumstab|Namazuo-Koban|Pixie-Glitter|Qitari-Kastanienkreuzer|Zwergenmünze|Flügelmünze|Omnikoin|Möhrenmark|Mamool Ja-Nanook|Yok Huy-Brosche) erhalten\.$",
-            RegexOptions, RegexTimeout),
-        Fra = new(@"NeedsLocalization", RegexOptions, RegexTimeout)
-    };
-
     public static readonly LocalizedRegex PlayerTargetedEmote = new()
     {
         Jpn = new(@"you|your", RegexOptions, RegexTimeout),
         Eng = new(@"you|your|question springs|springs a question", RegexOptions, RegexTimeout),
         Deu = new(@"you|your|du|deiner|dir|dich", RegexOptions, RegexTimeout),
         Fra = new(@"you|your|vous", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex FateLevelSyncOrTooHighRegex = new()
-    {
-        Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(
-            @"(?:you are \d+ or more levels above the recommended level for this fate|to join, use the level sync function located in the duty list|unable to attack fate target\. your level is too high)",
-            RegexOptions, RegexTimeout),
-        Deu = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new(@"NeedsLocalization", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ContainsPlayerName = new()
-    {
-        Jpn = new(@"(you|your)", RegexOptions, RegexTimeout),
-        Eng = new(@"(you|your)", RegexOptions, RegexTimeout),
-        Deu = new(@"(you|your|du|deiner|dir|dich)", RegexOptions, RegexTimeout),
-        Fra = new(@"(vous|you)", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex NotStartWithYou = new()
-    {
-        Jpn = new(@"^(?!you)", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?!you)", RegexOptions, RegexTimeout),
-        Deu = new(@"^(?!du )", RegexOptions, RegexTimeout),
-        Fra = new(@"^(?!vous )", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex LeftPartyRegex = new()
-    {
-        Jpn = new(@"離脱", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?:you leave|you have left|.+ has left) the party\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"gruppe verlassen", RegexOptions, RegexTimeout),
-        Fra = new(@"(?:quittez|quitté).+équipe", RegexOptions, RegexTimeout)
     };
 
     public static readonly LocalizedRegex FrontlineObjectiveAnnouncementRegex = new()
@@ -120,69 +25,10 @@ public static partial class ChatStrings
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
-    public static readonly LocalizedRegex PvpCombatMessageRegex = new()
-    {
-        Jpn = new(@"^.+は、(?:.+を倒した|.+に倒された|力尽きた|戦闘不能から蘇生した)。$", RegexOptions, RegexTimeout),
-        Eng = new(
-            @"^(?:you defeat .+|.+ defeats .+|(?:you are|.+ is) defeated(?: by .+)?|you are revived|.+ is revived)\.$",
-            RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ (?:besiegt|zusammen|wiederbelebt)\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ conscience\.$", RegexOptions, RegexTimeout)
-    };
-
-    // "equipped" alone also matches relic quest lines
-    public static readonly LocalizedRegex GearsetEquippedRegex = new()
-    {
-        Jpn = new(@"(?:を装備した。|に装備変更しました。)$", RegexOptions, RegexTimeout),
-        Eng = new(@"^.+ equipped\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast(?: das ausrüstungsset .+)? angelegt\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous vous équipez.+$", RegexOptions, RegexTimeout)
-    };
-
     public static readonly LocalizedRegex QuestEquipmentRequirementRegex = new()
     {
         Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
         Eng = new(@"^in order to (?:receive|advance) the quest .+$", RegexOptions, RegexTimeout),
-        Deu = new("NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex JobChangeRegex = new()
-    {
-        Jpn = new(@"^youは「.+」にチェンジした。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you change to .+\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du \S+ nun .+\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous êtes maintenant .+\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex JobRegisteredRegex = new()
-    {
-        Jpn = new(@"^ギアセット.*「.+」を登録しました。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^.+ registered\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast das ausrüstungsset „.+“ gespeichert\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous enregistrez la tenue “.+”\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex JobSpecialistChangeRegex = new()
-    {
-        Jpn = new(@"^youは「マイスター.+」にチェンジした。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you change to .+ \(specialist\)\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du \S+ nun .+ \(spezialist\)\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous \S+ maintenant .+ \(spécialiste\)\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex HuntSRankRelayRegex = new()
-    {
-        Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(@"^rank s:\s+.+\s+\([^)]+\)(?:\s*<[^>]+>)?(?:\s+was just killed)?\s*$", RegexOptions, RegexTimeout),
-        Deu = new("NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex HuntSSRankRelayRegex = new()
-    {
-        Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(@"^rank ss:\s+.+\s+\([^)]+\)(?:\s*<[^>]+>)?(?:\s+was just killed)?\s*$", RegexOptions, RegexTimeout),
         Deu = new("NeedsLocalization", RegexOptions, RegexTimeout),
         Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
     };
@@ -194,72 +40,6 @@ public static partial class ChatStrings
         Eng = new(@"^with the chat mode (?:in|set to) .+$", RegexOptions, RegexTimeout),
         Deu = new(@"(?:virtuelle(?:n)? tastatur|\bgib\b.+\bim\b)", RegexOptions, RegexTimeout),
         Fra = new(@"mode de discussion", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex CombatEnemyReadiesRegex = new()
-    {
-        Jpn = new(@"^(?<actor>(?!youは).+?)は「(?<ability>.+?)」の構え。?$", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?<actor>(?!you\b).+?) readies (?<ability>.+?)\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^(?<actor>(?!du\b).+?) \S+ sich(?: \S+)?, (?<ability>.+?) einzusetzen\.?$", RegexOptions, RegexTimeout),
-        Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex CombatEnemyUsesRegex = new()
-    {
-        Jpn = new(@"^(?<actor>(?!youの).+?)の「(?<ability>.+?)」(?:\s*\(\d+x\))?$", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?<actor>(?!you\b).+?) uses (?<ability>.+?)(?:\.\s*(?:\(\d+x\))?)?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^(?<actor>(?!du\b).+?) setzt (?<ability>.+?) ein(?:\.\s*(?:\(\d+x\))?)?$", RegexOptions, RegexTimeout),
-        Fra = new("NeedsLocalization", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex TradeReceiveItemsRegex = new()
-    {
-        Jpn = new("NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(@"^you receive \d+ ", RegexOptions, RegexTimeout),
-        Deu = new(@"^du erhältst \d+ ", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous recevez \d+ ", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex GatheringSensesRegex = new()
-    {
-        Jpn = new(@"(?:m行くとレベル|を感知した)", RegexOptions, RegexTimeout),
-        Eng = new("you sense", RegexOptions, RegexTimeout),
-        Deu = new(@"der güte", RegexOptions, RegexTimeout),
-        Fra = new(@"(?:grade \d|vous détectez)", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex OthersCastLot = new()
-    {
-        Jpn = new(@"^\w+[ .].+は.+にロットした", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?!you ).* casts (his|her|their) lot for (.*)", RegexOptions, RegexTimeout),
-        Deu = new(@"^(?!du ).+ würfelt um .+", RegexOptions, RegexTimeout),
-        Fra = new(@"^(?!vous ).+ lance ses dés pour .+", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex OthersRollNeedOrGreed = new()
-    {
-        Jpn = new(@"^\w+[ .].+は.+に(NEED|GREED)のダイスで\d{1,2}を出した", RegexOptions, RegexTimeout),
-        Eng = new(@"(.*) rolls (Need|Greed) on (.*)\. \d{1,2}", RegexOptions, RegexTimeout),
-        Deu = new(@"(.*) würfelt mit [„""“](bedarf|gier)[“""”] eine \d{1,2} auf (.*)", RegexOptions, RegexTimeout),
-        Fra = new(@"(.*) jette les dés \((besoin|cupidité)\) pour (.*)\. \d{1,2}", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ObtainedTomestones = new()
-    {
-        Jpn = new(@"^アラガントームストーン:([^を]+)を(\d{1,3}個手に入れた|入手した)。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you (obtain|obtains) (\d{1,3},)?\d{1,3} allagan tomestones of", RegexOptions, RegexTimeout),
-        Deu = new(
-            @"(du|you) hast (\d{1,3},)?\d{1,3} (Allagischer|Allagisch|Allagische|Allagischa) (Stein|Steine) (der|des) \w+ erhalten\.$",
-            RegexOptions, RegexTimeout),
-        Fra = new(@"(vous|you) obtenez (\d{1,3},)?\d{1,3} Mémoquartz allagois (\w+)", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex TomestoneWeeklyCap = new()
-    {
-        Jpn = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Eng = new(@"^you cannot receive any more allagan tomestones", RegexOptions, RegexTimeout),
-        Deu = new(@"NeedsLocalization", RegexOptions, RegexTimeout),
-        Fra = new(@"NeedsLocalization", RegexOptions, RegexTimeout)
     };
 
     public static readonly LocalizedRegex QuestionMarkCommandResponse = new()
@@ -279,23 +59,6 @@ public static partial class ChatStrings
         Fra = new(@"^(?:vous avez obtenu)\s+une pile de\s+(?<bill>.+?\s+bills?)\.?$", RegexOptions, RegexTimeout)
     };
 
-    // the sheet text always says "north", chat prints the real direction
-    public static readonly LocalizedRegex MarkBillSenseDirectionRegex = new()
-    {
-        Jpn = new(@"^手配書に記載されたリスキーモブの気配を、.+方向から感じる", RegexOptions, RegexTimeout),
-        Eng = new(@"^you sense your mark to the .+\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du spürst das gesuchte hochwild .+ von dir!?\s*$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous ressentez la présence d'un monstre d'élite (?:au |à l)", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex MarkBillSenseLostRegex = new()
-    {
-        Jpn = new(@"^手配書に記載されたリスキーモブの気配が消失した", RegexOptions, RegexTimeout),
-        Eng = new(@"^you no longer sense the presence of your mark", RegexOptions, RegexTimeout),
-        Deu = new(@"^das gesuchte hochwild ist nicht mehr zu spüren", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous ne ressentez plus la présence du monstre d'élite", RegexOptions, RegexTimeout)
-    };
-
     // must match the whole line: "has begun" alone also matches FATE lines
     public static readonly LocalizedRegex DutyHasBegunRegex = new()
     {
@@ -305,43 +68,11 @@ public static partial class ChatStrings
         Fra = new(@"^la mission [«""“]?(?<duty>.+?)[»""”]? commence\.?$", RegexOptions, RegexTimeout)
     };
 
-    public static readonly LocalizedRegex MarketItemSoldRegex = new()
-    {
-        Jpn = new(@"you put up for sale.*?(?:has|have) sold for (?<gil>[\d,]+) gil", RegexOptions, RegexTimeout),
-        Eng = new(@"you put up for sale.*?(?:has|have) sold for (?<gil>[\d,]+) gil", RegexOptions, RegexTimeout),
-        Deu = new(@"you put up for sale.*?(?:has|have) sold for (?<gil>[\d,]+) gil", RegexOptions, RegexTimeout),
-        Fra = new(@"you put up for sale.*?(?:has|have) sold for (?<gil>[\d,]+) gil", RegexOptions, RegexTimeout)
-    };
-
     #region Treasure Dungeons
-
-    public static readonly LocalizedRegex ChamberOpens = new()
-    {
-        Jpn = new(@"第(?<chamber>[1-6])区画が開放された", RegexOptions, RegexTimeout),
-        Eng = new(@"^the gate to the (?<chamber>1st|2nd|3rd|4th|5th|6th) chamber opens\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^der zugang zur (?<chamber>1|2|3|4|5|6)\. kammer öffnet sich\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^la porte de la (?<chamber>1|2|3|4|5|6)(?:re|e) salle s'ouvre\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex TrapTriggered = new()
-    {
-        Jpn = new(@"トラップが発動した！.*退出させられた", RegexOptions, RegexTimeout),
-        Eng = new(@"^a trap is triggered! you are expelled from the area!$", RegexOptions, RegexTimeout),
-        Deu = new(@"^eine falle wurde ausgelöst! ihr werdet aus dem gebiet entfernt!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^un piège s'est déclenché ! vous êtes expulsé de la zone !$", RegexOptions, RegexTimeout)
-    };
 
     #endregion Treasure Dungeons
 
     #region Housing
-
-    public static readonly LocalizedRegex HousingWardEntryRegex = new()
-    {
-        Jpn = new(@"^第\d+区\.?$", RegexOptions, RegexTimeout),
-        Eng = new(@"^[^,]+, ward \d+\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"\d+\. bezirk, betreten\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ - secteur \d+\.?$", RegexOptions, RegexTimeout)
-    };
 
     public static readonly LocalizedRegex HousingLotteryMessageRegex = new()
     {
@@ -359,212 +90,18 @@ public static partial class ChatStrings
 
     #region Materia
 
-    public static readonly LocalizedRegex MateriaRetrievedRegex = new()
-    {
-        Jpn = new(@"回収に成功", RegexOptions, RegexTimeout),
-        Eng = new(@"^you receive .+\.$", RegexOptions, RegexTimeout),
-        Deu = new(@".+ zurückgewonnen!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous récupérez .+!$", RegexOptions, RegexTimeout)
-    };
-
     #endregion Materia
 
     #region Friend list
-
-    public static readonly LocalizedRegex FriendRequestSentRegex = new()
-    {
-        Jpn = new(@"^.+へフレンド申請をしました。", RegexOptions, RegexTimeout),
-        Eng = new(@"^you send a friend request to .+\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast .+ eine freundschaftsanfrage gesendet\.", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous envoyez une requête d.ami à .+\.", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex FriendListAddedRegex = new()
-    {
-        Jpn = new(@"^.+がフレンドになりました。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?:.+ )?is now on your friend list\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ wurde deiner freundesliste hinzugefügt\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ est maintenant dans votre liste d.amis\.?$", RegexOptions, RegexTimeout)
-    };
 
     #endregion Friend list
 
     #region Party
 
-    public static readonly LocalizedRegex ReadyCheckCommencedRegex = new()
-    {
-        Jpn = new(@"^レディチェックを開始しました。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you have commenced a ready check\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast eine bereitschaftsanfrage gestellt\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous avez lancé un appel de préparation\.?$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ReadyCheckInitiatedRegex = new()
-    {
-        Jpn = new(@"^.+がレディチェックを開始しました。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?:.+ )?initiated a ready check\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ (?:hat|hast) eine bereitschaftsanfrage gestellt\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^un appel de préparation a été lancé par .+\.?$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex ReadyCheckCompleteRegex = new()
-    {
-        Jpn = new(@"^レディチェックが完了しました。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^ready check complete\.?$", RegexOptions, RegexTimeout),
-        Deu = new(@"^bereitschaftsanfrage abgeschlossen\.?$", RegexOptions, RegexTimeout),
-        Fra = new(@"^appel de préparation terminé\.?$", RegexOptions, RegexTimeout)
-    };
-
     #endregion Party
 
     #region System
 
-    public static readonly LocalizedRegex VolumeControlRegex = new()
-    {
-        Jpn = new(
-            @"^.+(?:の音量を.+に変更しました|をミュートしました|のミュートを解除しました|マウント騎乗中のBGM再生を(?:有効|無効)にしました).*$",
-            RegexOptions, RegexTimeout),
-        Eng = new(
-            @"^(?:.+ volume (?:set to .+|(?:un)?muted)|.+sound effects set to .+|system sounds speaker output (?:set to .+|(?:un)?muted))\.?$",
-            RegexOptions, RegexTimeout),
-        Deu = new(
-            @"^(?:hauptlautstärke|lautstärke |systemtöne über lautsprecher|musik beim reiten|kompositionen)",
-            RegexOptions, RegexTimeout),
-        Fra = new(
-            @"^(?:vous avez réglé le volume .+ à .+|vous avez (?:activé|désactivé) (?:le volume .+|le haut-parleur .+|les actions d.interprétation)|la musique à dos de monture a été (?:activée|désactivée))\.?$",
-            RegexOptions, RegexTimeout)
-    };
-
     #endregion System
 
-    public static readonly LocalizedRegex DungeonMechanicDropsRegex = new()
-    {
-        Jpn = new(@"^.+が.+を落とした！$", RegexOptions, RegexTimeout),
-        Eng = new(@"^.+ drops .+\.\s*$", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ hat .+ fallen lassen!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ fait tomber .+\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex GatheringObtainNothingRegex = new()
-    {
-        Jpn = new(@"^(?:.+は)?何も入手できなかった。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?:you|\S.+?) obtains? nothing\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ nichts erhalten\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ n'\S+ rien\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex GatheringUsesCollectabilityActionRegex = new()
-    {
-        Jpn = new(@"^.+の「(?:大胆|慎重)純化」", RegexOptions, RegexTimeout),
-        Eng = new(@"^(?:you|\S.+?) uses (?:brazen|meticulous) (?:woodsman|prospector)\b", RegexOptions, RegexTimeout),
-        Deu = new(@"^.+ setzt „(?:intuitive|fachkundige) lese“ ein", RegexOptions, RegexTimeout),
-        Fra = new(@"^.+ sélection (?:instinctive|méthodique)\b", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex FishGetsAwayRegex = new()
-    {
-        Jpn = new(@"逃げられてしまった", RegexOptions, RegexTimeout),
-        Eng = new(@"^the fish gets away", RegexOptions, RegexTimeout),
-        Deu = new(@"^der fisch konnte sich vom haken reißen", RegexOptions, RegexTimeout),
-        Fra = new(@"^le poisson a réussi à se défaire de l['’]hameçon", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex CurrentFishingHoleRegex = new()
-    {
-        Jpn = new(@"釣りを開始した", RegexOptions, RegexTimeout),
-        Eng = new(@"^you cast your line at .+\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast mit dem fischen begonnen\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^(?:vous commencez à pêcher\.|point de pêche\s*:.+)$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex TreasureCofferSenseRegex = new()
-    {
-        Jpn = new(@"^このエリアから、銀の宝箱.+個、銅の宝箱.+個の気配を感じる……！$", RegexOptions, RegexTimeout),
-        Eng = new(
-            @"^you sense the presence of .+ silver coffers? and .+ bronze coffers? in the area!$",
-            RegexOptions, RegexTimeout),
-        Deu = new(@"^du spürst in dieser gegend .+ silberne .+ und .+ bronzene .+!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous ressentez la présence de .+ coffres? en argent et .+ coffres? en bronze dans cette zone\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex NoTreasureCofferSenseRegex = new()
-    {
-        Jpn = new(@"^このエリアには、今は宝箱はなさそうだ", RegexOptions, RegexTimeout),
-        Eng = new(@"^there appear to be no treasure coffers in the area", RegexOptions, RegexTimeout),
-        Deu = new(@"^in dieser gegend scheint es keine schatztruhen zu geben", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous ne ressentez la présence d'aucun coffre dans cette zone", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex TreasurePotSenseRegex = new()
-    {
-        Jpn = new(@"^財宝の気配を、.+方向の(?:とても)?(?:近く|遠く)から感じているようだ", RegexOptions, RegexTimeout),
-        Eng = new(@"^you sense something (?:immediately |far(?:, far)? )?to the .+\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du spürst eine schatztruhe (?:sehr nah |weit |sehr weit )?.+ von dir!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^le trésor est (?:tout près|non loin|assez loin|très loin) d'ici, .+\s*!$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex HappyBunnyAbsentRegex = new()
-    {
-        Jpn = new(@"^近くにしあわせうさぎの気配は感じられない", RegexOptions, RegexTimeout),
-        Eng = new(@"^you sense no happy bunnies in the area", RegexOptions, RegexTimeout),
-        Deu = new(@"^du siehst keinerlei glückshasenspuren in der näheren umgebung", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous ne ressentez pas la présence d'un lapin du bonheur dans les environs", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex HappyBunnyOfferRegex = new()
-    {
-        Jpn = new(@"^しあわせうさぎは、フォーチュンカロットのお礼に財宝を譲りたいようだ！$", RegexOptions, RegexTimeout),
-        Eng = new(@"^in return for your fortune carrot, the happy bunny wishes to offer you treasure\.$",
-            RegexOptions, RegexTimeout),
-        Deu = new(@"^der glückshase will dir als dank für das wonnemöhrchen seinen schatz überlassen!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^le lapin du bonheur veut vous offrir un trésor pour vous remercier\s*!$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex MoochTipRegex = new()
-    {
-        Jpn = new(@"^泳がせ釣りのチャンス！$", RegexOptions, RegexTimeout),
-        Eng = new(@"^mooch to land an even bigger catch!$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du kannst mit diesem fisch das köderfisch-angeln versuchen!$", RegexOptions, RegexTimeout),
-        Fra = new(@"^ce poisson est parfait pour la pêche au vif\s*!$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex MoochIILandRegex = new()
-    {
-        Jpn = new(@"^アクション「泳がせ釣りii」のエサとなる魚を釣り上げた。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you land a fish usable with mooch ii\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast einen fisch gefangen, der als naturköder ii geeignet ist\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous avez attrapé un poisson vous donnant l'opportunité d'utiliser pêche au vif ii\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex MoochMissRegex = new()
-    {
-        Jpn = new(@"^泳がせ釣りのチャンスを失った", RegexOptions, RegexTimeout),
-        Eng = new(@"^you miss your chance to mooch", RegexOptions, RegexTimeout),
-        Deu = new(@"^die gelegenheit zum köderfisch-angeln ist dir entgangen", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous avez laissé échapper votre chance de pêche au vif", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex SwimbaitKeepRegex = new()
-    {
-        Jpn = new(@"^.+を泳がせ餌としてキープした。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you keep .+ as swimbait\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du behältst .+ als köderfisch am haken\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous conservez .+ comme appât pour la pêche au vif\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex SwimbaitReleaseKeepRegex = new()
-    {
-        Jpn = new(@"^.+を放し、\s*.+を泳がせ餌としてキープした。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you release .+ and keep .+ as swimbait\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du lässt .+ frei und behältst .+ als köderfisch am haken\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous relâchez .+ et conservez .+ comme appât pour la pêche au vif\.$", RegexOptions, RegexTimeout)
-    };
-
-    public static readonly LocalizedRegex SwimbaitReleaseRegex = new()
-    {
-        Jpn = new(@"^泳がせ餌としてキープしていた魚を放した。$", RegexOptions, RegexTimeout),
-        Eng = new(@"^you release fish kept as swimbait\.$", RegexOptions, RegexTimeout),
-        Deu = new(@"^du hast deinen köderfisch freigelassen\.$", RegexOptions, RegexTimeout),
-        Fra = new(@"^vous relâchez les prises conservées comme appâts pour la pêche au vif\.$", RegexOptions, RegexTimeout)
-    };
 }

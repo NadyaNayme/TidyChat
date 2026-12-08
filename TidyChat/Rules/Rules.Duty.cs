@@ -10,9 +10,6 @@ public static partial class Rules
             Channel = ChatType.PeriodicRecruitmentNotification,
             Setting = c => c.ShowRecruitmentSearchResults,
             LogMessageIds = [94],
-            StringChecks = [ChatStrings.DutyFinderRecruitment],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = false
         },
         new()
         {
@@ -20,9 +17,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4670],
-            StringChecks = [ChatStrings.DutyFinderParticipation],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -30,9 +24,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4671],
-            StringChecks = [ChatStrings.DutyFinderPartyType],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = false
         },
         new()
         {
@@ -40,9 +31,6 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4680],
-            StringChecks = [ChatStrings.DutyFinderMinimumIlActive],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -50,9 +38,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4681],
-            StringChecks = [ChatStrings.DutyFinderRegistrationLanguage],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -60,9 +45,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4682],
-            StringChecks = [ChatStrings.DutyFinderLanguageSet],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -70,9 +52,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [897],
-            StringChecks = [ChatStrings.DutyRegistrationComplete],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -80,9 +59,6 @@ public static partial class Rules
             Channel = ChatType.Error,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [890],
-            StringChecks = [ChatStrings.DutyRegistrationWithdrawn],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -90,9 +66,6 @@ public static partial class Rules
             Channel = ChatType.Error,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [902],
-            StringChecks = [ChatStrings.PartyMemberDutyWithdrawn],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -100,9 +73,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4676],
-            StringChecks = [ChatStrings.DutyUnrestrictedCommence],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -110,9 +80,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4218],
-            StringChecks = [ChatStrings.EchoStrength],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -120,9 +87,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [4248],
-            StringChecks = [ChatStrings.EnteredUnrestrictedDuty],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -130,9 +94,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [979],
-            StringChecks = [ChatStrings.PartyRecruitmentCommenced],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -140,9 +101,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
             LogMessageIds = [981],
-            StringChecks = [ChatStrings.PartyRecruitmentEnded],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -154,8 +112,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             LogMessageIds = [1531],
-            RegexChecks = [ChatStrings.DutyHasBegunRegex],
-            Pattern = PatternKind.RegexMatch
         },
         new()
         {
@@ -172,9 +128,6 @@ public static partial class Rules
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
             LogMessageIds = [9602],
-            StringChecks = [ChatStrings.DutyLevelSyncedBriefing],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -183,9 +136,6 @@ public static partial class Rules
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
             LogMessageIds = [618],
-            StringChecks = [ChatStrings.DutyPlayerLevelSynced],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -194,9 +144,6 @@ public static partial class Rules
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
             LogMessageIds = [4224, 9606],
-            StringChecks = [ChatStrings.DutyItemLevelSynced],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -205,9 +152,6 @@ public static partial class Rules
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
             LogMessageIds = [9795],
-            StringChecks = [ChatStrings.DutyAllianceReformNotice],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -216,9 +160,6 @@ public static partial class Rules
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
             LogMessageIds = [4217],
-            StringChecks = [ChatStrings.EchoStrength],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -243,9 +184,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds = [2060],
-            StringChecks = [ChatStrings.DungeonFiresandSet],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -253,9 +191,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds = [2061, 2062, 2065],
-            StringChecks = [ChatStrings.DungeonShaftClear],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -263,9 +198,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = _ => true,
             LogMessageIds = [2069],
-            RegexChecks = [ChatStrings.DungeonMechanicDropsRegex],
-            Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 }

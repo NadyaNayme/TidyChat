@@ -18,7 +18,7 @@ public class NumberRewriteTests
     private static bool HiddenEmote(XivChatRelationKind source, XivChatRelationKind target)
     {
         var message = new FakeChatMessage { LogKind = XivChatType.StandardEmote, Message = new SeString(new TextPayload("Erin Foo waves.")) };
-        new ChatPipeline { ByNumber = true, Configuration = new Configuration { FilterEmoteChannel = true }, PartyNames = static () => [] }
+        new ChatPipeline { Configuration = new Configuration { FilterEmoteChannel = true } }
             .HandleChat(message, "Erin Foo waves.", "Erin Foo waves.", new GameMessage(8269, [], source, target));
         return message.IsHandled;
     }

@@ -1,5 +1,21 @@
 namespace TidyChat.Pipeline;
 
+public enum VerdictAction
+{
+    None,
+    Allow,
+    Block
+}
+
+public enum VerdictSource
+{
+    None,
+    CustomFilterId,
+    Rule
+}
+
+public readonly record struct LogMessageVerdict(VerdictAction Action, VerdictSource Source, string? Rule = null);
+
 internal static class NumberDecider
 {
     private static readonly LocalizedFilterRule[] ItemRules =
@@ -7,15 +23,12 @@ internal static class NumberDecider
 
     private static readonly ILookup<uint, LocalizedFilterRule> RulesByNumber = Rules.AllRules
         .Where(rule => rule.ObtainMarker is ObtainMarker.None)
-        .SelectMany(rule => (rule.Numbers ?? rule.LogMessageIds ?? []).Select(id => (Id: id, Rule: rule)))
+        .SelectMany(rule => (rule.LogMessageIds ?? []).Select(id => (Id: id, Rule: rule)))
         .ToLookup(pair => pair.Id, pair => pair.Rule);
 
-    // hunt relay lines come from plugins and always show, whatever these options say
     private static readonly LocalizedFilterRule[] WordRules =
     [
-        .. Rules.AllRules.Where(rule => rule.ObtainMarker is ObtainMarker.None &&
-                                        rule.LogMessageIds is not { Length: > 0 } && rule.Numbers is null &&
-                                        rule.Name is not ("ShowSRankHunt" or "ShowSSRankHunt"))
+        .. Rules.AllRules.Where(rule => rule.ObtainMarker is ObtainMarker.None && rule.LogMessageIds is not { Length: > 0 })
     ];
 
     public static LogMessageVerdict Decide(GameMessage message, ChatType channel, Configuration config)
@@ -29,7 +42,7 @@ internal static class NumberDecider
             }
         }
 
-        if (LogMessageDecider.ShouldHideCommendationForSummary(message.Id, config))
+        if (config.BetterCommendationMessage && message.Id == 926)
         {
             return Block(nameof(Configuration.BetterCommendationMessage));
         }
@@ -101,7 +114,7 @@ internal static class NumberDecider
         foreach (var rule in WordRules)
         {
             if (rule.Channel == channel && !FilterMasterAccessors.IsDisabledByMasterToggle(rule, config) &&
-                RuleMatcher.MatchesText(rule, normalizedText, out _))
+                RuleMatcher.MatchesText(rule, normalizedText))
             {
                 ladder.Add(rule, rule.Setting(config));
             }

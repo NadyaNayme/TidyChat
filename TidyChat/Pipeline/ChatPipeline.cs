@@ -7,8 +7,6 @@ internal sealed partial class ChatPipeline
 {
     private const string EchoPassthroughRuleName = "Echo passthrough";
 
-    internal readonly LogMessageChatSync _logSync = new(() => Clock.NowMs());
-
     private readonly Queue<(string Message, long ExpiresAtTicks)> _chatHistory = new();
     private readonly Lock _chatHistoryLock = new();
 
@@ -18,13 +16,7 @@ internal sealed partial class ChatPipeline
 
     internal Configuration Configuration { get; set; } = null!;
 
-    internal bool ByNumber { get; init; }
-
     internal Action<string> EmitBlockedXllog { get; set; } = static _ => { };
-
-    // replaced in tests, where the game isn't running
-    internal Func<IReadOnlyList<string>> PartyNames { get; set; } =
-        static () => [.. PartyList.Select(member => member.Name.TextValue)];
 
     internal Func<SeString, Configuration, SeString> RewriteInstanceMessage { get; set; } =
         static (message, configuration) =>
@@ -37,53 +29,17 @@ internal sealed partial class ChatPipeline
             return rewritten;
         };
 
-    // tests call this without the game, so it must not touch game state
-    internal void RememberLogMessageVerdict(uint id, string? text, LogMessageVerdict verdict)
-    {
-        _logSync.RememberSeen(id, text, Configuration);
-
-        switch (verdict)
-        {
-            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText, Action: VerdictAction.Block }:
-                _logSync.RememberBlock(id, text, $"CustomFilter ({verdict.Rule})", Configuration, customFilter: true);
-                break;
-            case { Source: VerdictSource.CustomFilterId or VerdictSource.CustomFilterText }:
-                _logSync.RememberAllow(id, text, customFilter: true, Configuration);
-                break;
-            case { Source: VerdictSource.HiddenTomestone or VerdictSource.HiddenTribalCurrency }:
-                _logSync.RememberBlock(id, text, verdict.Rule, Configuration, fromRules: false);
-                break;
-            case { Action: VerdictAction.Block }:
-                _logSync.RememberBlock(id, text, verdict.Rule, Configuration);
-                break;
-            case { Action: VerdictAction.Allow }:
-                _logSync.RememberAllow(id, text, customFilter: false, Configuration);
-                break;
-        }
-    }
-
     // a silenced line never reaches chat, so nothing there can bring it back
-    internal bool SilencesAtSource(uint id, int parameterCount, string? text, LogMessageVerdict verdict)
-    {
-        if (!Configuration.SilenceHiddenLines || Configuration.EnableDebugMode || verdict.Action is not VerdictAction.Block ||
-            LogMessageCatalog.GetChatTypeForId(id) is not { } chatType ||
-            !LogMessageHelper.ParticipatesInLogMessageChatSync(chatType) || chatType is ChatType.Echo ||
-            !LogMessageCatalog.PrintsToChat(id))
-        {
-            return false;
-        }
-        if (verdict.Source is not (VerdictSource.CustomFilterId or VerdictSource.CustomFilterText) &&
-            (ChannelSwitchOff(chatType, Configuration.FilterSystemMessages) ||
-             (text is null && LogMessageDecider.NeedsText(id))))
-        {
-            return false;
-        }
-        // with a name filled in, the printed line can match an Allow filter that this text missed (#133)
-        return parameterCount == 0 || !Configuration.Whitelist.Any(entry =>
+    internal bool SilencesAtSource(GameMessage game, ChatType chatType, LogMessageVerdict verdict) =>
+        Configuration is { SilenceHiddenLines: true, EnableDebugMode: false } && verdict.Action is VerdictAction.Block &&
+        chatType is not ChatType.Echo && LogMessageHelper.ParticipatesInLogMessageChatSync(chatType) &&
+        LogMessageCatalog.PrintsToChat(game.Id) &&
+        (verdict.Source is VerdictSource.CustomFilterId || !ChannelSwitchOff(chatType, Configuration.FilterSystemMessages)) &&
+        // the printed line can still match a text Allow filter (#133)
+        !Configuration.Whitelist.Any(entry =>
             entry.AllowMessage && !entry.IsLogMessageId && !string.IsNullOrWhiteSpace(entry.FirstName) &&
             (Flags.CheckFlags(entry.WhitelistedChannels, chatType) ||
              (Configuration.TargetingWhitelistPlayer && entry.IsGlobalWhitelistPlayerEntry)));
-    }
 
     private void LogBlockedChat(IReadOnlyList<string> rules, string messageText)
     {
@@ -106,36 +62,31 @@ internal sealed partial class ChatPipeline
             normalizedText = NormalizeInput.ReplaceName(normalizedText, Configuration);
         }
 
-        TryRewriteMarketBoardSaleMessage(message, chatType, normalizedText, game);
+        TryRewriteMarketBoardSaleMessage(message, game);
 
-        var logSync = ByNumber
-            ? ByNumberResult(game, chatType)
-            : LogMessageHelper.ParticipatesInLogMessageChatSync(chatType)
-            ? _logSync.Resolve(chatType, rawTextValue, extractedTextValue, normalizedText, Configuration)
-            : new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
-        if (logSync is { Effect: LogMessageChatEffect.PreserveHidden, CustomFilter: false } &&
+        var verdict = game is { } found ? NumberDecider.Decide(found, chatType, Configuration) : default;
+        if (verdict is { Action: VerdictAction.Block, Source: not VerdictSource.CustomFilterId } &&
             ChannelSwitchOff(chatType, Configuration.FilterSystemMessages))
         {
-            logSync = new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
+            verdict = default;
         }
-        if (logSync.Effect == LogMessageChatEffect.PreserveHidden)
+        if (verdict.Action is VerdictAction.Block)
         {
             // combat channels are not exempt: buff 603 and tickets 503/535 are hidden by number
             if (chatType is ChatType.Echo ||
                 IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText))
             {
-                logSync = new LogMessageChatSyncResult(LogMessageChatEffect.None, null);
+                verdict = default;
             }
             else
             {
-                var logMessageRules = LogMessageDebugRules(logSync.DecidingRuleName);
+                var logMessageRules = LogMessageDebugRules(verdict.Rule);
                 LogBlockedChat(logMessageRules, message.Message.TextValue);
                 if (Configuration.EnableDebugMode && !message.Message.TextValue.StartsWith("[TidyChat]", StringComparison.Ordinal))
                 {
                     message.Message = BuildDebugString(chatType, message.Message, logMessageRules,
-                        Configuration.DebugIncludeChannel, true,
-                        _logSync.NumberFor(rawTextValue, extractedTextValue, normalizedText));
+                        Configuration.DebugIncludeChannel, true, game?.Id);
                 }
                 else
                 {
@@ -147,9 +98,13 @@ internal sealed partial class ChatPipeline
         }
 
         var announcementAction = ServerAnnouncementChatAction.None;
-        if (logSync.Effect != LogMessageChatEffect.PreserveVisible)
+        if (verdict.Action is not VerdictAction.Allow)
         {
-            announcementAction = HandleServerAnnouncements(message, chatType, normalizedText);
+            // server notices come straight from the server, without a message number
+            if (game is null)
+            {
+                announcementAction = HandleServerAnnouncements(message, chatType, normalizedText);
+            }
             if (announcementAction is ServerAnnouncementChatAction.None)
             {
                 if (!ChannelCanBeFiltered(chatType))
@@ -183,9 +138,9 @@ internal sealed partial class ChatPipeline
             isHandled = announcementAction is ServerAnnouncementChatAction.Hide;
             rulesMatched = ["ServerAnnouncement"];
         }
-        else if (logSync.Effect == LogMessageChatEffect.PreserveVisible)
+        else if (verdict.Action is VerdictAction.Allow)
         {
-            rulesMatched = LogMessageDebugRules(logSync.DecidingRuleName);
+            rulesMatched = LogMessageDebugRules(verdict.Rule);
             isHandled = false;
         }
         else if (ChannelFilterPolicy.IsCombatLogChannel(chatType) || chatType is ChatType.Echo)
@@ -195,26 +150,11 @@ internal sealed partial class ChatPipeline
         }
         else
         {
-            isHandled = ByNumber
-                ? HidesWithoutVerdict(game, chatType, normalizedText, out rulesMatched)
-                : EvaluateChannelRules(message, chatType, rawTextValue, extractedTextValue, normalizedText,
-                    out rulesMatched);
+            isHandled = HidesWithoutVerdict(game, chatType, normalizedText, out rulesMatched);
         }
 
         FinishChatHandling(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled,
             rulesMatched, game);
-    }
-
-    private LogMessageChatSyncResult ByNumberResult(GameMessage? game, ChatType chatType)
-    {
-        var verdict = game is { } message ? NumberDecider.Decide(message, chatType, Configuration) : default;
-        return verdict.Action switch
-        {
-            VerdictAction.Block => new(LogMessageChatEffect.PreserveHidden, verdict.Rule,
-                verdict.Source is VerdictSource.CustomFilterId),
-            VerdictAction.Allow => new(LogMessageChatEffect.PreserveVisible, verdict.Rule),
-            _ => new(LogMessageChatEffect.None, null)
-        };
     }
 
     private bool HidesWithoutVerdict(GameMessage? game, ChatType chatType, string normalizedText,
@@ -247,9 +187,9 @@ internal sealed partial class ChatPipeline
         };
     }
 
-    // 1425 repeats with every levequest step
+    // 1425 repeats with every levequest step, 4742 and 4749 with every Triple Triad match
     private bool ShowsNowhereElse(GameMessage? game, ChatType chatType) =>
-        Configuration.ShowChatOnlyMessages && game is { Id: not 1425 } message &&
+        Configuration.ShowChatOnlyMessages && game is { Id: not (1425 or 4742 or 4749) } message &&
         chatType is ChatType.System or ChatType.Progress or ChatType.GlamourNotifications &&
         LogMessageCatalog.PrintsOnlyToChat(message.Id);
 

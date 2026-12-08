@@ -1157,9 +1157,6 @@
   <data name="Setting_ShowActiveHelpEntry" xml:space="preserve">
     <value>HowToの追加</value>
   </data>
-  <data name="Setting_ShowConfigChangeMessages" xml:space="preserve">
-    <value>設定変更の確認</value>
-  </data>
   <data name="Setting_ShowGainExperience" xml:space="preserve">
     <value>経験値の獲得</value>
   </data>
@@ -1300,9 +1297,6 @@
   </data>
   <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
     <value>採集の開始と終了</value>
-  </data>
-  <data name="Setting_ShowLocationAffects" xml:space="preserve">
-    <value>採集場所の特質（獲得率）</value>
   </data>
   <data name="Setting_ShowGatheringYield" xml:space="preserve">
     <value>採集場所の特質（獲得数）</value>

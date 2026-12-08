@@ -39,14 +39,6 @@ public class LocalizedFilterRule
     public RuleKind Kind { get; init; }
     public uint[]? LogMessageIds { get; set; }
 
-    public bool PreferLogMessageCatalog { get; set; }
-
-    // for numbers that print for many items, where only the words tell them apart
-    public bool NeedsWords { get; init; }
-
-    // replaces LogMessageIds once the word matching is gone
-    internal uint[]? Numbers { get; init; }
-
     internal Func<GameMessage, bool>? When { get; init; }
 
     public ObtainMarker ObtainMarker { get; init; }
@@ -54,8 +46,6 @@ public class LocalizedFilterRule
     public uint? ObtainMarkerItemId { get; set; }
 
     public bool ExcludePlayerObtain { get; set; }
-
-    public bool ObtainMarkerRequireSharedTemplate { get; set; } = true;
 
     public bool IsHide => Kind is RuleKind.Hide;
 

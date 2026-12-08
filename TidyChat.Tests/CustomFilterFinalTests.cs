@@ -22,13 +22,13 @@ public class CustomFilterFinalTests
 
     private static bool Hidden(Configuration config)
     {
-        var pipeline = new ChatPipeline { Configuration = config, PartyNames = static () => [] };
+        var pipeline = new ChatPipeline { Configuration = config };
         var message = new FakeChatMessage
         {
             LogKind = XivChatType.SystemMessage,
             Message = new SeString(new TextPayload(Commendation))
         };
-        pipeline.HandleChat(message, Commendation, Commendation);
+        pipeline.HandleChat(message, Commendation, Commendation, new GameMessage(926, [], XivChatRelationKind.None, XivChatRelationKind.None));
         return message.IsHandled;
     }
 
@@ -44,12 +44,12 @@ public class CustomFilterFinalTests
         }
 
         var history = new Configuration { ChatHistoryFilter = true, ChatHistoryChannels = (int)TidyChat.Utility.ChatFlags.Channels.PlayerChannels, ChatHistoryTimer = 60 };
-        var plain = new ChatPipeline { Configuration = history, PartyNames = static () => [] };
+        var plain = new ChatPipeline { Configuration = history };
         Assert.That(Hidden(history, plain), Is.False);
         Assert.That(Hidden(history, plain), Is.True);
 
         history.Whitelist = [new() { FirstName = "roulette", AllowMessage = true, WhitelistedChannels = (int)TidyChat.Utility.ChatFlags.Channels.PlayerChannels }];
-        var allowed = new ChatPipeline { Configuration = history, PartyNames = static () => [] };
+        var allowed = new ChatPipeline { Configuration = history };
         Assert.That(Hidden(history, allowed), Is.False);
         Assert.That(Hidden(history, allowed), Is.False);
     }

@@ -264,8 +264,18 @@ internal static partial class SettingsPages
         ImGui.Unindent();
     }
 
+    private static readonly HashSet<uint> SharedNumbers =
+    [
+        .. Rules.AllRules
+            .SelectMany(rule => (rule.LogMessageIds ?? []).Select(id => (Id: id, Option: rule.Name.StartsWith("Show", StringComparison.Ordinal) || rule.Name.StartsWith("Hide", StringComparison.Ordinal) ? rule.Name[4..] : rule.Name)))
+            .Distinct()
+            .GroupBy(pair => pair.Id)
+            .Where(group => group.Count() > 1)
+            .Select(group => group.Key)
+    ];
+
     public static bool IsSharedNumber(string property, uint id) =>
-        LogMessageDecider.IsSharedNumber(id) || RulesFor(property).Any(rule => rule.NeedsWords && rule.LogMessageIds!.Contains(id));
+        SharedNumbers.Contains(id) || RulesFor(property).Any(rule => rule.When is not null && rule.LogMessageIds!.Contains(id));
 
     public static string? InlineLine(string property) =>
         OptionalText($"Setting_{property}_Help") ??

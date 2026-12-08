@@ -1,30 +1,13 @@
 using Dalamud.Game;
-using Dalamud.Plugin.Services;
-using Lumina.Excel.Sheets;
 using System.Text.RegularExpressions;
 namespace TidyChat.Data;
 
 public static class ServerAnnouncementCatalog
 {
-    private const int MinDiscoveredTokenLength = 8;
-
     private const RegexOptions CompiledRegexOptions =
         RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture;
 
     private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
-
-    private static readonly HashSet<string> DiscoveredAnnouncementTokens = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly HashSet<string> DiscoveredPhishingTokens = new(StringComparer.OrdinalIgnoreCase);
-
-    private static readonly HashSet<string> DiscoveredTokenDenylist = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "sanctuary", "instanced", "inventory", "registration", "withdrawn", "interrupted", "projected",
-        "glamours", "materials", "selected", "following", "submersible", "subaquatic", "exploration",
-        "finalized", "aetherpool", "flickers", "gearsets", "updated", "submarine", "venture", "assign",
-        "retainer", "request", "friend", "unable", "craft", "added", "entered", "strength", "begins",
-        "report", "plate", "stylist", "tracker", "active", "quick", "return", "cairn", "glow",
-        "selling", "markets"
-    };
 
     private static readonly Regex EnglishWorldGreeting =
         new(@"^welcome to .+!$", CompiledRegexOptions, RegexTimeout);
@@ -54,41 +37,6 @@ public static class ServerAnnouncementCatalog
         "hameçonnage",
         "フィッシング"
     ];
-
-    public static bool IsLoaded { get; private set; }
-
-    public static int DiscoveredTokenCount => DiscoveredAnnouncementTokens.Count + DiscoveredPhishingTokens.Count;
-
-    public static void Load(IDataManager dataManager, IPluginLog log) =>
-        Load(dataManager.GetExcelSheet<Lobby>(), dataManager.GetExcelSheet<Addon>(),
-            dataManager.GetExcelSheet<LogMessage>(), log);
-
-    internal static void Load(IEnumerable<Lobby>? lobby, IEnumerable<Addon>? addon,
-        IEnumerable<LogMessage>? logMessages, IPluginLog log)
-    {
-        DiscoveredAnnouncementTokens.Clear();
-        DiscoveredPhishingTokens.Clear();
-        IsLoaded = false;
-
-        try
-        {
-            ScanLobbySheet(lobby, log);
-            ScanAddonSheet(addon, log);
-            ScanLogMessageSheet(logMessages, log);
-            AddHardcodedPhishingFallbacks();
-            IsLoaded = true;
-            if (DiscoveredTokenCount > 0)
-            {
-                log.Information(
-                    $"ServerAnnouncementCatalog: loaded {DiscoveredAnnouncementTokens.Count} announcement and " +
-                    $"{DiscoveredPhishingTokens.Count} phishing fragment(s) from Lumina.");
-            }
-        }
-        catch (Exception ex)
-        {
-            log.Error("ServerAnnouncementCatalog: failed to load: " + ex);
-        }
-    }
 
     public static bool IsWorldGreeting(string normalizedText)
     {
@@ -141,11 +89,7 @@ public static class ServerAnnouncementCatalog
             return true;
         }
 
-        if (ContainsAnyMarker(normalizedText, L10N.Get(ChatStrings.ServerAnnouncementMarkers)))
-        {
-            return true;
-        }
-        return ContainsAnyDiscovered(normalizedText, DiscoveredAnnouncementTokens);
+        return ContainsAnyMarker(normalizedText, L10N.Get(ChatStrings.ServerAnnouncementMarkers));
     }
 
     public static bool IsPhishingWarning(string normalizedText)
@@ -160,11 +104,8 @@ public static class ServerAnnouncementCatalog
         {
             return true;
         }
-        if (ContainsAnyMarker(stripped, L10N.Get(ChatStrings.ServerPhishingMarkers)))
-        {
-            return true;
-        }
-        return ContainsAnyDiscovered(stripped, DiscoveredPhishingTokens);
+        return ContainsAnyMarker(stripped, L10N.Get(ChatStrings.ServerPhishingMarkers)) ||
+               ContainsAnyMarker(stripped, HardcodedPhishingTokens);
     }
 
     private static bool MatchesPhishingPatterns(string normalizedText) =>
@@ -185,23 +126,6 @@ public static class ServerAnnouncementCatalog
                 }
             }
             else if (ContainsTokenAsWord(normalizedText, marker))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool ContainsAnyDiscovered(string normalizedText, IEnumerable<string> tokens)
-    {
-        foreach (var token in tokens)
-        {
-            if (DiscoveredTokenDenylist.Contains(token))
-            {
-                continue;
-            }
-            if (ContainsTokenAsWord(normalizedText, token))
             {
                 return true;
             }
@@ -235,97 +159,4 @@ public static class ServerAnnouncementCatalog
 
     private static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c is '_' or '\'';
 
-    private static void ScanLobbySheet(IEnumerable<Lobby>? rows, IPluginLog log)
-    {
-        if (rows is null)
-        {
-            log.Warning("ServerAnnouncementCatalog: Lumina sheet 'Lobby' was not available.");
-            return;
-        }
-
-        foreach (var row in rows)
-        {
-            var template = row.Text;
-            ScanTemplateText(template.ExtractText());
-        }
-    }
-
-    private static void ScanAddonSheet(IEnumerable<Addon>? rows, IPluginLog log)
-    {
-        if (rows is null)
-        {
-            log.Warning("ServerAnnouncementCatalog: Lumina sheet 'Addon' was not available.");
-            return;
-        }
-
-        foreach (var row in rows)
-        {
-            var template = row.Text;
-            ScanTemplateText(template.ExtractText());
-        }
-    }
-
-    private static void ScanLogMessageSheet(IEnumerable<LogMessage>? rows, IPluginLog log)
-    {
-        if (rows is null)
-        {
-            log.Warning("ServerAnnouncementCatalog: Lumina sheet 'LogMessage' was not available.");
-            return;
-        }
-
-        foreach (var row in rows)
-        {
-            var template = row.Text;
-            ScanTemplateText(template.ExtractText());
-        }
-    }
-
-    private static void AddHardcodedPhishingFallbacks()
-    {
-        foreach (var token in HardcodedPhishingTokens)
-        {
-            DiscoveredPhishingTokens.Add(token);
-        }
-    }
-
-    private static void ScanTemplateText(string? text)
-    {
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return;
-        }
-
-        var lower = text.ToLowerInvariant();
-        if (lower.Contains("sqex.to", StringComparison.Ordinal))
-        {
-            AddDiscoveredTokens(text, DiscoveredAnnouncementTokens);
-        }
-
-        if (IsPhishingSeed(lower))
-        {
-            AddDiscoveredTokens(text, DiscoveredPhishingTokens);
-        }
-    }
-
-    private static bool IsPhishingSeed(string lower) =>
-        lower.Contains("phishing", StringComparison.Ordinal) ||
-        lower.Contains("hameçonn", StringComparison.Ordinal) ||
-        lower.Contains("フィッシング", StringComparison.Ordinal) ||
-        (lower.Contains("tell", StringComparison.Ordinal) && lower.Contains("url", StringComparison.Ordinal));
-
-    private static void AddDiscoveredTokens(string templateText, HashSet<string> target)
-    {
-        foreach (var token in LogMessageTokenExtractor.Extract(templateText))
-        {
-            if (token.Length < MinDiscoveredTokenLength)
-            {
-                continue;
-            }
-            if (DiscoveredTokenDenylist.Contains(token))
-            {
-                continue;
-            }
-            target.Add(token);
-        }
-    }
 }

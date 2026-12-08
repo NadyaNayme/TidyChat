@@ -1,5 +1,7 @@
 using Dalamud.Game;
 using NUnit.Framework;
+using Dalamud.Game.Text;
+using TidyChat.Pipeline;
 using TidyChat.Utility;
 namespace TidyChat.Tests;
 
@@ -16,55 +18,49 @@ public class EnemyCastLogTests
     [TearDown]
     public void TearDown() => EnemyCastLogHelper.Clear();
 
+    private static GameMessage Cast(uint id, string actor, string ability, XivChatRelationKind source) =>
+        new(id, [0], source, XivChatRelationKind.None, actor, ability);
+
     [Test]
     public void Readies_then_matching_uses_is_suppressed()
     {
-        var readies = EnemyCastLogHelper.Handle("kefka readies future's end.");
+        var readies = EnemyCastLogHelper.Handle(Cast(501, "kefka", "future's end", XivChatRelationKind.EngagedEnemy), false);
         Assert.That(readies, Is.EqualTo(EnemyCastLogAction.RecordReadies));
 
-        var uses = EnemyCastLogHelper.Handle("kefka uses future's end.");
-        Assert.That(uses, Is.EqualTo(EnemyCastLogAction.SuppressUses));
-    }
-
-    [Test]
-    public void Readies_then_multi_hit_uses_is_suppressed()
-    {
-        EnemyCastLogHelper.Handle("kefka readies future's end.");
-
-        var uses = EnemyCastLogHelper.Handle("kefka uses future's end. (2x)");
+        var uses = EnemyCastLogHelper.Handle(Cast(533, "kefka", "future's end", XivChatRelationKind.EngagedEnemy), false);
         Assert.That(uses, Is.EqualTo(EnemyCastLogAction.SuppressUses));
     }
 
     [Test]
     public void Instant_uses_without_readies_is_not_suppressed_by_default()
     {
-        var uses = EnemyCastLogHelper.Handle("kefka uses spellwave.");
+        var uses = EnemyCastLogHelper.Handle(Cast(533, "kefka", "spellwave", XivChatRelationKind.EngagedEnemy), false);
         Assert.That(uses, Is.EqualTo(EnemyCastLogAction.None));
     }
 
     [Test]
     public void Instant_uses_without_readies_is_suppressed_when_enabled()
     {
-        var uses = EnemyCastLogHelper.Handle("kefka uses spellwave.", true);
+        var uses = EnemyCastLogHelper.Handle(Cast(533, "kefka", "spellwave", XivChatRelationKind.EngagedEnemy), true);
         Assert.That(uses, Is.EqualTo(EnemyCastLogAction.SuppressUses));
     }
 
     [Test]
     public void Player_readies_and_uses_are_ignored()
     {
-        Assert.That(EnemyCastLogHelper.Handle("you readies cure."), Is.EqualTo(EnemyCastLogAction.None));
-        Assert.That(EnemyCastLogHelper.Handle("you use cure."), Is.EqualTo(EnemyCastLogAction.None));
+        Assert.That(EnemyCastLogHelper.Handle(Cast(501, "you", "cure", XivChatRelationKind.LocalPlayer), false), Is.EqualTo(EnemyCastLogAction.None));
+        Assert.That(EnemyCastLogHelper.Handle(Cast(533, "you", "cure", XivChatRelationKind.LocalPlayer), false), Is.EqualTo(EnemyCastLogAction.None));
     }
 
     [Test]
     public void New_readies_updates_pending_cast_for_actor()
     {
-        EnemyCastLogHelper.Handle("kefka readies future's end.");
+        EnemyCastLogHelper.Handle(Cast(501, "kefka", "future's end", XivChatRelationKind.EngagedEnemy), false);
 
-        EnemyCastLogHelper.Handle("kefka readies all things ending.");
+        EnemyCastLogHelper.Handle(Cast(501, "kefka", "all things ending", XivChatRelationKind.EngagedEnemy), false);
 
-        Assert.That(EnemyCastLogHelper.Handle("kefka uses future's end."), Is.EqualTo(EnemyCastLogAction.None));
-        Assert.That(EnemyCastLogHelper.Handle("kefka uses all things ending."),
+        Assert.That(EnemyCastLogHelper.Handle(Cast(533, "kefka", "future's end", XivChatRelationKind.EngagedEnemy), false), Is.EqualTo(EnemyCastLogAction.None));
+        Assert.That(EnemyCastLogHelper.Handle(Cast(533, "kefka", "all things ending", XivChatRelationKind.EngagedEnemy), false),
             Is.EqualTo(EnemyCastLogAction.SuppressUses));
     }
 

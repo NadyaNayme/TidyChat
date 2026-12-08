@@ -71,13 +71,9 @@ internal static class SettingsSearchIndex
 
         var lineHits = entries.Where(entry => entry.Property is { } property &&
                                               SettingsPages.RulesFor(property).Any(rule => !IsEmoteRule(rule) &&
-                                                  RuleMatcher.MatchesText(rule, normalized, out _))).ToList();
-        if (lineHits.Count == 0)
-        {
-            lineHits = [.. entries.Where(entry => entry.Property is { } property &&
-                                                  SettingsPages.RulesFor(property).Any(rule =>
-                                                      rule.LogMessageIds?.Any(id => LogMessageCatalog.Matches(id, normalized)) == true))];
-        }
+                                                  (rule.LogMessageIds is { Length: > 0 } ids
+                                                      ? ids.Any(id => LogMessageCatalog.Matches(id, normalized))
+                                                      : RuleMatcher.MatchesText(rule, normalized))));
         return textHits.Concat(lineHits).Distinct();
     }
 

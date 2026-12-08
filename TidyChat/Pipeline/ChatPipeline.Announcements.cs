@@ -23,8 +23,7 @@ internal sealed partial class ChatPipeline
 
         var isWorldGreeting = ServerAnnouncementCatalog.IsWorldGreeting(normalizedText);
         var isAnnouncement = ServerAnnouncementCatalog.IsAnnouncement(normalizedText);
-        if ((!isWorldGreeting && !isAnnouncement) ||
-            IsProtectedByActiveShowRule(chatType, normalizedText, message.Message.TextValue, out _))
+        if (!isWorldGreeting && !isAnnouncement)
         {
             return ServerAnnouncementChatAction.None;
         }

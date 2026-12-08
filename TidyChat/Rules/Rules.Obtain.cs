@@ -21,11 +21,7 @@ public static partial class Rules
             Name = "ShowObtainedQuestItems",
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedQuestItems,
-            LogMessageIds = [1232],
-            Numbers = [1259],
-            StringChecks = [ChatStrings.QuestItemObtain],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
+            LogMessageIds = [1259],
         },
         new()
         {
@@ -33,8 +29,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedQuestItems,
             LogMessageIds = [2031],
-            Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -42,9 +36,6 @@ public static partial class Rules
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [1606],
-            StringChecks = [ChatStrings.ObtainedSingleItem],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -52,8 +43,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [743],
-            StringChecks = [ChatStrings.ItemBoundToYou],
-            Pattern = PatternKind.StringMatch
         },
         new()
         {
@@ -61,9 +50,6 @@ public static partial class Rules
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [1607],
-            StringChecks = [ChatStrings.ObtainedItemQuantity],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -71,9 +57,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [3617],
-            StringChecks = [ChatStrings.ObtainedGearPiece],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -81,9 +64,6 @@ public static partial class Rules
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [750, 3208],
-            StringChecks = [ChatStrings.ObtainedSingleItem],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -91,9 +71,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [3208],
-            StringChecks = [ChatStrings.ObtainedSingleItem],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -101,9 +78,6 @@ public static partial class Rules
             Channel = ChatType.LootNotice,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [751],
-            StringChecks = [ChatStrings.ObtainedItemQuantity],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -111,9 +85,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => !c.HideInventoryItemAdded,
             LogMessageIds = [789],
-            StringChecks = [ChatStrings.InventoryItemAdded],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -122,9 +93,6 @@ public static partial class Rules
             Setting = c => c.HideInventoryItemAdded,
             Kind = RuleKind.Hide,
             LogMessageIds = [789],
-            StringChecks = [ChatStrings.InventoryItemAdded],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -132,9 +100,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowObtainedItems,
             LogMessageIds = [720],
-            StringChecks = [ChatStrings.DiscardedItem],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -147,9 +112,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedGil,
             Kind = RuleKind.Hide,
             LogMessageIds = [1605, 1258, 1417],
-            StringChecks = [ChatStrings.ObtainedGilMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Gil
         },
         new()
@@ -159,9 +121,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedGil,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainedGilMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Gil
         },
         new()
@@ -171,9 +130,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedGil,
             Kind = RuleKind.Hide,
             LogMessageIds = [1798, 10923],
-            StringChecks = [ChatStrings.ReceivedGilMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -182,11 +138,8 @@ public static partial class Rules
             Setting = c => c.HideObtainedWolfMarks,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainWolfMarks],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Item,
-            ObtainMarkerItemId = ItemMarkerCatalog.Items.WolfMarks
+            ObtainMarkerItemId = GameItems.WolfMarks
         },
         new()
         {
@@ -195,8 +148,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedSeals,
             Kind = RuleKind.Hide,
             LogMessageIds = [1300],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Seal
         },
         new()
@@ -206,8 +157,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedSeals,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Seal
         },
         new()
@@ -217,11 +166,8 @@ public static partial class Rules
             Setting = c => c.HideObtainedVenture,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainVentureMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Item,
-            ObtainMarkerItemId = ItemMarkerCatalog.Items.Venture
+            ObtainMarkerItemId = GameItems.Venture
         }
     ];
 
@@ -234,11 +180,8 @@ public static partial class Rules
             Setting = c => c.HideObtainedAlliedSeals,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainAlliedSealsMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Item,
-            ObtainMarkerItemId = ItemMarkerCatalog.Items.AlliedSeals
+            ObtainMarkerItemId = GameItems.AlliedSeals
         },
         new()
         {
@@ -247,7 +190,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedAlliedSeals,
             Kind = RuleKind.Hide,
             LogMessageIds = [4413],
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -256,11 +198,8 @@ public static partial class Rules
             Setting = c => c.HideObtainedCenturioSeals,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainCenturioSealsMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Item,
-            ObtainMarkerItemId = ItemMarkerCatalog.Items.CenturioSeals
+            ObtainMarkerItemId = GameItems.CenturioSeals
         },
         new()
         {
@@ -269,7 +208,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedCenturioSeals,
             Kind = RuleKind.Hide,
             LogMessageIds = [5200],
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -278,11 +216,8 @@ public static partial class Rules
             Setting = c => c.HideObtainedNuts,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainNutsMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Item,
-            ObtainMarkerItemId = ItemMarkerCatalog.Items.Nuts
+            ObtainMarkerItemId = GameItems.Nuts
         },
         new()
         {
@@ -291,7 +226,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedNuts,
             Kind = RuleKind.Hide,
             LogMessageIds = [5202],
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -303,12 +237,8 @@ public static partial class Rules
             Channel = ChatType.Error,
             Setting = c => c.HideTomestoneWeeklyCap,
             Kind = RuleKind.Hide,
-            NeedsWords = true,
             LogMessageIds = [2174],
             When = m => TidyChatPlugin.Tomestones.Any(t => t.ItemId == m.Item),
-            RegexChecks = [ChatStrings.TomestoneWeeklyCap],
-            Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -321,8 +251,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedTribalCurrency,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Tribal
         }
     ];
@@ -336,9 +264,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedMaterials,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainMaterialsMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Materials
         }
     ];
@@ -352,9 +277,6 @@ public static partial class Rules
             Setting = c => c.HideObtainedClusters,
             Kind = RuleKind.Hide,
             LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
-            StringChecks = [ChatStrings.ObtainClusterMarker],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true,
             ObtainMarker = ObtainMarker.Clusters
         }
     ];

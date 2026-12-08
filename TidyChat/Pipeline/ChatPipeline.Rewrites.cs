@@ -29,33 +29,11 @@ internal sealed partial class ChatPipeline
         return false;
     }
 
-    private void TryRewriteMarketBoardSaleMessage(IHandleableChatMessage message, ChatType chatType, string normalizedText,
-        GameMessage? game)
+    private void TryRewriteMarketBoardSaleMessage(IHandleableChatMessage message, GameMessage? game)
     {
-        if (!Configuration.BetterMarketBoardSaleMessage)
+        if (Configuration.BetterMarketBoardSaleMessage && game is { Id: 748, Values.Count: > 4 } sale)
         {
-            return;
-        }
-        if (ByNumber)
-        {
-            if (game is { Id: 748, Values.Count: > 4 } sale)
-            {
-                message.Message = MarketBoardSaleHelper.RewriteSale(message.Message, Configuration, sale.Values[4]) ?? message.Message;
-            }
-            return;
-        }
-        if (chatType is not ChatType.System and not ChatType.RetainerSale)
-        {
-            return;
-        }
-        if (!MarketBoardSaleHelper.IsMarketItemSoldText(normalizedText))
-        {
-            return;
-        }
-
-        if (MarketBoardSaleHelper.TryRewriteSaleMessage(message.Message, Configuration, normalizedText) is SeString rewritten)
-        {
-            message.Message = rewritten;
+            message.Message = MarketBoardSaleHelper.RewriteSale(message.Message, Configuration, sale.Values[4]) ?? message.Message;
         }
     }
 
@@ -66,20 +44,20 @@ internal sealed partial class ChatPipeline
         var customAllowed = Configuration.Whitelist.Count > 0 &&
                             IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue,
                                 extractedTextValue, normalizedText);
-        if (chatType is ChatType.Action && !customAllowed && TryCondenseEnemyCastLog(message, normalizedText, game))
+        if (chatType is ChatType.Action && !customAllowed && TryCondenseEnemyCastLog(message, game))
         {
             return true;
         }
 
         if (Configuration.BetterDutyCommenceMessage && chatType is ChatType.System &&
-            (ByNumber ? game?.Id == 1531 : L10N.Get(ChatStrings.DutyHasBegunRegex).IsMatch(normalizedText)))
+            game?.Id == 1531)
         {
             message.Message = Better.DutyCommence(message.Message, Configuration, normalizedText);
             return false;
         }
 
         if (Configuration.BetterInstanceMessage && chatType is ChatType.System &&
-            (ByNumber ? game?.Id == 1350 : LogMessageCatalog.MatchesWithFallback(1350, normalizedText, ChatStrings.InstancedArea)))
+            game?.Id == 1350)
         {
             message.Message = RewriteInstanceMessage(message.Message, Configuration);
             return false;
@@ -95,10 +73,7 @@ internal sealed partial class ChatPipeline
                 return true;
             }
 
-            if (ByNumber
-                    ? game?.Id == 4415
-                    : LogMessageCatalog.MatchesWithFallback(4415, normalizedText, ChatStrings.MarkBillObtain) ||
-                      L10N.Get(ChatStrings.MarkBillObtainRegex).IsMatch(normalizedText))
+            if (game?.Id == 4415)
             {
                 message.Message = Better.MarkBillObtain(message.Message, Configuration, normalizedText);
                 return false;
@@ -106,7 +81,7 @@ internal sealed partial class ChatPipeline
         }
 
         if (Configuration.BetterCommendationMessage && chatType is ChatType.System && !customAllowed &&
-            (ByNumber ? game?.Id == 926 : LogMessageCatalog.MatchesWithFallback(926, normalizedText, ChatStrings.PlayerCommendation)))
+            game?.Id == 926)
         {
             LogBlockedChat(["BetterCommendationMessage"], message.Message.TextValue);
             message.PreventOriginal();
@@ -124,25 +99,13 @@ internal sealed partial class ChatPipeline
 
         if (Configuration.BetterTreasureDungeonMessage && chatType is ChatType.System)
         {
-            if (ByNumber && game is { Id: 6998, Values.Count: > 0 } gate)
+            if (game is { Id: 6998, Values.Count: > 0 } gate)
             {
                 // the value counts from the gate to the 2nd chamber
                 TreasureDungeonHelper.RecordGateOpened(gate.Values[0] + 1);
                 return false;
             }
-            if (!ByNumber && L10N.Get(ChatStrings.ChamberOpens).IsMatch(normalizedText))
-            {
-                var match = L10N.Get(ChatStrings.ChamberOpens).Match(normalizedText);
-                if (match.Groups["chamber"].Success &&
-                    TreasureDungeonHelper.TryParseChamber(match.Groups["chamber"].Value, out var floor))
-                {
-                    TreasureDungeonHelper.RecordGateOpened(floor);
-                }
-
-                return false;
-            }
-
-            if (ByNumber ? game?.Id == 6999 : L10N.Get(ChatStrings.TrapTriggered).IsMatch(normalizedText))
+            if (game?.Id == 6999)
             {
                 if (TreasureDungeonHelper.TryGetExpulsionChamber(out var chamber))
                 {
@@ -169,18 +132,14 @@ internal sealed partial class ChatPipeline
         return false;
     }
 
-    private bool TryCondenseEnemyCastLog(IHandleableChatMessage message, string normalizedText, GameMessage? game)
+    private bool TryCondenseEnemyCastLog(IHandleableChatMessage message, GameMessage? game)
     {
         if (!Configuration.BetterEnemyCastLog)
         {
             return false;
         }
 
-        switch (!ByNumber
-                    ? EnemyCastLogHelper.Handle(normalizedText, Configuration.HideEnemyInstantCasts)
-                    : game is { } cast
-                        ? EnemyCastLogHelper.Handle(cast, Configuration.HideEnemyInstantCasts)
-                        : EnemyCastLogAction.None)
+        switch (game is { } cast ? EnemyCastLogHelper.Handle(cast, Configuration.HideEnemyInstantCasts) : EnemyCastLogAction.None)
         {
             case EnemyCastLogAction.RecordReadies:
                 return false;

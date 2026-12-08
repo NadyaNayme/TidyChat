@@ -5,15 +5,16 @@ public static partial class Rules
     // numbers the old word matching covered by accident; they join their option's rule when the words go
     private static readonly LocalizedFilterRule[] ExtraNumbers =
     [
-        new() { Name = "ShowGatheringAttempts", Channel = ChatType.GatheringSystem, Setting = c => c.ShowGatheringAttempts, Numbers = [1104] },
-        new() { Name = "ShowStellarMissionMessages", Channel = ChatType.System, Setting = c => c.ShowStellarMissionMessages, Numbers = [10765, 10777, 10778, 10780, 10782, 10783, 11152, 11544, 11548, 11561, 11587] },
-        new() { Name = "ShowStellarGpRecovery", Channel = ChatType.System, Setting = c => c.ShowStellarGpRecovery, Numbers = [11562] },
-        new() { Name = "ShowHostilePresence", Channel = ChatType.BattleSystem, Setting = c => c.ShowHostilePresence, Numbers = [5391] },
-        new() { Name = "ShowCosmicClassPointsAndDataset", Channel = ChatType.System, Setting = c => c.ShowCosmicClassPointsAndDataset, Numbers = [11549] },
-        new() { Name = "ShowFirstClearAward", Channel = ChatType.System, Setting = c => c.ShowFirstClearAward, Numbers = [4226] },
-        new() { Name = "ShowFishingFlavorText", Channel = ChatType.Gathering, Setting = c => c.ShowFishingFlavorText, Numbers = [3530, 3531, 5564, 5575, 5582, 5586] },
-        new() { Name = "ShowObtainedQuestItems", Channel = ChatType.System, Setting = c => c.ShowObtainedQuestItems, Numbers = [1422] },
-        new() { Name = "ShowObtainedItems", Channel = ChatType.System, Setting = c => c.ShowObtainedItems, Numbers = [1422] }
+        new() { Name = "ShowGatheringAttempts", Channel = ChatType.GatheringSystem, Setting = c => c.ShowGatheringAttempts, LogMessageIds = [1104] },
+        new() { Name = "ShowStellarMissionMessages", Channel = ChatType.System, Setting = c => c.ShowStellarMissionMessages, LogMessageIds = [10765, 10777, 10778, 10780, 10782, 10783, 11152, 11544, 11548, 11561, 11587] },
+        new() { Name = "ShowStellarGpRecovery", Channel = ChatType.System, Setting = c => c.ShowStellarGpRecovery, LogMessageIds = [11562] },
+        new() { Name = "ShowHostilePresence", Channel = ChatType.BattleSystem, Setting = c => c.ShowHostilePresence, LogMessageIds = [5391] },
+        new() { Name = "ShowCosmicClassPointsAndDataset", Channel = ChatType.System, Setting = c => c.ShowCosmicClassPointsAndDataset, LogMessageIds = [11549] },
+        new() { Name = "ShowFirstClearAward", Channel = ChatType.System, Setting = c => c.ShowFirstClearAward, LogMessageIds = [4226] },
+        new() { Name = "ShowFishingFlavorText", Channel = ChatType.Gathering, Setting = c => c.ShowFishingFlavorText, LogMessageIds = [3530, 3531, 5564, 5575, 5582, 5586] },
+        new() { Name = "ShowObtainedQuestItems", Channel = ChatType.System, Setting = c => c.ShowObtainedQuestItems, LogMessageIds = [1422] },
+        new() { Name = "ShowObtainedItems", Channel = ChatType.System, Setting = c => c.ShowObtainedItems, LogMessageIds = [1422, 1495] },
+        new() { Name = "ShowJobChange", Channel = ChatType.System, Setting = c => c.ShowJobChange, LogMessageIds = [10958] }
     ];
 
     private static readonly LocalizedFilterRule[] NewOptions =

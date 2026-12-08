@@ -75,7 +75,6 @@ public class Configuration : IPluginConfiguration
 
     private void ApplyRuntimeSideEffects()
     {
-        TidyChatPlugin.ClearPendingLogMessageAllows();
         TidyChatPlugin.InstanceDtrBarUpdate(this);
     }
 
@@ -249,7 +248,6 @@ public class Configuration : IPluginConfiguration
     public bool ShowInvalidCommandError { get; set; } = true;
     public bool HideOrchestrionPlaying { get; set; } = false;
     public bool ShowVolumeControlMessages { get; set; } = false;
-    public bool ShowConfigChangeMessages { get; set; } = false;
     public bool ShowTripleTriadAllowed { get; set; } = false;
     public bool ShowTripleTriadNotAllowed { get; set; } = false;
     public ServerAnnouncementMode ServerAnnouncementMode { get; set; } = ServerAnnouncementMode.ShowAll;
@@ -360,7 +358,6 @@ public class Configuration : IPluginConfiguration
     public bool ShowAetherialReductionSands { get; set; } = true;
     public bool ShowAetherialReductionSuccess { get; set; } = true;
     public bool ShowAetherialReductionMinigame { get; set; } = true;
-    public bool ShowLocationAffects { get; set; } = true;
     public bool ShowGatheringStartEnd { get; set; } = true;
     public bool ShowGatheringYield { get; set; } = true;
     public bool ShowGatherersBoon { get; set; } = true;

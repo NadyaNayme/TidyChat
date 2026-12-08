@@ -10,9 +10,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowCommendations,
             LogMessageIds = [926],
-            StringChecks = [ChatStrings.PlayerCommendation],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -20,9 +17,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.InstancedAreaMessages,
             LogMessageIds = [1350],
-            StringChecks = [ChatStrings.InstancedArea],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -34,9 +28,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowInviteSent,
             LogMessageIds = [1],
-            StringChecks = [ChatStrings.InviteSent],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -44,9 +35,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowInviteeJoins,
             LogMessageIds = [60],
-            StringChecks = [ChatStrings.InviteeJoins],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -54,18 +42,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowLeftParty,
             LogMessageIds = [4, 69],
-            Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true
-        },
-        new()
-        {
-            Name = "ShowLeftParty",
-            Channel = ChatType.System,
-            Setting = c => c.ShowLeftParty,
-            LogMessageIds = [4, 69],
-            RegexChecks = [ChatStrings.LeftPartyRegex],
-            Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -73,9 +49,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDisband,
             LogMessageIds = [73],
-            StringChecks = [ChatStrings.PartyDisband],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -83,9 +56,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDissolved,
             LogMessageIds = [72],
-            StringChecks = [ChatStrings.PartyDissolved],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -93,9 +63,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDissolved,
             LogMessageIds = [7447],
-            StringChecks = [ChatStrings.PartyDissolved],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -103,9 +70,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowInvitedBy,
             LogMessageIds = [3],
-            StringChecks = [ChatStrings.InvitedBy],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -113,9 +77,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowInvitedBy,
             LogMessageIds = [1885],
-            StringChecks = [ChatStrings.FreeCompanyInviteReceived],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -123,9 +84,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowInvitedBy,
             LogMessageIds = [1895],
-            StringChecks = [ChatStrings.FreeCompanyInviteCanceled],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -133,9 +91,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowJoinParty,
             LogMessageIds = [61],
-            StringChecks = [ChatStrings.JoinParty],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -143,9 +98,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowJoinParty,
             LogMessageIds = [7444],
-            StringChecks = [ChatStrings.CrossWorldPartyFormed],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -157,8 +109,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowPartyCountdown,
             LogMessageIds = [5255, 5256, 5260, 5261, 5264],
-            Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -170,8 +120,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3790, 3791, 3794],
-            Pattern = PatternKind.None,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -179,9 +127,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3790],
-            RegexChecks = [ChatStrings.ReadyCheckCommencedRegex],
-            Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -189,9 +134,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3791],
-            RegexChecks = [ChatStrings.ReadyCheckInitiatedRegex],
-            Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true
         },
         new()
         {
@@ -199,9 +141,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowReadyCheckMessages,
             LogMessageIds = [3794],
-            RegexChecks = [ChatStrings.ReadyCheckCompleteRegex],
-            Pattern = PatternKind.RegexMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 
@@ -213,9 +152,6 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.ShowOfferedTeleport,
             LogMessageIds = [440],
-            StringChecks = [ChatStrings.OfferedTeleport],
-            Pattern = PatternKind.StringMatch,
-            PreferLogMessageCatalog = true
         }
     ];
 }

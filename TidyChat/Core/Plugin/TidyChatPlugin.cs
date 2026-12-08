@@ -45,8 +45,6 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     public static IReadOnlyList<TomestoneInfo> Tomestones { get; internal set; } = [];
     public static IReadOnlyList<TomestoneInfo> TribalCurrencies { get; internal set; } = [];
 
-    public static IReadOnlySet<string> FishingFlavorMessages { get; internal set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
     internal Configuration Configuration
     {
         get => _chat.Configuration;

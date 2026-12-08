@@ -23,24 +23,6 @@ internal static class EnemyCastLogHelper
         }
     }
 
-    internal static EnemyCastLogAction Handle(string normalizedText, bool hideInstantUses = false)
-    {
-        if (TryMatchReadies(normalizedText, out var readiesActor, out var readiesAbility))
-        {
-            RememberReadies(readiesActor, readiesAbility);
-            return EnemyCastLogAction.RecordReadies;
-        }
-
-        if (TryMatchUses(normalizedText, out var usesActor, out var usesAbility) &&
-            (ShouldSuppressUses(usesActor, usesAbility) || hideInstantUses))
-        {
-            return EnemyCastLogAction.SuppressUses;
-        }
-
-        PruneExpired();
-        return EnemyCastLogAction.None;
-    }
-
     internal static EnemyCastLogAction Handle(GameMessage message, bool hideInstantUses)
     {
         if (!message.ByEnemy)
@@ -52,9 +34,12 @@ internal static class EnemyCastLogHelper
             RememberReadies(message.Actor, message.Action);
             return EnemyCastLogAction.RecordReadies;
         }
-        return message.Id == 533 && (ShouldSuppressUses(message.Actor, message.Action) || hideInstantUses)
-            ? EnemyCastLogAction.SuppressUses
-            : EnemyCastLogAction.None;
+        if (message.Id == 533 && (ShouldSuppressUses(message.Actor, message.Action) || hideInstantUses))
+        {
+            return EnemyCastLogAction.SuppressUses;
+        }
+        PruneExpired();
+        return EnemyCastLogAction.None;
     }
 
     private static bool ShouldSuppressUses(string actor, string ability)
@@ -110,36 +95,6 @@ internal static class EnemyCastLogHelper
                 }
             }
         }
-    }
-
-    private static bool TryMatchReadies(string normalizedText, out string actor, out string ability)
-    {
-        actor = string.Empty;
-        ability = string.Empty;
-        var match = L10N.Get(ChatStrings.CombatEnemyReadiesRegex).Match(normalizedText);
-        if (!match.Success)
-        {
-            return false;
-        }
-
-        actor = match.Groups["actor"].Value;
-        ability = match.Groups["ability"].Value;
-        return true;
-    }
-
-    private static bool TryMatchUses(string normalizedText, out string actor, out string ability)
-    {
-        actor = string.Empty;
-        ability = string.Empty;
-        var match = L10N.Get(ChatStrings.CombatEnemyUsesRegex).Match(normalizedText);
-        if (!match.Success)
-        {
-            return false;
-        }
-
-        actor = match.Groups["actor"].Value;
-        ability = match.Groups["ability"].Value;
-        return true;
     }
 
     private static string NormalizeActor(string actor) => actor.Trim().ToLower(CultureInfo.CurrentCulture);

@@ -3,37 +3,6 @@ namespace TidyChat;
 
 public static partial class ChatStrings
 {
-    public static readonly LocalizedStrings UserLogout = new()
-    {
-        Jpn = ["がオフラインになりました"],
-        Eng = ["gone", "offline"],
-        Deu = ["ausgeloggt"],
-        Fra = ["NeedsLocalization"]
-    };
-
-    public static readonly LocalizedStrings UserLoggedOut = new()
-    {
-        Jpn = ["freecompany", "がログアウトしました"],
-        Eng = ["logged", "out"],
-        Deu = ["ausgeloggt"],
-        Fra = ["NeedsLocalization"]
-    };
-
-    public static readonly LocalizedStrings FreeCompanyInviteReceived = new()
-    {
-        Jpn = ["からフリーカンパニーに招待されました"],
-        Eng = ["free", "company", "invite", "received"],
-        Deu = ["wurdest", "gesellschaft", "eingeladen"],
-        Fra = ["invité", "rejoindre", "compagnie"]
-    };
-
-    public static readonly LocalizedStrings FreeCompanyInviteCanceled = new()
-    {
-        Jpn = ["からのフリーカンパニー招待がキャンセルされました"],
-        Eng = ["free", "company", "invite", "canceled"],
-        Deu = ["einladung", "gesellschaft", "abgebrochen"],
-        Fra = ["invitation", "rejoindre", "compagnie"]
-    };
 
     public static readonly LocalizedStrings CompanyActionExpired = new()
     {

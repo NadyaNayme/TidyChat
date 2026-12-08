@@ -166,10 +166,4 @@ internal sealed partial class ChatPipeline
         }
     }
 
-    internal static bool CustomFilterMatchesLogMessageText(PlayerName entry, ChatType chatType, string rawTextValue,
-        string extractedTextValue, string normalizedText)
-    {
-        var empty = new SeString();
-        return CustomFilterMatches(empty, empty, entry, chatType, rawTextValue, extractedTextValue, normalizedText);
-    }
 }

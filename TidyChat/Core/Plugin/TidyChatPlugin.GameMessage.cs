@@ -14,7 +14,11 @@ public sealed partial class TidyChatPlugin
             return null;
         }
 
-        ref var item = ref module->LogMessageQueue[0];
+        return FromQueue(ref module->LogMessageQueue[0]);
+    }
+
+    private static GameMessage FromQueue(ref LogMessageQueueItem item)
+    {
         var values = new int[item.Parameters.Count];
         for (var i = 0; i < values.Length; i++)
         {

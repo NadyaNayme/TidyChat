@@ -47,13 +47,4 @@ public class TemplateTokenBoundaryTests
         Assert.That(item.OpenStart, Is.False);
         Assert.That(item.OpenEnd, Is.True);
     }
-
-    [Test]
-    public void Template_with_one_short_word_cannot_identify_a_line_by_text()
-    {
-        // "line" is the only fixed word in 1110, so it also matched bait lines
-        Assert.That(LogMessageCatalog.Matches(1110, "you apply a robber ball to your line."), Is.True);
-        Assert.That(LogMessageCatalog.MatchesAnyDistinctive([1110], "you apply a robber ball to your line."), Is.False);
-        Assert.That(LogMessageCatalog.MatchesAnyDistinctive([7256], "the map for this floor has been revealed!"), Is.True);
-    }
 }

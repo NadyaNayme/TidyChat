@@ -39,53 +39,6 @@ internal struct RuleLadder
         _showOff is { } off ? (LadderResult.ShowOff, off.Rule, off.Detail) :
         (LadderResult.None, null, null);
 
-    public static (string Rule, string? Detail)? ForcedShow(Configuration config, ChatType? channel,
-        uint? logMessageId, string normalizedText, string? displayText = null)
-    {
-        if (CosmicExplorationFilterHelper.GetActiveCosmicRuleName(config, normalizedText) is { } cosmicRule)
-        {
-            return (cosmicRule, null);
-        }
-
-        if (logMessageId is { } id
-                ? CosmicExplorationFilterHelper.IsGpRecoveryLogMessageAllowed(config, id, normalizedText)
-                : CosmicExplorationFilterHelper.IsGpRecoveryAllowed(config, normalizedText))
-        {
-            return ("ShowStellarGpRecovery", null);
-        }
-
-        if (LootFilterHelper.ShouldShowOtherPlayerObtain(config, channel, normalizedText))
-        {
-            return ("HideOthersObtain", "other-player obtain (show on)");
-        }
-
-        if (MarketBoardSaleHelper.ShouldAllowImprovedMarketSale(config, normalizedText, displayText ?? normalizedText))
-        {
-            return (nameof(Configuration.BetterMarketBoardSaleMessage), null);
-        }
-
-        if (config.BetterSayReminder && channel is ChatType.System && Better.IsQuestSayReminder(normalizedText))
-        {
-            return (nameof(Configuration.BetterSayReminder), null);
-        }
-
-        // chat lines have no number, so 1231 and 5180 stand in for rolls and lots
-        if (logMessageId is not null || channel is ChatType.LootRoll)
-        {
-            if (LootFilterHelper.ShouldShowOtherPlayerLootRoll(config, logMessageId ?? 1231, normalizedText))
-            {
-                return ("ShowOthersLootRoll", null);
-            }
-
-            if (LootFilterHelper.ShouldShowOtherPlayerCastLot(config, logMessageId ?? 5180, normalizedText))
-            {
-                return ("ShowOthersCastLot", null);
-            }
-        }
-
-        return null;
-    }
-
     public static bool HiddenByDefault(ChatType chatType) =>
         chatType is not (ChatType.Error or ChatType.LootNotice) && IsSpammyChannel(chatType);
 

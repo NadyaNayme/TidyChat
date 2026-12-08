@@ -1339,9 +1339,6 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Section_System_Other" xml:space="preserve">
     <value>Other</value>
   </data>
-  <data name="Setting_ShowConfigChangeMessages" xml:space="preserve">
-    <value>Settings change confirmations</value>
-  </data>
   <data name="Page_Progress" xml:space="preserve">
     <value>Progress</value>
   </data>
@@ -1590,9 +1587,6 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
     <value>Begin and finish gathering</value>
-  </data>
-  <data name="Setting_ShowLocationAffects" xml:space="preserve">
-    <value>Location effects on gathering</value>
   </data>
   <data name="Setting_ShowGatheringYield" xml:space="preserve">
     <value>Location effects on yield</value>

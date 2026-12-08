@@ -22,14 +22,14 @@ public class QuestSayReminderMatchingTests
     public void Current_keyboard_wording_matches_show_rule()
     {
         var rule = FindSayReminderRule();
-        Assert.That(RuleMatcher.MatchesText(rule, CurrentKeyboardLine, out _), Is.True);
+        Assert.That(RuleMatcher.MatchesText(rule, CurrentKeyboardLine), Is.True);
     }
 
     [Test]
     public void Legacy_phrase_containing_wording_still_matches()
     {
         var rule = FindSayReminderRule();
-        Assert.That(RuleMatcher.MatchesText(rule, LegacyPhraseContainingLine, out _), Is.True);
+        Assert.That(RuleMatcher.MatchesText(rule, LegacyPhraseContainingLine), Is.True);
     }
 
     [Test]
@@ -44,7 +44,7 @@ public class QuestSayReminderMatchingTests
     {
         var rule = FindSayReminderRule();
         Assert.That(
-            RuleMatcher.MatchesText(rule, "you change to paladin.", out _),
+            RuleMatcher.MatchesText(rule, "you change to paladin."),
             Is.False);
     }
 

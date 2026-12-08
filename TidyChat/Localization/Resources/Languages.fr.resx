@@ -1157,9 +1157,6 @@
   <data name="Setting_ShowActiveHelpEntry" xml:space="preserve">
     <value>Nouveaux articles du tutoriel</value>
   </data>
-  <data name="Setting_ShowConfigChangeMessages" xml:space="preserve">
-    <value>Confirmations de modification des paramètres</value>
-  </data>
   <data name="Setting_ShowGainExperience" xml:space="preserve">
     <value>Expérience obtenue</value>
   </data>
@@ -1300,9 +1297,6 @@
   </data>
   <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
     <value>Début et fin de la récolte</value>
-  </data>
-  <data name="Setting_ShowLocationAffects" xml:space="preserve">
-    <value>Effets du lieu sur la récolte</value>
   </data>
   <data name="Setting_ShowGatheringYield" xml:space="preserve">
     <value>Effets du lieu sur la quantité récoltée</value>
