@@ -1,6 +1,6 @@
 using Dalamud.Game;
-using NUnit.Framework;
 using Dalamud.Game.Text;
+using NUnit.Framework;
 using TidyChat.Pipeline;
 using TidyChat.Utility;
 namespace TidyChat.Tests;

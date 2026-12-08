@@ -1,11 +1,9 @@
-using Dalamud.Game;
 using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
 using Lumina.Text.Payloads;
 using Lumina.Text.ReadOnly;
 using System.Text;
 using System.Text.RegularExpressions;
-using TidyChat.Localization.Data;
 namespace TidyChat.Data;
 
 public static partial class LogMessageCatalog

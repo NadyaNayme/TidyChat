@@ -1,10 +1,6 @@
-using ChatTwo.Code;
-using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using System.Text;
 using System.Threading;
-using TidyChat.Data;
-using static TidyChat.TidyChatPlugin;
 namespace TidyChat.Pipeline;
 
 internal sealed partial class ChatPipeline

@@ -1,4 +1,3 @@
-using static TidyChat.TidyChatPlugin;
 namespace TidyChat.Pipeline;
 
 internal enum ServerAnnouncementChatAction : byte

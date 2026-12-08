@@ -1,13 +1,10 @@
-using Dalamud.Bindings.ImGui;
 using Dalamud.Game;
-using System.Text.RegularExpressions;
 using TidyStrings = TidyChat.Utility.InternalStrings;
 
 namespace TidyChat.Utility;
 
 internal static class BetterStrings
 {
-    // replaced in tests, where ImGui isn't running
     internal static Action<string> SetClipboard { get; set; } = static text => ImGui.SetClipboardText(text);
 
     public static bool IsQuestSayReminder(string normalizedText) =>
@@ -108,7 +105,7 @@ internal static class BetterStrings
     public static string InstanceIcon(uint instance) =>
         ((SeIconChar)((int)SeIconChar.Instance1 + (int)instance - 1)).ToIconString();
 
-    public static SeString Instances(SeString message, Configuration configuration)
+    public static SeString Instances(Configuration configuration)
     {
         try
         {

@@ -96,7 +96,6 @@ internal static class NumberDecider
                                       decidingRule is "ShowGatheringCollectableObtains" => Allow("ShowObtainedItems"),
             LadderResult.ShowOff => Block(decidingRule),
             _ when AllShowOptionsOff(numberRules, config) => Block(numberRules[0].Name),
-            // every other item you get belongs to the general option
             _ when channel is ChatType.LootNotice && message.Item != 0 && numberRules.TrueForAll(rule => rule.IsHide) =>
                 config.ShowObtainedItems ? Allow("ShowObtainedItems") : Block("ShowObtainedItems"),
             _ => default
@@ -107,7 +106,6 @@ internal static class NumberDecider
     private static bool AllShowOptionsOff(List<LocalizedFilterRule> rules, Configuration config) =>
         rules.Exists(rule => !rule.IsHide) && rules.TrueForAll(rule => rule.IsHide || !rule.Setting(config));
 
-    // for lines the game prints without a message number, like quest hints
     public static LadderResult DecideByWords(ChatType channel, string normalizedText, Configuration config, out string? decidingRule)
     {
         var ladder = new RuleLadder();

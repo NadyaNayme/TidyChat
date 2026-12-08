@@ -1,8 +1,6 @@
 using System.Text.RegularExpressions;
-using System.Threading;
-using Flags = TidyChat.Utility.ChatFlags;
-
 using static TidyChat.TidyChatPlugin;
+using Flags = TidyChat.Utility.ChatFlags;
 namespace TidyChat.Pipeline;
 
 internal sealed partial class ChatPipeline
@@ -20,7 +18,7 @@ internal sealed partial class ChatPipeline
             {
                 if (!p.AllowMessage)
                 {
-                    CustomFilterCheck(message.Sender, message.Message, rawTextValue, extractedTextValue,
+                    CustomFilterCheck(message.Sender, rawTextValue, extractedTextValue,
                         normalizedText, ref isHandled, p, chatType);
                 }
             }
@@ -28,7 +26,7 @@ internal sealed partial class ChatPipeline
             {
                 if (p.AllowMessage)
                 {
-                    CustomFilterCheck(message.Sender, message.Message, rawTextValue, extractedTextValue,
+                    CustomFilterCheck(message.Sender, rawTextValue, extractedTextValue,
                         normalizedText, ref isHandled, p, chatType);
                 }
             }
@@ -40,7 +38,7 @@ internal sealed partial class ChatPipeline
         }
         catch (Exception ex)
         {
-            Log.Error("Error: Failed to evaluate Whitelist - " + ex);
+            Log.Error(ex, "Failed to evaluate custom filters");
         }
     }
 
@@ -51,7 +49,7 @@ internal sealed partial class ChatPipeline
              (Configuration.TargetingWhitelistPlayer &&
               message.TextValue.Contains(entry.FirstName, StringComparison.Ordinal))));
 
-    internal static bool CustomFilterMatches(SeString sender, SeString message, PlayerName entry, ChatType chatType,
+    internal static bool CustomFilterMatches(SeString sender, PlayerName entry, ChatType chatType,
         string rawTextValue, string extractedTextValue, string normalizedText)
     {
         if (string.IsNullOrWhiteSpace(entry.FirstName))
@@ -115,7 +113,7 @@ internal sealed partial class ChatPipeline
             {
                 continue;
             }
-            if (CustomFilterMatches(sender, message, p, chatType, rawTextValue, extractedTextValue, normalizedText))
+            if (CustomFilterMatches(sender, p, chatType, rawTextValue, extractedTextValue, normalizedText))
             {
                 return true;
             }
@@ -123,7 +121,7 @@ internal sealed partial class ChatPipeline
         return IsAboutAllowedPlayer(sender, message);
     }
 
-    private bool IsWhitelistedBlocked(SeString sender, SeString message, ChatType chatType, string rawTextValue,
+    private bool IsWhitelistedBlocked(SeString sender, ChatType chatType, string rawTextValue,
         string extractedTextValue, string normalizedText)
     {
         if (Configuration.Whitelist.Count == 0)
@@ -136,7 +134,7 @@ internal sealed partial class ChatPipeline
             {
                 continue;
             }
-            if (CustomFilterMatches(sender, message, p, chatType, rawTextValue, extractedTextValue, normalizedText))
+            if (CustomFilterMatches(sender, p, chatType, rawTextValue, extractedTextValue, normalizedText))
             {
                 return true;
             }
@@ -144,14 +142,14 @@ internal sealed partial class ChatPipeline
         return false;
     }
 
-    private void CustomFilterCheck(SeString sender, SeString message, string rawTextValue, string extractedTextValue,
+    private void CustomFilterCheck(SeString sender, string rawTextValue, string extractedTextValue,
         string normalizedText, ref bool isHandled, PlayerName playerOrMessage, ChatType chatType)
     {
         if (string.IsNullOrWhiteSpace(playerOrMessage.FirstName))
         {
             return;
         }
-        if (!CustomFilterMatches(sender, message, playerOrMessage, chatType, rawTextValue, extractedTextValue,
+        if (!CustomFilterMatches(sender, playerOrMessage, chatType, rawTextValue, extractedTextValue,
                 normalizedText))
         {
             return;

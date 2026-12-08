@@ -1,5 +1,4 @@
 using System.Threading;
-using static TidyChat.TidyChatPlugin;
 namespace TidyChat.Pipeline;
 
 internal sealed partial class ChatPipeline

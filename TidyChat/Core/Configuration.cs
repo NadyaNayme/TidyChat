@@ -79,8 +79,6 @@ public class Configuration : IPluginConfiguration
         TidyChatPlugin.InstanceDtrBarUpdate(this);
     }
 
-    #region Chat Filters
-
     public bool FilterSystemMessages { get; set; } = true;
     public bool FilterEmoteChannel { get; set; } = false;
     public bool FilterCustomEmoteChannel { get; set; } = false;
@@ -88,10 +86,6 @@ public class Configuration : IPluginConfiguration
     public bool FilterLootSpam { get; set; } = true;
     public bool FilterProgressSpam { get; set; } = true;
     public bool FilterCraftingSpam { get; set; } = true;
-
-    #endregion
-
-    #region Better Messaging
 
     public bool BetterInstanceMessage { get; set; } = true;
     public bool InstanceInDtrBar { get; set; } = false;
@@ -104,10 +98,6 @@ public class Configuration : IPluginConfiguration
     public bool BetterDutyCommenceMessage { get; set; } = false;
     public bool BetterEnemyCastLog { get; set; } = false;
     public bool HideEnemyInstantCasts { get; set; } = false;
-
-    #endregion
-
-    #region Whitelisted System Messages
 
     public bool ShowSRankHunt { get; set; } = true;
     public bool ShowSSRankHunt { get; set; } = true;
@@ -253,10 +243,6 @@ public class Configuration : IPluginConfiguration
     public bool ShowTripleTriadNotAllowed { get; set; } = false;
     public ServerAnnouncementMode ServerAnnouncementMode { get; set; } = ServerAnnouncementMode.ShowAll;
 
-    #endregion
-
-    #region Deep Dungeons
-
     public bool ShowObtainedPomander { get; set; } = true;
 
     public bool ShowTrapTriggered { get; set; } = false;
@@ -272,10 +258,6 @@ public class Configuration : IPluginConfiguration
     public bool ShowSenseAccursedHoard { get; set; } = true;
     public bool ShowDoNotSenseAccursedHoard { get; set; } = false;
     public bool ShowDiscoverAccursedHoard { get; set; } = true;
-
-    #endregion Deep Dungeons
-
-    #region Obtained Items
 
     public bool ShowObtainedItems { get; set; } = true;
     public bool HideInventoryItemAdded { get; set; } = true;
@@ -311,10 +293,6 @@ public class Configuration : IPluginConfiguration
     public IDictionary<uint, bool> HideTomestoneById { get; set; } = new Dictionary<uint, bool>();
     public IDictionary<uint, bool> HideTribalCurrencyById { get; set; } = new Dictionary<uint, bool>();
 
-    #endregion
-
-    #region Loot Rolls
-
     public bool ShowLootRoll { get; set; } = false;
     public bool ShowCastLot { get; set; } = false;
     public bool ShowOthersLootRoll { get; set; } = false;
@@ -322,17 +300,9 @@ public class Configuration : IPluginConfiguration
     public bool ShowOthersCastLot { get; set; } = false;
     public bool HideOthersObtain { get; set; } = false;
 
-    #endregion
-
-    #region Progression
-
     public bool ShowLevelUps { get; set; } = true;
     public bool ShowAbilityUnlock { get; set; } = true;
     public bool ShowOtherLevelUps { get; set; } = false;
-
-    #endregion
-
-    #region Crafting
 
     public bool ShowAttachedMateria { get; set; } = true;
 
@@ -349,10 +319,6 @@ public class Configuration : IPluginConfiguration
     public bool ShowAllOtherCrafting { get; set; } = false;
     public bool ShowCraftingBuffEffectGain { get; set; } = false;
     public bool ShowCraftingAbleToExecute { get; set; } = false;
-
-    #endregion
-
-    #region Gathering
 
     public bool FilterGatheringSpam { get; set; } = true;
     public bool ShowGatheringSenses { get; set; } = true;
@@ -392,8 +358,6 @@ public class Configuration : IPluginConfiguration
     public bool ShowCosmicContainers { get; set; } = false;
     public bool ShowCosmicClassPointsAndDataset { get; set; } = false;
     public bool ShowCosmicDailyProgress { get; set; } = false;
-
-    #endregion
 
     internal void ApplyPendingMigrations()
     {

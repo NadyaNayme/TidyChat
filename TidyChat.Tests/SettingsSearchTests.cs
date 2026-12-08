@@ -1,7 +1,6 @@
 using Dalamud.Game;
 using NUnit.Framework;
 using TidyChat.Data;
-using TidyChat.Localization.Data;
 using TidyChat.Settings.Search;
 
 namespace TidyChat.Tests;

@@ -127,7 +127,7 @@ internal class PluginUI : Window, IDisposable
 
         if (SettingsSearch.IsActive)
         {
-            SettingsSearchIndex.DrawResults(configuration);
+            SettingsSearchIndex.DrawResults();
             return;
         }
 

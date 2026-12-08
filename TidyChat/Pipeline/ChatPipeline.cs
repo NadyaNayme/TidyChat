@@ -1,6 +1,6 @@
 using System.Threading;
-using Flags = TidyChat.Utility.ChatFlags;
 using static TidyChat.TidyChatPlugin;
+using Flags = TidyChat.Utility.ChatFlags;
 namespace TidyChat.Pipeline;
 
 internal sealed partial class ChatPipeline
@@ -23,9 +23,9 @@ internal sealed partial class ChatPipeline
     internal Func<uint, string> KeyItemName { get; set; } = TidyChatPlugin.KeyItemName;
 
     internal Func<SeString, Configuration, SeString> RewriteInstanceMessage { get; set; } =
-        static (message, configuration) =>
+        static (_, configuration) =>
         {
-            var rewritten = Better.Instances(message, configuration);
+            var rewritten = Better.Instances(configuration);
             if (configuration.InstanceInDtrBar)
             {
                 InstanceDtrBarUpdate(configuration);
@@ -209,7 +209,7 @@ internal sealed partial class ChatPipeline
         if ((chatType is ChatType.StandardEmote && !Configuration.FilterEmoteChannel) ||
             (chatType is ChatType.CustomEmote && !Configuration.FilterCustomEmoteChannel))
         {
-            if (IsWhitelistedBlocked(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
+            if (IsWhitelistedBlocked(message.Sender, chatType, rawTextValue, extractedTextValue,
                     normalizedText) &&
                 !IsWhitelistedAllowed(message.Sender, message.Message, chatType, rawTextValue, extractedTextValue,
                     normalizedText))

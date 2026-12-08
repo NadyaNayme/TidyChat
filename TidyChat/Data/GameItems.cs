@@ -18,7 +18,7 @@ internal static partial class GameItems
     public static IReadOnlySet<uint> Materials { get; private set; } = new HashSet<uint>();
     public static IReadOnlySet<uint> SubmarineParts { get; private set; } = new HashSet<uint>();
 
-    // always the English sheets: the values sit at the same position in every language, only the text around them moves
+    // English sheets: the values sit at the same position in every language
     public static void Load(IEnumerable<LogMessage> englishMessages, IEnumerable<Item> englishItems)
     {
         s_itemPosition = englishMessages

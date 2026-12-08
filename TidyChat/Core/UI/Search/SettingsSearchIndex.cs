@@ -17,7 +17,7 @@ internal static class SettingsSearchIndex
     public static IReadOnlyList<string> FindMatchingIds(string query) =>
         [.. Find(query).Select(entry => entry.Property).OfType<string>().Distinct(StringComparer.Ordinal)];
 
-    public static void DrawResults(Configuration configuration)
+    public static void DrawResults()
     {
         var key = SettingsSearch.Query + "\n" + Languages.Culture?.Name;
         if (!string.Equals(key, s_resultsKey, StringComparison.Ordinal))

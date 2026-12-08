@@ -150,7 +150,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
         RegisterCommands();
     }
 
-    // Dalamud shows the help text given at registration, so a new language needs a new registration
+    // Dalamud keeps the help text from registration
     private void RegisterCommands()
     {
         CommandManager.RemoveHandler(SettingsCommand);

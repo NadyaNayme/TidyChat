@@ -1,8 +1,6 @@
 using ChatTwo.Code;
-using Dalamud.Game;
 using NUnit.Framework;
 using TidyChat.Pipeline;
-using TidyChat.Settings;
 namespace TidyChat.Tests;
 
 [TestFixture]

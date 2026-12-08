@@ -1,6 +1,5 @@
-using Flags = TidyChat.Utility.ChatFlags;
-
 using static TidyChat.TidyChatPlugin;
+using Flags = TidyChat.Utility.ChatFlags;
 namespace TidyChat.Pipeline;
 
 internal sealed partial class ChatPipeline
@@ -62,20 +61,18 @@ internal sealed partial class ChatPipeline
                 {
                     while (_chatHistory.Count >= Configuration.ChatHistoryLength)
                     {
-                        Log.Verbose("Chat history at limit; evicting oldest entry");
                         _chatHistory.Dequeue();
                     }
                     var expiresAt = Configuration.ChatHistoryTimer > 0
                         ? Clock.NowMs() + (Configuration.ChatHistoryTimer * 1000L)
                         : long.MaxValue;
                     _chatHistory.Enqueue((currentMessage, expiresAt));
-                    Log.Verbose("Added to chat history: " + currentMessage);
                 }
             }
         }
         catch (Exception ex)
         {
-            Log.Error("Error: Failed to handle Chat History - " + ex);
+            Log.Error(ex, "Failed to handle chat history");
         }
     }
 }

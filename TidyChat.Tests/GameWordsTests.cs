@@ -23,7 +23,6 @@ public partial class GameWordsTests
         _gameData = new GameData(sqpack, new LuminaOptions { DefaultExcelLanguage = Lumina.Data.Language.English });
     }
 
-    // every game row the English words find must also be found in the other client languages
     [Test]
     public void Word_rules_match_the_same_game_lines_in_every_language()
     {

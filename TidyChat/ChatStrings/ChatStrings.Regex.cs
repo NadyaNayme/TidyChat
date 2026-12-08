@@ -50,8 +50,6 @@ public static partial class ChatStrings
         Fra = new(@"^'?/[^\s,]+(?:,|\s|$)", RegexOptions, RegexTimeout)
     };
 
-    #region Housing
-
     public static readonly LocalizedRegex HousingLotteryMessageRegex = new()
     {
         Jpn = new(@"(?:番地の抽選に参加|抽選に参加中|応募番号|「ハウジング」タブ)", RegexOptions, RegexTimeout),
@@ -63,15 +61,4 @@ public static partial class ChatStrings
             RegexOptions, RegexTimeout),
         Fra = new(@"tirage au sort", RegexOptions, RegexTimeout)
     };
-
-    #endregion Housing
-
-    #region Party
-
-    #endregion Party
-
-    #region System
-
-    #endregion System
-
 }

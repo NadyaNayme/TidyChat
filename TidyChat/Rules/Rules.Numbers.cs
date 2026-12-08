@@ -2,7 +2,6 @@ namespace TidyChat;
 
 public static partial class Rules
 {
-    // numbers the old word matching covered by accident; they join their option's rule when the words go
     private static readonly LocalizedFilterRule[] ExtraNumbers =
     [
         new() { Name = "ShowGatheringAttempts", Channel = ChatType.GatheringSystem, Setting = c => c.ShowGatheringAttempts, LogMessageIds = [1104] },

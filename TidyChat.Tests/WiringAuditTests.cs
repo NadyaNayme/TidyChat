@@ -2,7 +2,6 @@ using NUnit.Framework;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using TidyChat.Localization.Data;
-using TidyChat.Localization.Resources;
 using TidyChat.Settings;
 namespace TidyChat.Tests;
 

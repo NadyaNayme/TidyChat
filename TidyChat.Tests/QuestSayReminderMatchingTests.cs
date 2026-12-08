@@ -1,6 +1,5 @@
 using Dalamud.Game;
 using NUnit.Framework;
-using TidyChat.Localization.Data;
 using TidyChat.Settings;
 using TidyChat.Utility;
 

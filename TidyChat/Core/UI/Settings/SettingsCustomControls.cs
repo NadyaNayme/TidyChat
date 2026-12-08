@@ -75,7 +75,7 @@ internal static class SettingsCustomControls
 
         foreach (var language in languages)
         {
-            // Dalamud only loads Korean and Chinese glyphs when Dalamud itself uses that language; without them the window is boxes
+            // Dalamud loads Korean and Chinese glyphs only when it uses that language itself
             if (CanDrawLanguage(language.Code, language.Name) && ImGui.Selectable(language.Name, string.Equals(language.Code, configuration.Language, StringComparison.Ordinal)))
             {
                 SetLanguage(configuration, language.Code);

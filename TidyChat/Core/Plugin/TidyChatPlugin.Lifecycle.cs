@@ -73,8 +73,7 @@ public sealed partial class TidyChatPlugin
             }
             catch (KeyNotFoundException)
             {
-                Log.Warning(
-                    "Something somehow somewhere went wrong but we don't want to crash on territory change");
+                Log.Warning($"No territory row for {e}; duty name not updated");
             }
         }
     }
@@ -245,7 +244,7 @@ public sealed partial class TidyChatPlugin
         }
         catch (Exception ex)
         {
-            Log.Error("Error: Failed to update Instance for DtrBarEntry - " + ex);
+            Log.Error(ex, "Failed to update the instance in the server info bar");
         }
     }
 }

@@ -1,7 +1,7 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
-using Lumina.Excel.Sheets;
 using FFXIVClientStructs.FFXIV.Component.Text;
+using Lumina.Excel.Sheets;
 namespace TidyChat;
 
 public sealed partial class TidyChatPlugin

@@ -1,18 +1,15 @@
 using ChatTwo.Code;
 using Dalamud.Game;
-using Dalamud.Game.Chat;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Plugin.Services;
 using Lumina;
 using Lumina.Excel.Sheets;
-using Lumina.Text.ReadOnly;
 using NUnit.Framework;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using System.Text.Json.Nodes;
 using TidyChat.Data;
 using TidyChat.Pipeline;
@@ -184,7 +181,6 @@ public class CorpusReplayTests
         }
     }
 
-    // with silencing on, a line stopped at the hook never reaches chat, so chat must hide it too
     [Test]
     public void Silenced_lines_are_hidden_in_chat()
     {
