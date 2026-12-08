@@ -165,5 +165,4 @@ internal sealed partial class ChatPipeline
                 : $"A message matching \"{playerOrMessage.FirstName}\" has been blocked.");
         }
     }
-
 }

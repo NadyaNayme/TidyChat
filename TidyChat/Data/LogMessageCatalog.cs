@@ -277,5 +277,4 @@ public static partial class LogMessageCatalog
                 $"for LogMessage ID(s): {string.Join(", ", rule.LogMessageIds)}");
         }
     }
-
 }

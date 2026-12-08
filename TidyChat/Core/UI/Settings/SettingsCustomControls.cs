@@ -59,7 +59,7 @@ internal static class SettingsCustomControls
     private static void DrawLanguageCombo(Configuration configuration)
     {
         var languages = UiLanguage.Supported;
-        var current = Array.FindIndex(languages, language => language.Code == configuration.Language);
+        var current = Array.FindIndex(languages, language => string.Equals(language.Code, configuration.Language, StringComparison.Ordinal));
         var automatic = SettingsPages.Text("Settings_LanguageAutomatic");
         ImGui.SetNextItemWidth(180 * ImGuiHelpers.GlobalScale);
         using var combo = ImRaii.Combo("##Language", current < 0 ? automatic : LanguageLabel(languages[current]));
@@ -76,7 +76,7 @@ internal static class SettingsCustomControls
         foreach (var language in languages)
         {
             // Dalamud only loads Korean and Chinese glyphs when Dalamud itself uses that language; without them the window is boxes
-            if (CanDrawLanguage(language.Code, language.Name) && ImGui.Selectable(language.Name, language.Code == configuration.Language))
+            if (CanDrawLanguage(language.Code, language.Name) && ImGui.Selectable(language.Name, string.Equals(language.Code, configuration.Language, StringComparison.Ordinal)))
             {
                 SetLanguage(configuration, language.Code);
             }

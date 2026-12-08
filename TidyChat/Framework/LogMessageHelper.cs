@@ -102,5 +102,4 @@ internal static class LogMessageHelper
             _ => false
         };
     }
-
 }
