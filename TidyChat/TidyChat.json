@@ -2,8 +2,8 @@
   "Author": "Nadya, Kagekazu",
   "Name": "Tidy Chat",
   "InternalName": "TidyChat",
-  "Punchline": "Cut down FFXIV chat spam with per-message toggles and shorter system lines.",
-  "Description": "Trim the messages FFXIV dumps into your chat log.\n\n  - Master filters for System, Progress, Loot, Obtained, Crafting, and Gathering\n  - Toggles for currencies, FC and retainer messages, level-ups, mount unlocks, orchestrion lines, deep dungeon pomanders, combat log categories, and more\n  - Shorter rewrites for instance entry, commendations, Novice Network, and treasure dungeon text\n  - Copies /say quest dialogue to your clipboard; can block emote spam from others\n  - Player whitelist, chat history deduplication, per-tomestone hides, and debug logging",
+  "Punchline": "Cut down FFXIV chat spam with per-message toggles and shorter system lines, in every game language.",
+  "Description": "Trim the messages FFXIV dumps into your chat log.\n\n  - Filters for the System, Progress, Loot, Obtained, Crafting and Gathering channels, with a toggle for almost every kind of message\n  - Works the same in English, German, French and Japanese: filters go by the game's own message numbers, not the words\n  - Shorter lines for instances, duty start, commendations, market sales, mark bills, the Novice Network, treasure dungeons and enemy casts\n  - Copies quest /say lines to your clipboard; can hide other players' emotes\n  - Custom filters by text, regex or message number, highlights, duplicate-message filtering and per-currency hides\n  - Can also stop the sound and on-screen text of hidden lines\n  - Settings in English, German, French, Japanese, Korean and Chinese",
   "ApplicableVersion": "any",
   "RepoUrl": "https://github.com/NadyaNayme/TidyChat",
   "Tags": [
