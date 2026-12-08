@@ -25,6 +25,7 @@ public class Configuration : IPluginConfiguration
     public bool EnableSmolMode { get; set; } = false;
     public bool NormalizeBlocks { get; set; } = false;
     public bool AlwaysNormalizeBlocks { get; set; } = false;
+    public string Language { get; set; } = "";
     public bool IncludeChatTag { get; set; } = true;
     public bool SilenceHiddenLines { get; set; } = false;
     public string PlayerName { get; set; } = "";

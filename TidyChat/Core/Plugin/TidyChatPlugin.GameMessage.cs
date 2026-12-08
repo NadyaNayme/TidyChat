@@ -1,4 +1,6 @@
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Lumina.Excel.Sheets;
 using FFXIVClientStructs.FFXIV.Component.Text;
 namespace TidyChat;
 
@@ -27,6 +29,17 @@ public sealed partial class TidyChatPlugin
         return new GameMessage(item.LogMessageId, values, (XivChatRelationKind)item.SourceKind, (XivChatRelationKind)item.TargetKind,
             $"{item.SourceObjStrId}{item.SourceNameString}", values.Length > 0 ? ReadText(item.Parameters[0]) : "");
     }
+
+    internal static unsafe string CurrentDutyName()
+    {
+        var game = GameMain.Instance();
+        return game == null || game->CurrentContentFinderConditionId == 0
+            ? ""
+            : DataManager.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(game->CurrentContentFinderConditionId)?.Name.ExtractText() ?? "";
+    }
+
+    internal static string KeyItemName(uint id) =>
+        DataManager.GetExcelSheet<EventItem>().GetRowOrDefault(id)?.Name.ExtractText() ?? "";
 
     private static unsafe string ReadText(TextParameter parameter) => parameter.Type switch
     {

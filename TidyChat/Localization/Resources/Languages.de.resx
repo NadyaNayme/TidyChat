@@ -2363,4 +2363,22 @@ LogMessage-ID - #588 oder #748,4578. Blockiert oder erlaubt diese Spielmeldung a
   <data name="Settings_SharedNumbersHint" xml:space="preserve">
     <value>Eine (geteilte) Nummer gibt auch Zeilen aus, die diese Option nicht abdeckt, etwa andere Gegenstände oder Optionen. Ein eigener Filter darauf trifft auch diese.</value>
   </data>
+  <data name="Command_SettingsHelp" xml:space="preserve">
+    <value>Öffnet die Einstellungen. Unterbefehle: debug [on|off|toggle]</value>
+  </data>
+  <data name="Command_ShorthandHelp" xml:space="preserve">
+    <value>Öffnet die Einstellungen. Unterbefehle: debug [on|off|toggle] (für Makros)</value>
+  </data>
+  <data name="Command_Usage" xml:space="preserve">
+    <value>Verwendung: /tidy | /tidychat - Einstellungen öffnen. /tidy debug [on|off|toggle] - Debug-Modus ein-, aus- oder umschalten.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings_LanguageAutomatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>Automatisch nutzt die Sprache von Dalamud. Koreanisch und Chinesisch erscheinen in der Liste, wenn Dalamud selbst darauf eingestellt ist. Zeilen, die TidyChat in den Chat schreibt, nutzen immer die Sprache des Spiels.</value>
+  </data>
 </root>

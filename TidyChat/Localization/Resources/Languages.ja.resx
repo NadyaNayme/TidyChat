@@ -2317,4 +2317,22 @@ LogMessage ID - #588や#748,4578。そのゲームメッセージをIDでブロ�
   <data name="Settings_SharedNumbersHint" xml:space="preserve">
     <value>（共通）の番号は、他のアイテムや項目など、この項目の対象外の行にも使われます。カスタムフィルターで指定すると、それらの行にも適用されます。</value>
   </data>
+  <data name="Command_SettingsHelp" xml:space="preserve">
+    <value>設定を開きます。サブコマンド: debug [on|off|toggle]</value>
+  </data>
+  <data name="Command_ShorthandHelp" xml:space="preserve">
+    <value>設定を開きます。サブコマンド: debug [on|off|toggle]（マクロ向け）</value>
+  </data>
+  <data name="Command_Usage" xml:space="preserve">
+    <value>使い方: /tidy | /tidychat - 設定を開く。/tidy debug [on|off|toggle] - デバッグモードを設定または切り替え。</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Settings_LanguageAutomatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>「自動」はDalamudの言語を使います。韓国語と中国語は、Dalamud自体がその言語に設定されているときにこの一覧に表示されます。TidyChatがチャットに書く行は常にゲームの言語を使います。</value>
+  </data>
 </root>

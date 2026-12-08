@@ -52,7 +52,7 @@ internal sealed partial class ChatPipeline
         if (Configuration.BetterDutyCommenceMessage && chatType is ChatType.System &&
             game?.Id == 1531)
         {
-            message.Message = Better.DutyCommence(message.Message, Configuration, normalizedText);
+            message.Message = Better.DutyCommence(Configuration, CurrentDutyName());
             return false;
         }
 
@@ -73,9 +73,9 @@ internal sealed partial class ChatPipeline
                 return true;
             }
 
-            if (game?.Id == 4415)
+            if (game is { Id: 4415, Values.Count: > 0 } bill && KeyItemName((uint)bill.Values[0]) is { Length: > 0 } billName)
             {
-                message.Message = Better.MarkBillObtain(message.Message, Configuration, normalizedText);
+                message.Message = Better.MarkBillObtain(Configuration, billName);
                 return false;
             }
         }

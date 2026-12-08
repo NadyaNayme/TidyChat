@@ -1,0 +1,2384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <schema />
+  <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root" xmlns="">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root" xmlns="">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root" xmlns="">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root" xmlns="">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root" xmlns="">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+  </resheader>
+  <data name="AlliedSocietiesTab_CurrencyDataUnavailable" xml:space="preserve">
+    <value>無法取得友好部族貨幣資料</value>
+  </data>
+  <data name="BetterStrings_CommendationsFromCompletingDuty" xml:space="preserve">
+    <value>完成任務後</value>
+  </data>
+  <data name="BetterStrings_CommendationSingular" xml:space="preserve">
+    <value>冒險者銘牌</value>
+  </data>
+  <data name="BetterStrings_CommendationsPlural" xml:space="preserve">
+    <value>冒險者銘牌</value>
+  </data>
+  <data name="BetterStrings_ReceivedCommendationsMessages" xml:space="preserve">
+    <value>你獲得了 {0} 個{1}{2}</value>
+  </data>
+  <data name="ChatHighlightsTab_ChannelsHelpMarker" xml:space="preserve">
+    <value>只標亮所選頻道中的訊息。</value>
+  </data>
+  <data name="ChatHighlightsTab_EnableChatHighlights" xml:space="preserve">
+    <value>啟用聊天標亮</value>
+  </data>
+  <data name="ChatHighlightsTab_EnableChatHighlightsHelpMarker" xml:space="preserve">
+    <value>為聊天文字上色，使其更醒目。標亮會在過濾後套用，因此被封鎖的訊息不會上色。</value>
+  </data>
+  <data name="ChatHighlightsTab_ExplanationMessage" xml:space="preserve">
+    <value>新增要在聊天中標亮的詞語或片語。第一個符合的規則會生效。符合的文字會以純文字重新上色（不會保留道具連結）。</value>
+  </data>
+  <data name="ChatHighlightsTab_PatternHelpMarker" xml:space="preserve">
+    <value>純文字（不區分大小寫）或 /regex/，例如 obtain 或 /gold star/。僅使用斜線；比對一律不區分大小寫。</value>
+  </data>
+  <data name="ChatHighlightsTab_SelectChannelsHeader" xml:space="preserve">
+    <value>頻道</value>
+  </data>
+  <data name="ChatHistoryTab_ChatHistoryTimer" xml:space="preserve">
+    <value>聊天記錄保留訊息的秒數</value>
+  </data>
+  <data name="ChatHistoryTab_ChatHistoryTimerHelpMarker" xml:space="preserve">
+    <value>設為 0 即可停用</value>
+  </data>
+  <data name="ChatHistoryTab_CraftingChannel" xml:space="preserve">
+    <value>製作</value>
+  </data>
+  <data name="ChatHistoryTab_EmotesChannel" xml:space="preserve">
+    <value>表情動作</value>
+  </data>
+  <data name="ChatHistoryTab_EnableChatHistoryFilter" xml:space="preserve">
+    <value>啟用聊天記錄過濾器</value>
+  </data>
+  <data name="ChatHistoryTab_EnableChatHistoryFilterHelpMarker" xml:space="preserve">
+    <value>若訊息出現在最近 {0} 則訊息之內，就會被過濾。默語頻道 (/echo) 永遠不會去除重複訊息。</value>
+  </data>
+  <data name="ChatHistoryTab_GatheringChannel" xml:space="preserve">
+    <value>採集</value>
+  </data>
+  <data name="ChatHistoryTab_IgnoreMessagesSentByPlayer" xml:space="preserve">
+    <value>忽略自己發送的訊息</value>
+  </data>
+  <data name="ChatHistoryTab_IgnoreMessagesSentByPlayerHelpMarker" xml:space="preserve">
+    <value>過濾玩家自己發送的重複訊息；若要隱藏自己看到的重複訊息，請啟用此項。</value>
+  </data>
+  <data name="ChatHistoryTab_LengthOfChatHistory" xml:space="preserve">
+    <value>聊天記錄保留的訊息數量</value>
+  </data>
+  <data name="ChatHistoryTab_LengthOfChatHistoryWarningMessage" xml:space="preserve">
+    <value>警告：聊天記錄保留數量設得太高可能會影響遊戲效能。
+建議設為 50 或更低。</value>
+  </data>
+  <data name="ChatHistoryTab_LoginLogoutChannel" xml:space="preserve">
+    <value>登入／登出</value>
+  </data>
+  <data name="ChatHistoryTab_LootChannel" xml:space="preserve">
+    <value>戰利品</value>
+  </data>
+  <data name="ChatHistoryTab_LootRollsChannel" xml:space="preserve">
+    <value>戰利品擲骰</value>
+  </data>
+  <data name="ChatHistoryTab_ProgressChannel" xml:space="preserve">
+    <value>進度</value>
+  </data>
+  <data name="ChatHistoryTab_SelectChannels" xml:space="preserve">
+    <value>聊天記錄過濾器檢查的頻道：</value>
+  </data>
+  <data name="ChatHistoryTab_SystemChannel" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="ChatHistoryTab_TalkingChannel" xml:space="preserve">
+    <value>交談</value>
+  </data>
+  <data name="ConfigWindow_KofiTitleBarTooltip" xml:space="preserve">
+    <value>Ko-fi（隱藏聊天洗版訊息可是很耗心力的）</value>
+  </data>
+  <data name="ConfigWindow_SearchClear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="ConfigWindow_SearchPlaceholder" xml:space="preserve">
+    <value>搜尋設定或貼上聊天訊息……</value>
+  </data>
+  <data name="CurrenciesTab_TomestoneDataUnavailable" xml:space="preserve">
+    <value>無法取得神典石資料</value>
+  </data>
+  <data name="GeneralTab_BlockCountHelpMarker" xml:space="preserve">
+    <value>封鎖數量每封鎖 100 則訊息、切換區域或登出時才會更新。</value>
+  </data>
+  <data name="GeneralTab_BlockedMessages" xml:space="preserve">
+    <value>Tidy Chat 目前已封鎖 {0:n0} 則訊息</value>
+  </data>
+  <data name="SettingsTabFooter_WikiPageButtonText" xml:space="preserve">
+    <value>Wiki 頁面</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementMode_Condensed" xml:space="preserve">
+    <value>精簡（僅顯示世界訊息）</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementMode_HideAll" xml:space="preserve">
+    <value>全部隱藏</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementMode_HidePhishing" xml:space="preserve">
+    <value>僅隱藏釣魚警告</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementMode_LoginOnly" xml:space="preserve">
+    <value>僅登入時顯示（跨世界時隱藏）</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementMode_LoginThenCondensed" xml:space="preserve">
+    <value>登入時完整顯示，跨世界時精簡</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementMode_ShowAll" xml:space="preserve">
+    <value>全部顯示</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementsHelpMarker" xml:space="preserve">
+    <value>設定登入或跨世界時顯示的伺服器訊息區塊如何處理（歡迎標題、遊戲內活動宣傳、擁塞通知、釣魚警告）。
+
+全部顯示 - 維持原狀。
+全部隱藏 - 隱藏整個區塊。
+精簡 - 僅保留各世界的「歡迎來到 &lt;world&gt;！」訊息；隱藏通用的「歡迎來到 FINAL FANTASY XIV」標題與活動宣傳。
+僅登入時顯示 - 登入時顯示完整區塊（包括 FFXIV 標題），跨世界時不顯示。
+登入時完整顯示，跨世界時精簡 - 登入時顯示完整區塊；跨世界時僅顯示各世界的歡迎訊息（不含 FFXIV 標題或宣傳）。
+除「全部顯示」、「僅隱藏釣魚警告」，以及「僅登入時顯示」／「登入時完整顯示，跨世界時精簡」的登入部分外，所有模式都會隱藏通用的 FFXIV 歡迎訊息。
+僅隱藏釣魚警告 - 保留問候與活動文字，移除釣魚／擁塞警告及其網址。
+
+所有支援的客戶端語言（EN/DE/FR/JP）皆使用在地化比對。</value>
+  </data>
+  <data name="SystemTab_ServerAnnouncementsLabel" xml:space="preserve">
+    <value>登入／跨世界</value>
+  </data>
+  <data name="WhitelistTab_Allow" xml:space="preserve">
+    <value>允許</value>
+  </data>
+  <data name="WhitelistTab_Block" xml:space="preserve">
+    <value>封鎖</value>
+  </data>
+  <data name="WhitelistTab_ChannelsHeader" xml:space="preserve">
+    <value>頻道</value>
+  </data>
+  <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
+    <value>自訂過濾器只會在勾選的頻道中執行。若未勾選任何頻道，該列永遠不會符合。
+
+系統 = 系統 + 僱員出售。採集 = 採集 + 採集系統。進度 = 進度 + 戰鬥系統。登入／登出 = 公會登入／登出。</value>
+  </data>
+  <data name="WhitelistTab_ExactNameMatchWhitelistExplanation" xml:space="preserve">
+    <value>玩家名稱必須與聊天中的內容完全相符（包含句點）：例如 N.、E. Name 或 E. N.。Regex 請使用 /pattern/。LogMessage ID 請使用 #588 或 #588,589（請參閱上方的過濾器說明）。</value>
+  </data>
+  <data name="WhitelistTab_FilteringNote" xml:space="preserve">
+    <value>封鎖會隱藏符合項目。允許會顯示符合項目，即使其他規則已將其隱藏。每列至少選擇一個頻道。封鎖列會先於允許列檢查。</value>
+  </data>
+  <data name="WhitelistTab_FiltersHelpMarker" xml:space="preserve">
+    <value>純文字 - 若寄件者名稱或訊息文字包含輸入內容，就會符合（不區分大小寫；請參閱下方的比對模式）。
+
+Regex - 僅以斜線括住，例如 /gold star/ 或 /cosmic container|modest contribution/。比對一律不區分大小寫；結尾斜線後不得輸入其他內容。
+
+LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該行（顯示聊天前）。#ID 列會忽略 Regex 和純文字比對模式。</value>
+  </data>
+  <data name="WhitelistTab_MatchModeExactSender" xml:space="preserve">
+    <value>僅完全符合寄件者</value>
+  </data>
+  <data name="WhitelistTab_LogMessagePreviewUnavailable" xml:space="preserve">
+    <value>#{0}：（目錄尚未載入）</value>
+  </data>
+  <data name="WhitelistTab_MatchModeMessageContains" xml:space="preserve">
+    <value>寄件者或訊息包含（預設）</value>
+  </data>
+  <data name="WhitelistTab_ShowAllMessagesByWhitelistedPlayer" xml:space="preserve">
+    <value>顯示允許玩家的所有訊息</value>
+  </data>
+  <data name="WhitelistTab_ShowAllMessagesByWhitelistedPlayerHelpMarker" xml:space="preserve">
+    <value>略過所有過濾器，顯示符合「完全符合寄件者」的允許列所發送的每則訊息（不包含 Regex、#ID 或寄件者／訊息包含型自訂過濾器列）。適合用來確保能看到好友的聊天訊息。</value>
+  </data>
+  <data name="WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayer" xml:space="preserve">
+    <value>顯示所有傳送給允許玩家的訊息</value>
+  </data>
+  <data name="WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker" xml:space="preserve">
+    <value>當訊息文字符合「完全符合寄件者」的允許列時，略過所有過濾器（不包含 Regex、#ID 或寄件者／訊息包含型自訂過濾器列）。</value>
+  </data>
+  <data name="Group_Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Group_Channels" xml:space="preserve">
+    <value>聊天頻道</value>
+  </data>
+  <data name="Group_Content" xml:space="preserve">
+    <value>內容</value>
+  </data>
+  <data name="Group_Tools" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="Setting_FilterSystemMessages" xml:space="preserve">
+    <value>過濾系統頻道</value>
+  </data>
+  <data name="Setting_FilterProgressSpam" xml:space="preserve">
+    <value>過濾進度頻道</value>
+  </data>
+  <data name="Setting_FilterLootSpam" xml:space="preserve">
+    <value>過濾戰利品擲骰</value>
+  </data>
+  <data name="Setting_FilterObtainedSpam" xml:space="preserve">
+    <value>過濾獲得道具訊息</value>
+  </data>
+  <data name="Setting_FilterCraftingSpam" xml:space="preserve">
+    <value>過濾製作頻道</value>
+  </data>
+  <data name="Setting_FilterGatheringSpam" xml:space="preserve">
+    <value>過濾採集頻道</value>
+  </data>
+  <data name="Setting_FilterEmoteChannel" xml:space="preserve">
+    <value>過濾標準表情動作</value>
+  </data>
+  <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
+    <value>過濾自訂表情動作</value>
+  </data>
+  <data name="Settings_SwitchOffNote" xml:space="preserve">
+    <value>關閉時，Tidy Chat 不會處理此頻道，以下選項也會暫停。</value>
+  </data>
+  <data name="Settings_ChannelOffNote" xml:space="preserve">
+    <value>{0} 已關閉，因此此選項會暫停，直到頻道重新開啟。</value>
+  </data>
+  <data name="Settings_ParentOffNote" xml:space="preserve">
+    <value>勾選上方選項後即會生效。</value>
+  </data>
+  <data name="Settings_ExamplesHeader" xml:space="preserve">
+    <value>範例訊息：</value>
+  </data>
+  <data name="Settings_TickMeansShows" xml:space="preserve">
+    <value>勾選的訊息會顯示於聊天中；未勾選的訊息會隱藏。</value>
+  </data>
+  <data name="Settings_OpenPage" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="Settings_SearchNoResults" xml:space="preserve">
+    <value>沒有符合的設定。</value>
+  </data>
+  <data name="Settings_NoChannels" xml:space="preserve">
+    <value>（無）</value>
+  </data>
+  <data name="Settings_MoreNumbers" xml:space="preserve">
+    <value>其他訊息編號：</value>
+  </data>
+  <data name="Settings_NumbersHint" xml:space="preserve">
+    <value>在自訂過濾器中使用 #編號，即可精確封鎖或允許該訊息。</value>
+  </data>
+  <data name="PageInfo_Overview" xml:space="preserve">
+    <value>選擇 Tidy Chat 要過濾哪些聊天頻道。各頻道頁面可設定仍要顯示哪些訊息。</value>
+  </data>
+  <data name="PageInfo_Look" xml:space="preserve">
+    <value>顯示選項，以及縮短常見訊息的改寫功能。</value>
+  </data>
+  <data name="PageInfo_System" xml:space="preserve">
+    <value>系統頻道：社交、旅行、郵件、音效、搜尋與錯誤訊息。</value>
+  </data>
+  <data name="PageInfo_Progress" xml:space="preserve">
+    <value>經驗值與等級、PvP、任務獎勵、成就與古武。</value>
+  </data>
+  <data name="PageInfo_Loot" xml:space="preserve">
+    <value>你與其他玩家取得的道具、擲骰與抽取結果、貨幣及友好部族獎勵。</value>
+  </data>
+  <data name="PageInfo_Crafting" xml:space="preserve">
+    <value>製作頻道：完成製作、試作結果與每個製作步驟。</value>
+  </data>
+  <data name="PageInfo_Gathering" xml:space="preserve">
+    <value>採集頻道：採集點、地點效果、精選與釣魚。</value>
+  </data>
+  <data name="PageInfo_Emotes" xml:space="preserve">
+    <value>你與其他玩家的標準及自訂表情動作。</value>
+  </data>
+  <data name="PageInfo_Party" xml:space="preserve">
+    <value>隊伍邀請與成員、冒險者銘牌、任務搜尋器與任務狀態。</value>
+  </data>
+  <data name="PageInfo_DeepDungeons" xml:space="preserve">
+    <value>樓層、石塔、以太池、魔石、陷阱與詛咒寶藏。</value>
+  </data>
+  <data name="PageInfo_Exploration" xml:space="preserve">
+    <value>狩獵、任務提醒、發現事項、尋寶感知與房屋。</value>
+  </data>
+  <data name="PageInfo_Retainers" xml:space="preserve">
+    <value>僱員探險、交易板販售、商人與交易。</value>
+  </data>
+  <data name="PageInfo_FreeCompany" xml:space="preserve">
+    <value>公會成員登入與登出、公會佈告欄、飛空艇與潛水艇。</value>
+  </data>
+  <data name="PageInfo_Gear" xml:space="preserve">
+    <value>裝備套裝與職業、投影、魔晶石與道具分解。</value>
+  </data>
+  <data name="PageInfo_GoldSaucer" xml:space="preserve">
+    <value>金碟幣、九宮幻卡區域與金碟遊樂園小遊戲。</value>
+  </data>
+  <data name="PageInfo_Cosmic" xml:space="preserve">
+    <value>宇宙任務、宇宙獎勵與進度。</value>
+  </data>
+  <data name="PageInfo_CustomFilters" xml:space="preserve">
+    <value>依文字、Regex 或 #訊息編號，永遠隱藏或顯示你指定的訊息。</value>
+  </data>
+  <data name="PageInfo_Highlights" xml:space="preserve">
+    <value>為包含指定詞語的聊天訊息上色。</value>
+  </data>
+  <data name="PageInfo_ChatHistory" xml:space="preserve">
+    <value>隱藏剛才才出現過的重複訊息。</value>
+  </data>
+  <data name="PageInfo_Troubleshooting" xml:space="preserve">
+    <value>查看訊息顯示或隱藏的原因，並查找其 #message 編號。</value>
+  </data>
+  <data name="Settings_AddFilter" xml:space="preserve">
+    <value>新增過濾器</value>
+  </data>
+  <data name="Settings_AddHighlight" xml:space="preserve">
+    <value>新增標亮</value>
+  </data>
+  <data name="Settings_NoFilters" xml:space="preserve">
+    <value>尚無自訂過濾器。新增一個，然後輸入詞語、/regex/ 或 #message 編號。</value>
+  </data>
+  <data name="Settings_NoHighlights" xml:space="preserve">
+    <value>尚無標亮規則。新增一個，然後輸入詞語或 /regex/。</value>
+  </data>
+  <data name="Settings_FilterHint" xml:space="preserve">
+    <value>詞語、/regex/ 或 #message 編號</value>
+  </data>
+  <data name="Settings_HighlightHint" xml:space="preserve">
+    <value>詞語或 /regex/</value>
+  </data>
+  <data name="Page_Overview" xml:space="preserve">
+    <value>總覽</value>
+  </data>
+  <data name="Page_Look" xml:space="preserve">
+    <value>外觀與改寫</value>
+  </data>
+  <data name="Section_Look_Display" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="Setting_IncludeChatTag" xml:space="preserve">
+    <value>在改寫的訊息前加上 [TidyChat] 標籤</value>
+  </data>
+  <data name="Setting_IncludeChatTag_Help" xml:space="preserve">
+    <value>由 Tidy Chat 縮短或改寫的訊息會以 [TidyChat] 開頭。</value>
+  </data>
+  <data name="Setting_SilenceHiddenLines" xml:space="preserve">
+    <value>隱藏訊息時也停止其音效與螢幕文字</value>
+  </data>
+  <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
+    <value>Tidy Chat 會停止整則訊息，因此隱藏訊息的音效、飛出的戰利品文字及任何螢幕通知也會一併消失。</value>
+  </data>
+  <data name="Setting_EnableSmolMode" xml:space="preserve">
+    <value>迷你聊天（全部小寫）</value>
+  </data>
+  <data name="Setting_EnableSmolMode_Help" xml:space="preserve">
+    <value>所有聊天訊息都會以小寫字母顯示。</value>
+  </data>
+  <data name="Setting_NormalizeBlocks" xml:space="preserve">
+    <value>將方框字母與數字轉為一般文字</value>
+  </data>
+  <data name="Setting_NormalizeBlocks_Help" xml:space="preserve">
+    <value>部分玩家會使用方框或特殊樣式字母；此選項會將其轉回一般文字。除非啟用下方選項，否則不會處理隊伍與聯盟聊天。</value>
+  </data>
+  <data name="Setting_AlwaysNormalizeBlocks" xml:space="preserve">
+    <value>也套用於隊伍與聯盟聊天</value>
+  </data>
+  <data name="Setting_AlwaysNormalizeBlocks_Help" xml:space="preserve">
+    <value>也會將隊伍與聯盟聊天中的方框或特殊樣式字母轉為一般文字。</value>
+  </data>
+  <data name="Section_Look_Rewrites" xml:space="preserve">
+    <value>改寫</value>
+  </data>
+  <data name="Setting_BetterInstanceMessage" xml:space="preserve">
+    <value>縮短副本區域訊息</value>
+  </data>
+  <data name="Setting_BetterInstanceMessage_Help" xml:space="preserve">
+    <value>以顯示副本區域編號的簡短訊息，取代冗長的副本區域訊息。</value>
+  </data>
+  <data name="Setting_InstanceInDtrBar" xml:space="preserve">
+    <value>在伺服器資訊列顯示目前的副本區域</value>
+  </data>
+  <data name="Setting_InstanceInDtrBar_Help" xml:space="preserve">
+    <value>在伺服器資訊列的時鐘旁顯示你所在的副本區域。</value>
+  </data>
+  <data name="Setting_BetterDutyCommenceMessage" xml:space="preserve">
+    <value>縮短「任務已開始」訊息</value>
+  </data>
+  <data name="Setting_BetterDutyCommenceMessage_Help" xml:space="preserve">
+    <value>將進入任務時的訊息合併為一行：「&lt;duty&gt; 已開始。」並隱藏隨附的等級同步、品級同步、聯盟與說明訊息。</value>
+  </data>
+  <data name="Setting_BetterEnemyCastLog" xml:space="preserve">
+    <value>精簡敵人的詠唱訊息</value>
+  </data>
+  <data name="Setting_BetterEnemyCastLog_Help" xml:space="preserve">
+    <value>保留「準備發動」訊息，並移除同一敵人與技能相符的「發動了」訊息。</value>
+  </data>
+  <data name="Setting_HideEnemyInstantCasts" xml:space="preserve">
+    <value>敵人的瞬發技能</value>
+  </data>
+  <data name="Setting_HideEnemyInstantCasts_Help" xml:space="preserve">
+    <value>隱藏敵人「發動了……」的訊息，前面沒有出現「準備發動……」警告的情況。</value>
+  </data>
+  <data name="Page_System" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="Section_System_Announcements" xml:space="preserve">
+    <value>伺服器公告</value>
+  </data>
+  <data name="Section_System_Social" xml:space="preserve">
+    <value>社交</value>
+  </data>
+  <data name="Setting_ShowPersonalMessageBook" xml:space="preserve">
+    <value>新的私人留言簿項目</value>
+  </data>
+  <data name="Setting_ShowOnlineStatus" xml:space="preserve">
+    <value>上線狀態變更</value>
+  </data>
+  <data name="Setting_BetterNoviceNetworkMessage" xml:space="preserve">
+    <value>縮短新人頻道加入與離開訊息</value>
+  </data>
+  <data name="Section_System_Travel" xml:space="preserve">
+    <value>旅行</value>
+  </data>
+  <data name="Setting_ShowAetheryteTicket" xml:space="preserve">
+    <value>使用傳送網使用券</value>
+  </data>
+  <data name="Section_System_Mail" xml:space="preserve">
+    <value>郵件</value>
+  </data>
+  <data name="Setting_ShowAttachToMail" xml:space="preserve">
+    <value>你寄出的郵件所附道具</value>
+  </data>
+  <data name="Section_System_Audio" xml:space="preserve">
+    <value>音效</value>
+  </data>
+  <data name="Setting_ShowVolumeControlMessages" xml:space="preserve">
+    <value>音量變更</value>
+  </data>
+  <data name="Setting_HideOrchestrionPlaying" xml:space="preserve">
+    <value>「管弦樂琴現在演奏」訊息</value>
+  </data>
+  <data name="Setting_HideOrchestrionPlaying_Help" xml:space="preserve">
+    <value>顯示管弦樂琴開始演奏的樂曲名稱之訊息。</value>
+  </data>
+  <data name="Section_System_Search" xml:space="preserve">
+    <value>道具與地點搜尋</value>
+  </data>
+  <data name="Setting_ShowSearchForItemResults" xml:space="preserve">
+    <value>/isearch 搜尋結果</value>
+  </data>
+  <data name="Setting_ShowSearchForItemResults_Help" xml:space="preserve">
+    <value>遊戲在 /isearch 後顯示的訊息。</value>
+  </data>
+  <data name="Setting_ShowItemSearchResults" xml:space="preserve">
+    <value>在持有物品中找到的道具</value>
+  </data>
+  <data name="Setting_ShowLocationSearchResults" xml:space="preserve">
+    <value>道具的存放位置</value>
+  </data>
+  <data name="Section_System_Errors" xml:space="preserve">
+    <value>錯誤訊息</value>
+  </data>
+  <data name="Setting_HideFateLevelSync" xml:space="preserve">
+    <value>F.A.T.E. 等級同步訊息</value>
+  </data>
+  <data name="Setting_ShowActiveHelpEntry" xml:space="preserve">
+    <value>即時教學項目</value>
+  </data>
+  <data name="Section_System_Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Page_Progress" xml:space="preserve">
+    <value>進度</value>
+  </data>
+  <data name="Section_Progress_Experience" xml:space="preserve">
+    <value>經驗值與等級</value>
+  </data>
+  <data name="Setting_ShowGainExperience" xml:space="preserve">
+    <value>獲得的經驗值</value>
+  </data>
+  <data name="Setting_ShowLevelUps" xml:space="preserve">
+    <value>自己的升級訊息</value>
+  </data>
+  <data name="Setting_ShowLevelUps_Help" xml:space="preserve">
+    <value>自己的升級訊息，包括職業升級訊息。</value>
+  </data>
+  <data name="Setting_ShowOtherLevelUps" xml:space="preserve">
+    <value>其他玩家的升級訊息</value>
+  </data>
+  <data name="Setting_ShowAbilityUnlock" xml:space="preserve">
+    <value>學會的新技能與表情動作</value>
+  </data>
+  <data name="Section_Progress_Pvp" xml:space="preserve">
+    <value>PvP</value>
+  </data>
+  <data name="Setting_ShowGainMettle" xml:space="preserve">
+    <value>獲得的戰果</value>
+  </data>
+  <data name="Setting_ShowGainMettle_Help" xml:space="preserve">
+    <value>在 PvP 中獲得的戰果。</value>
+  </data>
+  <data name="Setting_ShowGainPvpExp" xml:space="preserve">
+    <value>獲得的 PvP 經驗值</value>
+  </data>
+  <data name="Setting_ShowGainPvpExp_Help" xml:space="preserve">
+    <value>你獲得的 PvP 經驗值。</value>
+  </data>
+  <data name="Setting_ShowGainPvpRank" xml:space="preserve">
+    <value>PvP 階級提升</value>
+  </data>
+  <data name="Setting_ShowGainPvpRank_Help" xml:space="preserve">
+    <value>你的 PvP 階級提升訊息。</value>
+  </data>
+  <data name="Setting_ShowGainSeriesExp" xml:space="preserve">
+    <value>PvP 系列經驗值與等級</value>
+  </data>
+  <data name="Setting_ShowPvpZoneAnnouncements" xml:space="preserve">
+    <value>PvP 目標、勝利與計量表</value>
+  </data>
+  <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
+    <value>PvP 擊敗與復活</value>
+  </data>
+  <data name="Section_Progress_DutyRewards" xml:space="preserve">
+    <value>任務獎勵</value>
+  </data>
+  <data name="Setting_ShowFirstClearAward" xml:space="preserve">
+    <value>首次完成獎勵</value>
+  </data>
+  <data name="Setting_ShowSecondChanceAward" xml:space="preserve">
+    <value>攻略機會點數獎勵</value>
+  </data>
+  <data name="Setting_HideRouletteBonus" xml:space="preserve">
+    <value>任務隨機獎勵</value>
+  </data>
+  <data name="Setting_HideAdventurerInNeedBonus" xml:space="preserve">
+    <value>危命任務獎勵</value>
+  </data>
+  <data name="Section_Progress_Achievements" xml:space="preserve">
+    <value>任務與成就</value>
+  </data>
+  <data name="Setting_ShowEarnAchievement" xml:space="preserve">
+    <value>自己獲得的成就</value>
+  </data>
+  <data name="Setting_ShowOtherEarnedAchievement" xml:space="preserve">
+    <value>其他玩家獲得的成就</value>
+  </data>
+  <data name="Section_Progress_Relics" xml:space="preserve">
+    <value>古武</value>
+  </data>
+  <data name="Setting_ShowRelicBookStep" xml:space="preserve">
+    <value>古武書籍步驟進度</value>
+  </data>
+  <data name="Setting_ShowRelicBookComplete" xml:space="preserve">
+    <value>古武書籍步驟完成</value>
+  </data>
+  <data name="Page_Loot" xml:space="preserve">
+    <value>戰利品與獲得道具</value>
+  </data>
+  <data name="Section_Loot_YourLoot" xml:space="preserve">
+    <value>自己的戰利品</value>
+  </data>
+  <data name="Setting_ShowObtainedItems" xml:space="preserve">
+    <value>取得的道具</value>
+  </data>
+  <data name="Setting_ShowObtainedQuestItems" xml:space="preserve">
+    <value>取得的任務道具</value>
+  </data>
+  <data name="Setting_ShowObtainedQuestItems_Help" xml:space="preserve">
+    <value>收到的任務道具，例如信件或任務關鍵道具。</value>
+  </data>
+  <data name="Setting_HideInventoryItemAdded" xml:space="preserve">
+    <value>「已新增至持有物品」訊息</value>
+  </data>
+  <data name="Setting_ShowLootRoll" xml:space="preserve">
+    <value>自己的需求與貪婪擲骰</value>
+  </data>
+  <data name="Setting_ShowLootRoll_Help" xml:space="preserve">
+    <value>你對掉落道具進行的需求與貪婪擲骰。</value>
+  </data>
+  <data name="Setting_ShowCastLot" xml:space="preserve">
+    <value>自己的抽取結果</value>
+  </data>
+  <data name="Setting_ShowCastLot_Help" xml:space="preserve">
+    <value>你為道具抽取點數時顯示的訊息。</value>
+  </data>
+  <data name="Section_Loot_OtherPlayers" xml:space="preserve">
+    <value>其他玩家</value>
+  </data>
+  <data name="Setting_ShowOthersLootRoll" xml:space="preserve">
+    <value>其他玩家的需求與貪婪擲骰</value>
+  </data>
+  <data name="Setting_ShowOthersLootRoll_Help" xml:space="preserve">
+    <value>其他玩家進行的需求與貪婪擲骰。</value>
+  </data>
+  <data name="Setting_ShowOnlyPartyMemberRolls" xml:space="preserve">
+    <value>僅限隊伍成員</value>
+  </data>
+  <data name="Setting_ShowOnlyPartyMemberRolls_Help" xml:space="preserve">
+    <value>隱藏隊伍外玩家的擲骰，例如 24 人副本中的其他隊伍。</value>
+  </data>
+  <data name="Setting_ShowOthersCastLot" xml:space="preserve">
+    <value>其他玩家的抽取結果</value>
+  </data>
+  <data name="Setting_ShowOthersCastLot_Help" xml:space="preserve">
+    <value>其他玩家為道具抽取點數時顯示的訊息。</value>
+  </data>
+  <data name="Setting_HideOthersObtain" xml:space="preserve">
+    <value>其他玩家取得的道具</value>
+  </data>
+  <data name="Setting_HideOthersObtain_Help" xml:space="preserve">
+    <value>其他玩家取得的道具。</value>
+  </data>
+  <data name="Section_Loot_Currencies" xml:space="preserve">
+    <value>貨幣</value>
+  </data>
+  <data name="Setting_HideObtainedGil" xml:space="preserve">
+    <value>吉爾</value>
+  </data>
+  <data name="Setting_HideObtainedSeals" xml:space="preserve">
+    <value>大國防聯軍軍票</value>
+  </data>
+  <data name="Setting_HideObtainedVenture" xml:space="preserve">
+    <value>探險幣</value>
+  </data>
+  <data name="Setting_HideObtainedVenture_Help" xml:space="preserve">
+    <value>你獲得的探險幣。</value>
+  </data>
+  <data name="Setting_HideObtainedWolfMarks" xml:space="preserve">
+    <value>狼印戰績</value>
+  </data>
+  <data name="Setting_HideObtainedWolfMarks_Help" xml:space="preserve">
+    <value>你獲得的狼印戰績。</value>
+  </data>
+  <data name="Setting_HideObtainedAlliedSeals" xml:space="preserve">
+    <value>同盟徽章</value>
+  </data>
+  <data name="Setting_HideObtainedAlliedSeals_Help" xml:space="preserve">
+    <value>你獲得的同盟徽章。</value>
+  </data>
+  <data name="Setting_HideObtainedCenturioSeals" xml:space="preserve">
+    <value>兵團徽章</value>
+  </data>
+  <data name="Setting_HideObtainedCenturioSeals_Help" xml:space="preserve">
+    <value>你獲得的兵團徽章。</value>
+  </data>
+  <data name="Setting_HideObtainedNuts" xml:space="preserve">
+    <value>狩獵任務的戰利品</value>
+  </data>
+  <data name="Setting_HideObtainedNuts_Help" xml:space="preserve">
+    <value>你獲得的狩獵任務的戰利品。</value>
+  </data>
+  <data name="Setting_HideObtainedClusters" xml:space="preserve">
+    <value>惰性晶簇</value>
+  </data>
+  <data name="Setting_HideObtainedClusters_Help" xml:space="preserve">
+    <value>你獲得的惰性晶簇。</value>
+  </data>
+  <data name="Setting_HideTomestoneWeeklyCap" xml:space="preserve">
+    <value>神典石每週上限警告</value>
+  </data>
+  <data name="Section_Loot_Tomestones" xml:space="preserve">
+    <value>神典石</value>
+  </data>
+  <data name="Section_Loot_AlliedSocieties" xml:space="preserve">
+    <value>友好部族</value>
+  </data>
+  <data name="Setting_HideObtainedMaterials" xml:space="preserve">
+    <value>友好部族製作材料</value>
+  </data>
+  <data name="Setting_HideObtainedMaterials_Help" xml:space="preserve">
+    <value>從友好部族任務取得的製作材料。</value>
+  </data>
+  <data name="Setting_HideObtainedTribalCurrency" xml:space="preserve">
+    <value>友好部族貨幣</value>
+  </data>
+  <data name="Setting_HideObtainedTribalCurrency_Help" xml:space="preserve">
+    <value>你獲得的友好部族貨幣。</value>
+  </data>
+  <data name="Page_Crafting" xml:space="preserve">
+    <value>製作</value>
+  </data>
+  <data name="Setting_ShowCraftingSynthesisComplete" xml:space="preserve">
+    <value>製作完成</value>
+  </data>
+  <data name="Setting_ShowTrialMessages" xml:space="preserve">
+    <value>試作結果</value>
+  </data>
+  <data name="Setting_ShowOtherSynthesis" xml:space="preserve">
+    <value>其他玩家完成製作</value>
+  </data>
+  <data name="Setting_ShowOtherSynthesis_Help" xml:space="preserve">
+    <value>附近其他玩家完成製作時顯示的訊息。</value>
+  </data>
+  <data name="Setting_ShowAllOtherCrafting" xml:space="preserve">
+    <value>其他製作步驟</value>
+  </data>
+  <data name="Setting_ShowAllOtherCrafting_Help" xml:space="preserve">
+    <value>逐步顯示的訊息，例如「你開始製作……」以及品質或耐久度變化。</value>
+  </data>
+  <data name="Setting_ShowCraftingBuffEffectGain" xml:space="preserve">
+    <value>獲得的製作增益</value>
+  </data>
+  <data name="Setting_ShowCraftingBuffEffectGain_Help" xml:space="preserve">
+    <value>你在製作時獲得的增益效果。</value>
+  </data>
+  <data name="Setting_ShowCraftingAbleToExecute" xml:space="preserve">
+    <value>可執行的技能</value>
+  </data>
+  <data name="Page_Gathering" xml:space="preserve">
+    <value>採集與釣魚</value>
+  </data>
+  <data name="Section_Gathering_Gathering" xml:space="preserve">
+    <value>採集</value>
+  </data>
+  <data name="Setting_ShowGatheringSenses" xml:space="preserve">
+    <value>「你察覺到……」採集點</value>
+  </data>
+  <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
+    <value>開始與完成採集</value>
+  </data>
+  <data name="Setting_ShowGatheringYield" xml:space="preserve">
+    <value>地點對獲得量的影響</value>
+  </data>
+  <data name="Setting_ShowGatheringAttempts" xml:space="preserve">
+    <value>地點對採集次數的影響</value>
+  </data>
+  <data name="Setting_ShowGatherersBoon" xml:space="preserve">
+    <value>採集者之福效果與分數</value>
+  </data>
+  <data name="Setting_ShowGatheringCollectableObtains" xml:space="preserve">
+    <value>採集到的收藏品</value>
+  </data>
+  <data name="Setting_HideObtainedShards" xml:space="preserve">
+    <value>採集到的碎晶、水晶與晶簇</value>
+  </data>
+  <data name="Setting_HideObtainedShards_Help" xml:space="preserve">
+    <value>你採集到的碎晶、水晶與晶簇。</value>
+  </data>
+  <data name="Setting_ShowAllOtherGathering" xml:space="preserve">
+    <value>其他採集訊息</value>
+  </data>
+  <data name="Setting_ShowGatheringBuffEffectGain" xml:space="preserve">
+    <value>獲得的採集增益</value>
+  </data>
+  <data name="Setting_ShowGatheringBuffEffectGain_Help" xml:space="preserve">
+    <value>你在採集時獲得的增益效果。</value>
+  </data>
+  <data name="Section_Gathering_Reduction" xml:space="preserve">
+    <value>精選</value>
+  </data>
+  <data name="Setting_ShowAetherialReductionSands" xml:space="preserve">
+    <value>精選取得的道具</value>
+  </data>
+  <data name="Setting_ShowAetherialReductionSands_Help" xml:space="preserve">
+    <value>精選可取得的道具。</value>
+  </data>
+  <data name="Setting_ShowAetherialReductionSuccess" xml:space="preserve">
+    <value>精選成功訊息</value>
+  </data>
+  <data name="Setting_ShowAetherialReductionMinigame" xml:space="preserve">
+    <value>精選時的採集動作（耐久度等）</value>
+  </data>
+  <data name="Section_Gathering_Fishing" xml:space="preserve">
+    <value>釣魚</value>
+  </data>
+  <data name="Setting_ShowCurrentFishingHole" xml:space="preserve">
+    <value>拋竿位置</value>
+  </data>
+  <data name="Setting_ShowCurrentFishingHole_Help" xml:space="preserve">
+    <value>拋竿時顯示釣魚地點名稱。</value>
+  </data>
+  <data name="Setting_ShowDiscoveredFishingHole" xml:space="preserve">
+    <value>發現新釣場</value>
+  </data>
+  <data name="Setting_ShowReelInLine" xml:space="preserve">
+    <value>「收竿」訊息</value>
+  </data>
+  <data name="Setting_ShowLoseBait" xml:space="preserve">
+    <value>魚餌遺失與魚兒逃脫</value>
+  </data>
+  <data name="Setting_ShowMooching" xml:space="preserve">
+    <value>以小釣大</value>
+  </data>
+  <data name="Setting_ShowSwimbaitMessages" xml:space="preserve">
+    <value>游動餌保留或放生</value>
+  </data>
+  <data name="Setting_ShowMeasuringIlms" xml:space="preserve">
+    <value>魚的尺寸</value>
+  </data>
+  <data name="Setting_ShowMeasuringIlms_Help" xml:space="preserve">
+    <value>顯示每條上鉤魚的尺寸。</value>
+  </data>
+  <data name="Setting_ShowCaughtFish" xml:space="preserve">
+    <value>咬餌與多重上鉤</value>
+  </data>
+  <data name="Setting_ShowLureBiteFeelingMessages" xml:space="preserve">
+    <value>咬餌感覺</value>
+  </data>
+  <data name="Setting_ShowLureAttemptMessages" xml:space="preserve">
+    <value>魚餌嘗試</value>
+  </data>
+  <data name="Setting_ShowFishingFlavorText" xml:space="preserve">
+    <value>漁師之識描述文字</value>
+  </data>
+  <data name="Setting_ShowFishingFlavorText_Help" xml:space="preserve">
+    <value>漁師之識的訊息（「聞到餌魚的氣味……」）及各魚餌的說明文字。</value>
+  </data>
+  <data name="Page_Emotes" xml:space="preserve">
+    <value>表情動作</value>
+  </data>
+  <data name="Setting_ShowOtherCustomEmotes" xml:space="preserve">
+    <value>其他玩家的自訂表情動作</value>
+  </data>
+  <data name="Setting_ShowOtherCustomEmotes_Help" xml:space="preserve">
+    <value>其他玩家使用 /em 的訊息。提及你的訊息一律顯示。</value>
+  </data>
+  <data name="Setting_ShowSelfUsedEmotes" xml:space="preserve">
+    <value>自己的表情動作</value>
+  </data>
+  <data name="Setting_ShowSelfUsedEmotes_Help" xml:space="preserve">
+    <value>啟用表情動作篩選時，保留自己使用表情動作的訊息。</value>
+  </data>
+  <data name="Page_Party" xml:space="preserve">
+    <value>組隊與任務</value>
+  </data>
+  <data name="Section_Party_Party" xml:space="preserve">
+    <value>組隊</value>
+  </data>
+  <data name="Setting_ShowInvitedBy" xml:space="preserve">
+    <value>收到的組隊與公會邀請</value>
+  </data>
+  <data name="Setting_ShowInviteSent" xml:space="preserve">
+    <value>送出的組隊邀請</value>
+  </data>
+  <data name="Setting_ShowJoinParty" xml:space="preserve">
+    <value>加入隊伍（包含跨世界）</value>
+  </data>
+  <data name="Setting_ShowPartyInformation" xml:space="preserve">
+    <value>加入時顯示隊伍目標與留言</value>
+  </data>
+  <data name="Setting_ShowPartyInformation_Help" xml:space="preserve">
+    <value>加入隊伍時暫停篩選系統訊息，讓隊伍目標與留言能夠顯示。</value>
+  </data>
+  <data name="Setting_ShowInviteeJoins" xml:space="preserve">
+    <value>玩家加入隊伍</value>
+  </data>
+  <data name="Setting_ShowInviteeJoins_Help" xml:space="preserve">
+    <value>其他玩家加入你的隊伍。</value>
+  </data>
+  <data name="Setting_ShowLeftParty" xml:space="preserve">
+    <value>玩家離開隊伍</value>
+  </data>
+  <data name="Setting_ShowPartyMemberOffline" xml:space="preserve">
+    <value>隊員離線</value>
+  </data>
+  <data name="Setting_ShowPartyDisband" xml:space="preserve">
+    <value>隊伍解散</value>
+  </data>
+  <data name="Setting_ShowOfferedTeleport" xml:space="preserve">
+    <value>隊員提供的傳送邀請</value>
+  </data>
+  <data name="Section_Party_Commendations" xml:space="preserve">
+    <value>推薦</value>
+  </data>
+  <data name="Setting_ShowCommendations" xml:space="preserve">
+    <value>收到的推薦</value>
+  </data>
+  <data name="Setting_BetterCommendationMessage" xml:space="preserve">
+    <value>任務結束後改為顯示一行摘要</value>
+  </data>
+  <data name="Setting_BetterCommendationMessage_Help" xml:space="preserve">
+    <value>隱藏每則推薦訊息，並在 Dalamud 聊天頻道顯示一行摘要（可在 Dalamud 設定中調整，預設為 Debug）。</value>
+  </data>
+  <data name="Setting_IncludeDutyNameInComms" xml:space="preserve">
+    <value>包含任務名稱</value>
+  </data>
+  <data name="Setting_IncludeDutyNameInComms_Help" xml:space="preserve">
+    <value>在摘要中加入剛完成的任務名稱。</value>
+  </data>
+  <data name="Section_Party_DutyFinder" xml:space="preserve">
+    <value>任務搜尋器</value>
+  </data>
+  <data name="Setting_ShowDutyFinder" xml:space="preserve">
+    <value>任務搜尋器通知</value>
+  </data>
+  <data name="Setting_ShowRecruitmentSearchResults" xml:space="preserve">
+    <value>隊員招募搜尋結果</value>
+  </data>
+  <data name="Setting_ShowRecruitmentSearchResults_Help" xml:space="preserve">
+    <value>顯示招募中的隊伍數量，以及符合搜尋條件的隊伍數量。</value>
+  </data>
+  <data name="Setting_ShowCompletionTime" xml:space="preserve">
+    <value>無限制隊伍通關時間</value>
+  </data>
+  <data name="Section_Party_Instances" xml:space="preserve">
+    <value>副本與任務狀態</value>
+  </data>
+  <data name="Setting_ShowInstanceMessage" xml:space="preserve">
+    <value>副本與任務狀態訊息</value>
+  </data>
+  <data name="Setting_ShowInstanceMessage_Help" xml:space="preserve">
+    <value>一併開啟或關閉下方的副本與任務狀態訊息。</value>
+  </data>
+  <data name="Setting_ShowInstancedAreaMessages" xml:space="preserve">
+    <value>/instance 與副本區域</value>
+  </data>
+  <data name="Setting_ShowDutyEndedMessage" xml:space="preserve">
+    <value>任務結束</value>
+  </data>
+  <data name="Setting_ShowGuildhestEndedMessage" xml:space="preserve">
+    <value>行會令即將結束</value>
+  </data>
+  <data name="Setting_ShowLevelNoLongerSynced" xml:space="preserve">
+    <value>等級同步結束</value>
+  </data>
+  <data name="Page_DeepDungeons" xml:space="preserve">
+    <value>深層迷宮</value>
+  </data>
+  <data name="Setting_ShowFloorNumber" xml:space="preserve">
+    <value>樓層編號與樓層通知</value>
+  </data>
+  <data name="Setting_ShowCairnGlows" xml:space="preserve">
+    <value>傳送石塚開始發光</value>
+  </data>
+  <data name="Setting_ShowCairnGlows_Help" xml:space="preserve">
+    <value>擊敗足夠敵人後，傳送石塚會發光。</value>
+  </data>
+  <data name="Setting_ShowCairnActivates" xml:space="preserve">
+    <value>傳送石塚已啟動</value>
+  </data>
+  <data name="Setting_ShowCairnActivates_Help" xml:space="preserve">
+    <value>傳送石塚啟動時的訊息。</value>
+  </data>
+  <data name="Setting_ShowRestoresLifeToFallen" xml:space="preserve">
+    <value>使用再生石塚</value>
+  </data>
+  <data name="Setting_ShowTransference" xml:space="preserve">
+    <value>轉移</value>
+  </data>
+  <data name="Setting_ShowAetherpoolIncrease" xml:space="preserve">
+    <value>以太池增加</value>
+  </data>
+  <data name="Setting_ShowAetherpoolUnchanged" xml:space="preserve">
+    <value>以太池沒有變化</value>
+  </data>
+  <data name="Setting_ShowObtainedPomander" xml:space="preserve">
+    <value>隊伍取得的魔器</value>
+  </data>
+  <data name="Setting_ShowPomanderEffects" xml:space="preserve">
+    <value>魔器效果</value>
+  </data>
+  <data name="Setting_ShowTrapTriggered" xml:space="preserve">
+    <value>觸發陷阱</value>
+  </data>
+  <data name="Setting_ShowSenseAccursedHoard" xml:space="preserve">
+    <value>感知到詛咒寶藏</value>
+  </data>
+  <data name="Setting_ShowDoNotSenseAccursedHoard" xml:space="preserve">
+    <value>此樓層沒有詛咒寶藏</value>
+  </data>
+  <data name="Setting_ShowDiscoverAccursedHoard" xml:space="preserve">
+    <value>發現詛咒寶藏</value>
+  </data>
+  <data name="Page_Exploration" xml:space="preserve">
+    <value>探索與房屋</value>
+  </data>
+  <data name="Section_Exploration_Hunts" xml:space="preserve">
+    <value>狩獵</value>
+  </data>
+  <data name="Setting_ShowSRankHunt" xml:space="preserve">
+    <value>S 級狩獵目標出現公告</value>
+  </data>
+  <data name="Setting_ShowSSRankHunt" xml:space="preserve">
+    <value>SS 級狩獵目標出現公告</value>
+  </data>
+  <data name="Setting_ShowHuntSlain" xml:space="preserve">
+    <value>狩獵目標被擊敗</value>
+  </data>
+  <data name="Setting_ShowHuntSlain_Help" xml:space="preserve">
+    <value>怪物通緝令上的目標被擊敗。</value>
+  </data>
+  <data name="Setting_ShowMarkBillMessages" xml:space="preserve">
+    <value>怪物通緝令進度</value>
+  </data>
+  <data name="Setting_BetterMarkBillMessage" xml:space="preserve">
+    <value>縮短怪物通緝令獎勵訊息</value>
+  </data>
+  <data name="Setting_BetterMarkBillMessage_Help" xml:space="preserve">
+    <value>縮短「獲得了危險標的怪物通緝令。」並隱藏「可查看目標詳情……」提醒。</value>
+  </data>
+  <data name="Section_Exploration_Exploration" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Setting_ShowQuestReminder" xml:space="preserve">
+    <value>任務 /say 提醒</value>
+  </data>
+  <data name="Setting_ShowQuestReminder_Help" xml:space="preserve">
+    <value>提示你在聊天中輸入什麼內容的任務訊息。</value>
+  </data>
+  <data name="Setting_BetterSayReminder" xml:space="preserve">
+    <value>一律顯示，並縮短為要輸入的文字</value>
+  </data>
+  <data name="Setting_BetterSayReminder_Help" xml:space="preserve">
+    <value>覆寫上方選項：一律顯示提醒，並只保留需要用 /say 輸入的文字。</value>
+  </data>
+  <data name="Setting_CopyBetterSayReminder" xml:space="preserve">
+    <value>複製到剪貼簿</value>
+  </data>
+  <data name="Setting_CopyBetterSayReminder_Help" xml:space="preserve">
+    <value>將要用 /say 輸入的文字複製到剪貼簿，方便貼上。</value>
+  </data>
+  <data name="Setting_ShowLocationDiscovered" xml:space="preserve">
+    <value>發現地點</value>
+  </data>
+  <data name="Setting_ShowVistaMessages" xml:space="preserve">
+    <value>風景名勝</value>
+  </data>
+  <data name="Setting_ShowAetherCompass" xml:space="preserve">
+    <value>以太羅盤</value>
+  </data>
+  <data name="Setting_ShowSpideySenses" xml:space="preserve">
+    <value>「感覺到某種氣息……」</value>
+  </data>
+  <data name="Setting_ShowHostilePresence" xml:space="preserve">
+    <value>察覺到敵人</value>
+  </data>
+  <data name="Setting_ShowArenaSealing" xml:space="preserve">
+    <value>頭目戰場封閉</value>
+  </data>
+  <data name="Setting_ShowDutyTimeRemaining" xml:space="preserve">
+    <value>任務剩餘時間</value>
+  </data>
+  <data name="Setting_ShowChallengeLogComplete" xml:space="preserve">
+    <value>已完成的挑戰筆記項目</value>
+  </data>
+  <data name="Setting_ShowChallengeLogProgress" xml:space="preserve">
+    <value>挑戰筆記進度與新項目</value>
+  </data>
+  <data name="Setting_ShowQuestComplete" xml:space="preserve">
+    <value>完成任務</value>
+  </data>
+  <data name="Setting_ShowQuestProgress" xml:space="preserve">
+    <value>接受、推進與放棄任務</value>
+  </data>
+  <data name="Setting_ShowLevequestObjectives" xml:space="preserve">
+    <value>理符任務目標</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries" xml:space="preserve">
+    <value>接受特殊委託</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries_Help" xml:space="preserve">
+    <value>特殊委託對象接受你交付的物品時顯示。</value>
+  </data>
+  <data name="Setting_ShowFishGuideEntries" xml:space="preserve">
+    <value>新增釣魚筆記項目</value>
+  </data>
+  <data name="Setting_ShowBaitApplied" xml:space="preserve">
+    <value>魚餌已裝上釣竿</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages" xml:space="preserve">
+    <value>只會出現在聊天中的訊息</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages_Help" xml:space="preserve">
+    <value>遊戲僅在聊天中顯示的少見通知，例如隊長變更、公會儲物櫃紀錄，以及對指令的回覆。</value>
+  </data>
+  <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
+    <value>蜃景幻界新月島寶箱數量</value>
+  </data>
+  <data name="Setting_ShowTreasurePotSenses" xml:space="preserve">
+    <value>兔子寶藏罐與寶藏方向</value>
+  </data>
+  <data name="Setting_BetterTreasureDungeonMessage" xml:space="preserve">
+    <value>縮短寶藏副本訊息</value>
+  </data>
+  <data name="Setting_BetterTreasureDungeonMessage_Help" xml:space="preserve">
+    <value>陷阱使尋寶副本結束時，以簡短訊息顯示你抵達的樓層，取代陷阱訊息。</value>
+  </data>
+  <data name="Section_Exploration_Housing" xml:space="preserve">
+    <value>房屋</value>
+  </data>
+  <data name="Setting_ShowSanctuaryMessage" xml:space="preserve">
+    <value>進入與離開安全區</value>
+  </data>
+  <data name="Setting_ShowHousingWardMessage" xml:space="preserve">
+    <value>住宅區名稱</value>
+  </data>
+  <data name="Setting_ShowHousingWardMessage_Help" xml:space="preserve">
+    <value>進入住宅區時顯示的區名。</value>
+  </data>
+  <data name="Setting_ShowHousingLotteryMessage" xml:space="preserve">
+    <value>房屋抽選</value>
+  </data>
+  <data name="Setting_ShowHousingLotteryMessage_Help" xml:space="preserve">
+    <value>抽選登記確認訊息與「房屋」分頁提醒。</value>
+  </data>
+  <data name="Page_Retainers" xml:space="preserve">
+    <value>僱員與市場</value>
+  </data>
+  <data name="Section_Retainers_Retainers" xml:space="preserve">
+    <value>僱員</value>
+  </data>
+  <data name="Setting_ShowCompletedVenture" xml:space="preserve">
+    <value>探險完成</value>
+  </data>
+  <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
+    <value>指派與領取探險報酬</value>
+  </data>
+  <data name="Setting_ShowGilWithdrawnMessage" xml:space="preserve">
+    <value>從僱員處領取的吉爾</value>
+  </data>
+  <data name="Setting_ShowMarketGilEntrustedToRetainer" xml:space="preserve">
+    <value>交給僱員的販售所得</value>
+  </data>
+  <data name="Section_Retainers_Market" xml:space="preserve">
+    <value>市場佈告板</value>
+  </data>
+  <data name="Setting_ShowMarketBoardMessages" xml:space="preserve">
+    <value>市場佈告板販售</value>
+  </data>
+  <data name="Setting_ShowMarketBoardMessages_Help" xml:space="preserve">
+    <value>一併開啟或關閉下方的市場佈告板販售訊息。</value>
+  </data>
+  <data name="Setting_ShowMarketItemSold" xml:space="preserve">
+    <value>各項商品售出</value>
+  </data>
+  <data name="Setting_ShowMarketAllItemsSold" xml:space="preserve">
+    <value>所有商品售出</value>
+  </data>
+  <data name="Setting_ShowMarketBoardSellingStatus" xml:space="preserve">
+    <value>開始與停止上架</value>
+  </data>
+  <data name="Setting_BetterMarketBoardSaleMessage" xml:space="preserve">
+    <value>縮短販售訊息</value>
+  </data>
+  <data name="Setting_BetterMarketBoardSaleMessage_Help" xml:space="preserve">
+    <value>將冗長的販售訊息縮短為商品名稱與售出金額。</value>
+  </data>
+  <data name="Section_Retainers_Vendor" xml:space="preserve">
+    <value>商店</value>
+  </data>
+  <data name="Setting_ShowVendorSellMessages" xml:space="preserve">
+    <value>賣出的物品</value>
+  </data>
+  <data name="Setting_ShowVendorPurchaseMessages" xml:space="preserve">
+    <value>購買的物品</value>
+  </data>
+  <data name="Setting_ShowGilSpentMessage" xml:space="preserve">
+    <value>花費的吉爾</value>
+  </data>
+  <data name="Section_Retainers_Trade" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="Setting_ShowTradeRequestReceived" xml:space="preserve">
+    <value>收到的交易邀請</value>
+  </data>
+  <data name="Setting_ShowAwaitingTradeConfirmation" xml:space="preserve">
+    <value>送出的交易邀請</value>
+  </data>
+  <data name="Setting_ShowTradeSent" xml:space="preserve">
+    <value>等待對方接受</value>
+  </data>
+  <data name="Setting_ShowTradeReceiveItems" xml:space="preserve">
+    <value>交易中提供的物品</value>
+  </data>
+  <data name="Setting_ShowTradeComplete" xml:space="preserve">
+    <value>交易完成</value>
+  </data>
+  <data name="Setting_ShowTradeCanceled" xml:space="preserve">
+    <value>交易取消</value>
+  </data>
+  <data name="Page_FreeCompany" xml:space="preserve">
+    <value>公會</value>
+  </data>
+  <data name="Section_FreeCompany_Members" xml:space="preserve">
+    <value>成員</value>
+  </data>
+  <data name="Setting_ShowUserLogins" xml:space="preserve">
+    <value>成員登入</value>
+  </data>
+  <data name="Setting_ShowUserLogouts" xml:space="preserve">
+    <value>成員登出</value>
+  </data>
+  <data name="Setting_ShowFreeCompanyMessageBook" xml:space="preserve">
+    <value>新的留言簿訊息</value>
+  </data>
+  <data name="Section_FreeCompany_Workshop" xml:space="preserve">
+    <value>飛空艇與潛水艇</value>
+  </data>
+  <data name="Setting_ShowExploratoryVoyage" xml:space="preserve">
+    <value>飛空艇航行</value>
+  </data>
+  <data name="Setting_ShowSubaquaticVoyage" xml:space="preserve">
+    <value>潛水艇航行</value>
+  </data>
+  <data name="Setting_ShowSubaquaticVoyage_Help" xml:space="preserve">
+    <value>一併開啟或關閉下方的潛水艇訊息。</value>
+  </data>
+  <data name="Setting_ShowSubaquaticVoyageEmbarked" xml:space="preserve">
+    <value>潛水艇已出航</value>
+  </data>
+  <data name="Setting_ShowSubaquaticVoyageReturned" xml:space="preserve">
+    <value>發現新的潛水艇目的地</value>
+  </data>
+  <data name="Setting_ShowSubaquaticVoyageFinalized" xml:space="preserve">
+    <value>你的航行已完成</value>
+  </data>
+  <data name="Setting_ShowSubaquaticVoyageOtherFinalized" xml:space="preserve">
+    <value>其他玩家的航行已完成</value>
+  </data>
+  <data name="Setting_ShowSubmarinePartRepaired" xml:space="preserve">
+    <value>潛水艇部件已修復</value>
+  </data>
+  <data name="Setting_ShowSubmarinePartRepaired_Help" xml:space="preserve">
+    <value>潛水艇部件修復時的訊息。</value>
+  </data>
+  <data name="Setting_ShowSubmarineAttainsRank" xml:space="preserve">
+    <value>潛水艇晉升階級</value>
+  </data>
+  <data name="Setting_ShowSubmarineRetrievalLevelsIncreased" xml:space="preserve">
+    <value>回收等級提升</value>
+  </data>
+  <data name="Page_Gear" xml:space="preserve">
+    <value>裝備與投影</value>
+  </data>
+  <data name="Section_Gear_Gearsets" xml:space="preserve">
+    <value>裝備套裝與職業</value>
+  </data>
+  <data name="Setting_ShowGearsetEquipped" xml:space="preserve">
+    <value>已裝備套裝</value>
+  </data>
+  <data name="Setting_ShowJobChange" xml:space="preserve">
+    <value>變更職業</value>
+  </data>
+  <data name="Setting_ShowPortraitMessages" xml:space="preserve">
+    <value>肖像</value>
+  </data>
+  <data name="Setting_ShowGearItemsRepaired" xml:space="preserve">
+    <value>裝備已修理</value>
+  </data>
+  <data name="Setting_ShowSpiritboundGear" xml:space="preserve">
+    <value>裝備精煉度已滿</value>
+  </data>
+  <data name="Setting_ShowSpiritboundGear_Help" xml:space="preserve">
+    <value>裝備精煉度達到 100% 時顯示。</value>
+  </data>
+  <data name="Section_Gear_Glamour" xml:space="preserve">
+    <value>投影</value>
+  </data>
+  <data name="Setting_ShowGlamourDresserMessages" xml:space="preserve">
+    <value>投影台</value>
+  </data>
+  <data name="Setting_ShowGlamourDresserMessages_Help" xml:space="preserve">
+    <value>一併開啟或關閉下方的投影台與收藏櫃訊息。</value>
+  </data>
+  <data name="Setting_ShowGlamourDresserOutfit" xml:space="preserve">
+    <value>已保存的套裝</value>
+  </data>
+  <data name="Setting_ShowGlamourDresserProjection" xml:space="preserve">
+    <value>新增與移除投影</value>
+  </data>
+  <data name="Setting_ShowGlamourArmoireMessages" xml:space="preserve">
+    <value>收藏櫃</value>
+  </data>
+  <data name="Setting_ShowTryOnGlamour" xml:space="preserve">
+    <value>試穿、投影與投影範本</value>
+  </data>
+  <data name="Setting_ShowTryOnGlamour_Help" xml:space="preserve">
+    <value>一併開啟或關閉下方的試穿、投影與染色訊息。</value>
+  </data>
+  <data name="Setting_ShowTryOnGlamourPreview" xml:space="preserve">
+    <value>試穿</value>
+  </data>
+  <data name="Setting_ShowTryOnGlamourPreview_Help" xml:space="preserve">
+    <value>試穿物品時顯示。</value>
+  </data>
+  <data name="Setting_ShowTryOnGlamourCast" xml:space="preserve">
+    <value>投影已施加</value>
+  </data>
+  <data name="Setting_ShowTryOnGlamourCast_Help" xml:space="preserve">
+    <value>將投影施加到裝備時顯示。</value>
+  </data>
+  <data name="Setting_ShowGlamourPlateProjected" xml:space="preserve">
+    <value>已套用投影範本</value>
+  </data>
+  <data name="Setting_ShowGlamourPlatePartialApply" xml:space="preserve">
+    <value>投影範本僅部分套用</value>
+  </data>
+  <data name="Setting_ShowGearDyeApplied" xml:space="preserve">
+    <value>已染色</value>
+  </data>
+  <data name="Setting_ShowGearsetGlamourRestoreFailed" xml:space="preserve">
+    <value>無法還原裝備套裝投影</value>
+  </data>
+  <data name="Section_Gear_Materia" xml:space="preserve">
+    <value>魔晶石</value>
+  </data>
+  <data name="Setting_ShowMateriaExtract" xml:space="preserve">
+    <value>取出魔晶石</value>
+  </data>
+  <data name="Setting_ShowMateriaExtract_Help" xml:space="preserve">
+    <value>從精煉度已滿的裝備取出魔晶石時顯示。</value>
+  </data>
+  <data name="Setting_ShowAttachedMateria" xml:space="preserve">
+    <value>鑲嵌魔晶石</value>
+  </data>
+  <data name="Setting_ShowAttachedMateria_Help" xml:space="preserve">
+    <value>將魔晶石鑲嵌到裝備時顯示。</value>
+  </data>
+  <data name="Setting_ShowOvermeldFailure" xml:space="preserve">
+    <value>禁忌鑲嵌失敗</value>
+  </data>
+  <data name="Setting_ShowMateriaRetrieved" xml:space="preserve">
+    <value>取回魔晶石</value>
+  </data>
+  <data name="Setting_ShowMateriaShatters" xml:space="preserve">
+    <value>魔晶石破裂</value>
+  </data>
+  <data name="Section_Gear_Desynthesis" xml:space="preserve">
+    <value>道具分解</value>
+  </data>
+  <data name="Setting_ShowDesynthedItem" xml:space="preserve">
+    <value>分解的物品</value>
+  </data>
+  <data name="Setting_ShowDesynthedItem_Help" xml:space="preserve">
+    <value>顯示正在分解的物品名稱。</value>
+  </data>
+  <data name="Setting_ShowDesynthesisObtains" xml:space="preserve">
+    <value>分解取得的物品</value>
+  </data>
+  <data name="Setting_ShowDesynthesisObtains_Help" xml:space="preserve">
+    <value>顯示分解後取得的物品。</value>
+  </data>
+  <data name="Setting_ShowDesynthesisLevel" xml:space="preserve">
+    <value>分解等級提升</value>
+  </data>
+  <data name="Page_GoldSaucer" xml:space="preserve">
+    <value>金碟遊樂園</value>
+  </data>
+  <data name="Setting_HideObtainedMGP" xml:space="preserve">
+    <value>取得金碟幣</value>
+  </data>
+  <data name="Setting_ShowTripleTriadAllowed" xml:space="preserve">
+    <value>此處可以玩九宮幻卡</value>
+  </data>
+  <data name="Setting_ShowTripleTriadNotAllowed" xml:space="preserve">
+    <value>此處不能玩九宮幻卡</value>
+  </data>
+  <data name="Setting_ShowGoldSaucerSwingMinigames" xml:space="preserve">
+    <value>伐木與採礦小遊戲回饋訊息</value>
+  </data>
+  <data name="Page_Cosmic" xml:space="preserve">
+    <value>宇宙探索</value>
+  </data>
+  <data name="Section_Cosmic_Stellar" xml:space="preserve">
+    <value>恆星任務</value>
+  </data>
+  <data name="Setting_ShowStellarMissionMessages" xml:space="preserve">
+    <value>恆星任務訊息</value>
+  </data>
+  <data name="Setting_ShowStellarAbleToExecute" xml:space="preserve">
+    <value>可執行的行動</value>
+  </data>
+  <data name="Setting_ShowStellarBuffEffectGain" xml:space="preserve">
+    <value>獲得強化效果</value>
+  </data>
+  <data name="Setting_ShowStellarGpRecovery" xml:space="preserve">
+    <value>消耗與恢復 GP</value>
+  </data>
+  <data name="Section_Cosmic_BaseCamp" xml:space="preserve">
+    <value>基地營與獎勵</value>
+  </data>
+  <data name="Setting_ShowCosmicExplorationMessages" xml:space="preserve">
+    <value>宇宙探索通知</value>
+  </data>
+  <data name="Setting_ShowCosmicRewards" xml:space="preserve">
+    <value>取得宇宙貨幣</value>
+  </data>
+  <data name="Setting_ShowCosmicContainers" xml:space="preserve">
+    <value>取得宇宙容器</value>
+  </data>
+  <data name="Setting_ShowCosmicContainers_Help" xml:space="preserve">
+    <value>宇宙探索期間發放的容器。</value>
+  </data>
+  <data name="Setting_ShowCosmicClassPointsAndDataset" xml:space="preserve">
+    <value>職業點數、工具熟練度與資料集</value>
+  </data>
+  <data name="Setting_ShowCosmicDailyProgress" xml:space="preserve">
+    <value>每日進度</value>
+  </data>
+  <data name="Page_CustomFilters" xml:space="preserve">
+    <value>自訂篩選</value>
+  </data>
+  <data name="Page_Highlights" xml:space="preserve">
+    <value>醒目提示</value>
+  </data>
+  <data name="Page_ChatHistory" xml:space="preserve">
+    <value>聊天紀錄</value>
+  </data>
+  <data name="Page_Troubleshooting" xml:space="preserve">
+    <value>疑難排解</value>
+  </data>
+  <data name="Setting_EnableDebugMode" xml:space="preserve">
+    <value>除錯模式</value>
+  </data>
+  <data name="Setting_EnableDebugMode_Help" xml:space="preserve">
+    <value>訊息不會被隱藏，而會標示判定規則與訊息編號（#...），可用於自訂篩選。</value>
+  </data>
+  <data name="Setting_DebugIncludeChannel" xml:space="preserve">
+    <value>在除錯訊息中包含頻道名稱</value>
+  </data>
+  <data name="Setting_DebugIncludeChannel_Help" xml:space="preserve">
+    <value>在每個除錯標籤中加入聊天頻道。</value>
+  </data>
+  <data name="Setting_ShowAetheryteTicket_Help" xml:space="preserve">
+    <value>使用傳送網使用券時的訊息，以及剩餘張數。</value>
+  </data>
+  <data name="Setting_ShowEarnAchievement_Help" xml:space="preserve">
+    <value>你取得成就時的訊息。</value>
+  </data>
+  <data name="Setting_ShowOtherEarnedAchievement_Help" xml:space="preserve">
+    <value>附近其他玩家取得成就時的訊息。</value>
+  </data>
+  <data name="Setting_HideInventoryItemAdded_Help" xml:space="preserve">
+    <value>額外顯示物品已加入物品欄的訊息。</value>
+  </data>
+  <data name="Setting_HideTomestoneWeeklyCap_Help" xml:space="preserve">
+    <value>達到本週神典石上限時的警告。</value>
+  </data>
+  <data name="Setting_ShowCraftingAbleToExecute_Help" xml:space="preserve">
+    <value>剛變得可使用的製作行動。</value>
+  </data>
+  <data name="Setting_ShowAllOtherGathering_Help" xml:space="preserve">
+    <value>其他採集訊息，例如收藏價值與耐久度變化。</value>
+  </data>
+  <data name="Setting_ShowSubmarineRetrievalLevelsIncreased_Help" xml:space="preserve">
+    <value>潛水艇航行後，海域回收等級提升時的訊息。</value>
+  </data>
+  <data name="Setting_HideObtainedMGP_Help" xml:space="preserve">
+    <value>取得金碟幣時的訊息。</value>
+  </data>
+  <data name="Setting_ShowStellarAbleToExecute_Help" xml:space="preserve">
+    <value>恆星任務行動剛變得可使用時的訊息。</value>
+  </data>
+  <data name="Setting_ShowObtainedItems_Help" xml:space="preserve">
+    <value>取得物品時顯示的訊息。</value>
+  </data>
+  <data name="Setting_HideObtainedSeals_Help" xml:space="preserve">
+    <value>取得軍隊軍票時的訊息。</value>
+  </data>
+  <data name="Setting_ShowGatheringCollectableObtains_Help" xml:space="preserve">
+    <value>採集收藏品時的訊息。</value>
+  </data>
+  <data name="Setting_ShowGainExperience_Help" xml:space="preserve">
+    <value>取得經驗值時的訊息。</value>
+  </data>
+  <data name="Setting_ShowFloorNumber_Help" xml:space="preserve">
+    <value>抵達樓層時顯示樓層編號與通知。</value>
+  </data>
+  <data name="Setting_ShowTradeReceiveItems_Help" xml:space="preserve">
+    <value>交易中收到的物品。</value>
+  </data>
+  <data name="Settings_SharedTag" xml:space="preserve">
+    <value>（共用）</value>
+  </data>
+  <data name="Settings_SharedNumbersHint" xml:space="preserve">
+    <value>（共用）編號也會顯示此選項未涵蓋的訊息，例如其他物品或選項。自訂篩選套用此編號時，也會影響那些訊息。</value>
+  </data>
+  <data name="Command_SettingsHelp" xml:space="preserve">
+    <value>開啟設定。子指令：debug [on|off|toggle]</value>
+  </data>
+  <data name="Command_ShorthandHelp" xml:space="preserve">
+    <value>開啟設定。子指令：debug [on|off|toggle]（適用於巨集）</value>
+  </data>
+  <data name="Command_Usage" xml:space="preserve">
+    <value>用法：/tidy | /tidychat - 開啟設定。/tidy debug [on|off|toggle] - 設定或切換除錯模式。</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="Settings_LanguageAutomatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>自動會使用 Dalamud 的語言。Dalamud 本身設為韓文或中文時，清單才會顯示這些語言。TidyChat 寫入聊天的訊息一律使用遊戲語言。</value>
+  </data>
+</root>

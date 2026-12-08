@@ -71,14 +71,8 @@ internal static class BetterStrings
         return phrase.Length > 0;
     }
 
-    public static SeString MarkBillObtain(SeString message, Configuration configuration, string normalizedText)
+    public static SeString MarkBillObtain(Configuration configuration, string billName)
     {
-        var billName = ExtractMarkBillName(normalizedText, message.TextValue);
-        if (string.IsNullOrWhiteSpace(billName))
-        {
-            billName = message.TextValue.Trim();
-        }
-
         var stringBuilder = new SeStringBuilder();
         if (configuration.IncludeChatTag)
         {
@@ -90,46 +84,16 @@ internal static class BetterStrings
         return stringBuilder.BuiltString;
     }
 
-    private static string ExtractMarkBillName(string normalizedText, string rawText)
+    public static SeString DutyCommence(Configuration configuration, string dutyName)
     {
-        var strippedRaw = StripItemLinkNoise(rawText);
-        foreach (var candidate in new[] { strippedRaw, normalizedText })
-        {
-            if (string.IsNullOrWhiteSpace(candidate))
-            {
-                continue;
-            }
-
-            var match = L10N.Get(ChatStrings.MarkBillObtainRegex).Match(candidate);
-            if (match.Success && match.Groups["bill"].Success)
-            {
-                var bill = match.Groups["bill"].Value.Trim();
-                if (bill.Length > 0)
-                {
-                    return bill;
-                }
-            }
-        }
-
-        return string.Empty;
-    }
-
-    public static SeString DutyCommence(SeString message, Configuration configuration, string normalizedText)
-    {
-        var dutyName = ExtractDutyNameFromCommence(normalizedText, message.TextValue);
-        if (string.IsNullOrWhiteSpace(dutyName) && TidyStrings.LastDuty.Length > 0)
-        {
-            dutyName = TidyStrings.LastDuty;
-        }
-
-        if (!string.IsNullOrWhiteSpace(dutyName))
+        if (dutyName.Length > 0)
         {
             TidyStrings.LastDuty = dutyName;
+            dutyName = char.ToUpper(dutyName[0], CultureInfo.CurrentCulture) + dutyName[1..];
         }
-
-        if (string.IsNullOrWhiteSpace(dutyName))
+        else
         {
-            dutyName = L10N.GetTidy(TidyStrings.InstanceWord);
+            dutyName = TidyStrings.LastDuty.Length > 0 ? TidyStrings.LastDuty : L10N.GetTidy(TidyStrings.InstanceWord);
         }
 
         var stringBuilder = new SeStringBuilder();
@@ -139,39 +103,6 @@ internal static class BetterStrings
         }
         stringBuilder.AddText(string.Format(CultureInfo.CurrentCulture, L10N.GetTidy(TidyStrings.DutyHasBegunFormat), dutyName));
         return stringBuilder.BuiltString;
-    }
-
-    private static string ExtractDutyNameFromCommence(string normalizedText, string rawText)
-    {
-        var strippedRaw = StripItemLinkNoise(rawText);
-        foreach (var candidate in new[] { strippedRaw, normalizedText })
-        {
-            if (string.IsNullOrWhiteSpace(candidate))
-            {
-                continue;
-            }
-            var match = L10N.Get(ChatStrings.DutyHasBegunRegex).Match(candidate);
-            if (match.Success && match.Groups["duty"].Success)
-            {
-                var duty = match.Groups["duty"].Value.Trim();
-                if (duty.Length > 0)
-                {
-                    return duty;
-                }
-            }
-        }
-
-        return string.Empty;
-    }
-
-    private static string StripItemLinkNoise(string text)
-    {
-        if (string.IsNullOrEmpty(text))
-        {
-            return text;
-        }
-        return Regex.Replace(text, @"\uE0BB|\uE0BC|\uE0BD|\uE0BE|\uE0BF|", string.Empty, RegexOptions.None, TimeSpan.FromSeconds(1))
-            .Trim();
     }
 
     public static string InstanceIcon(uint instance) =>

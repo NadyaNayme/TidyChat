@@ -2335,4 +2335,22 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Settings_SharedNumbersHint" xml:space="preserve">
     <value>A (shared) number also prints lines this option doesn't cover, such as other items or options. A custom filter on it catches those too.</value>
   </data>
+  <data name="Command_SettingsHelp" xml:space="preserve">
+    <value>Open settings. Subcommands: debug [on|off|toggle]</value>
+  </data>
+  <data name="Command_ShorthandHelp" xml:space="preserve">
+    <value>Open settings. Subcommands: debug [on|off|toggle] (macro-friendly)</value>
+  </data>
+  <data name="Command_Usage" xml:space="preserve">
+    <value>Usage: /tidy | /tidychat - open settings. /tidy debug [on|off|toggle] - set or toggle debug mode.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageAutomatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>Automatic uses Dalamud's language. Korean and Chinese appear in this list when Dalamud itself is set to them. Lines TidyChat writes into chat always use the game's language.</value>
+  </data>
 </root>

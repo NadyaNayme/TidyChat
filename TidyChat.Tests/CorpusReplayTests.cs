@@ -229,7 +229,12 @@ public class CorpusReplayTests
             var kind = (string)row["k"]!;
             if (kind == "cfg")
             {
-                plugin ??= new ChatPipeline { RewriteInstanceMessage = static (message, _) => message };
+                plugin ??= new ChatPipeline
+                {
+                    RewriteInstanceMessage = static (message, _) => message,
+                    CurrentDutyName = static () => "the duty",
+                    KeyItemName = static id => $"key item {id}"
+                };
                 var config = row["config"].Deserialize<Configuration>(CaptureJson)!;
                 tweak?.Invoke(config);
                 plugin.Configuration = config;

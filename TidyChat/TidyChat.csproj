@@ -4,7 +4,7 @@
         <Nullable>enable</Nullable>
         <Authors>Nadya, Kagekazu</Authors>
         <Company>Served with love</Company>
-        <Version>3.2.0.1</Version>
+        <Version>3.3.0.0</Version>
         <Platforms>x64</Platforms>
         <PlatformTarget>x64</PlatformTarget>
         <Description>Trim the messages FFXIV dumps into your chat log.
@@ -47,33 +47,24 @@
         <EmbeddedResource Update="Localization\Resources\Languages.de.resx">
             <Generator></Generator>
         </EmbeddedResource>
-        <EmbeddedResource Update="Localization\Resources\Languages.es.resx">
-            <Generator></Generator>
-        </EmbeddedResource>
         <EmbeddedResource Update="Localization\Resources\Languages.fr.resx">
-            <Generator></Generator>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Localization\Resources\Languages.it.resx">
             <Generator></Generator>
         </EmbeddedResource>
         <EmbeddedResource Update="Localization\Resources\Languages.ja.resx">
             <Generator></Generator>
         </EmbeddedResource>
-        <EmbeddedResource Update="Localization\Resources\Languages.nn.resx">
+        <EmbeddedResource Update="Localization\Resources\Languages.ko.resx">
             <Generator></Generator>
         </EmbeddedResource>
-        <EmbeddedResource Update="Localization\Resources\Languages.ploc.resx">
+        <EmbeddedResource Update="Localization\Resources\Languages.zh-Hans.resx">
             <Generator></Generator>
         </EmbeddedResource>
-        <EmbeddedResource Update="Localization\Resources\Languages.pt.resx">
+        <EmbeddedResource Update="Localization\Resources\Languages.zh-Hant.resx">
             <Generator></Generator>
         </EmbeddedResource>
         <EmbeddedResource Update="Localization\Resources\Languages.resx">
             <Generator>ResXFileCodeGenerator</Generator>
             <LastGenOutput>Languages.Designer.cs</LastGenOutput>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Localization\Resources\Languages.ru.resx">
-            <Generator></Generator>
         </EmbeddedResource>
     </ItemGroup>
 

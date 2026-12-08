@@ -9,15 +9,6 @@ internal static class InternalStrings
 
     public static readonly string PluginName = "Tidy Chat";
 
-    public static readonly string SettingsHelper =
-        "Open settings. Subcommands: debug [on|off|toggle]";
-
-    public static readonly string ShorthandHelper =
-        "Open settings. Subcommands: debug [on|off|toggle] (macro-friendly)";
-
-    public static readonly string CommandUsage =
-        "Usage: /tidy | /tidychat - open settings. /tidy debug [on|off|toggle] - set or toggle debug mode.";
-
     public static readonly LocalizedTidyStrings DebugModeEnabled = new()
     {
         Jpn = new("デバッグモードを有効にしました。"),
@@ -62,7 +53,7 @@ internal static class InternalStrings
 
     public static readonly LocalizedTidyStrings PvPDuty = new()
     {
-        Jpn = new("NeedsLocalization"),
+        Jpn = new("PvPコンテンツ"),
         Eng = new("a PvP duty"),
         Deu = new("aus einer PVP"),
         Fra = new("une mission JcJ")

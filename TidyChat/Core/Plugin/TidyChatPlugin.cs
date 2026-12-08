@@ -102,7 +102,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
                 return;
             case TidyChatCommandParser.ActionKind.ShowUsage:
             default:
-                PrintCommandFeedback(TidyStrings.CommandUsage);
+                PrintCommandFeedback(SettingsPages.Text("Command_Usage"));
                 return;
         }
     }
@@ -141,10 +141,22 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
         ChatGui.Print(builder.BuiltString);
     }
 
-    private void UpdateLang(string langCode)
+    private void UpdateLang(string langCode) => ApplyLanguage();
+
+    internal void ApplyLanguage()
     {
-        Languages.Culture = new(langCode);
+        Languages.Culture = UiLanguage.Resolve(Configuration.Language, PluginInterface.UiLanguage);
         PluginUi?.InvalidateLayoutCache();
+        RegisterCommands();
+    }
+
+    // Dalamud shows the help text given at registration, so a new language needs a new registration
+    private void RegisterCommands()
+    {
+        CommandManager.RemoveHandler(SettingsCommand);
+        CommandManager.RemoveHandler(ShorthandCommand);
+        CommandManager.AddHandler(SettingsCommand, new(OnCommand) { HelpMessage = SettingsPages.Text("Command_SettingsHelp") });
+        CommandManager.AddHandler(ShorthandCommand, new(OnCommand) { HelpMessage = SettingsPages.Text("Command_ShorthandHelp") });
     }
 
     private void DrawUI() => _windowSystem.Draw();
@@ -162,12 +174,10 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
     public async Task LoadAsync(CancellationToken cancellationToken)
     {
         L10N.Language = ClientState.ClientLanguage;
-        PluginInterface.LanguageChanged += UpdateLang;
-        Languages.Culture = new(PluginInterface.UiLanguage);
-
         var loaded = PluginInterface.GetPluginConfig() as Configuration;
         Configuration = loaded ?? new Configuration();
         Configuration.Initialize(PluginInterface);
+        PluginInterface.LanguageChanged += UpdateLang;
         Configuration.ApplyPendingMigrations();
         _configInitialized = true;
 
@@ -191,17 +201,7 @@ public sealed partial class TidyChatPlugin : IAsyncDalamudPlugin
 
         PluginUi = new(Configuration);
         _windowSystem.AddWindow(PluginUi);
-        PluginUi.InvalidateLayoutCache();
-
-        CommandManager.AddHandler(SettingsCommand, new(OnCommand)
-        {
-            HelpMessage = TidyStrings.SettingsHelper
-        });
-
-        CommandManager.AddHandler(ShorthandCommand, new(OnCommand)
-        {
-            HelpMessage = TidyStrings.ShorthandHelper
-        });
+        ApplyLanguage();
 
         PluginInterface.UiBuilder.Draw += DrawUI;
         PluginInterface.UiBuilder.OpenMainUi += OpenPluginUi;

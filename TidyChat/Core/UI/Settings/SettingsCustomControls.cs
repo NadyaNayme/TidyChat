@@ -1,4 +1,5 @@
 using Dalamud.Interface.Components;
+using Dalamud.Interface.Utility;
 using System.Diagnostics;
 using TidyChat.Settings.Tabs;
 namespace TidyChat.Settings.UI;
@@ -7,6 +8,14 @@ internal static class SettingsCustomControls
 {
     public static void Overview(Configuration configuration)
     {
+        Panel.Begin("language");
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted(SettingsPages.Text("Settings_Language"));
+        ImGui.SameLine();
+        DrawLanguageCombo(configuration);
+        ImGuiComponents.HelpMarker(SettingsPages.Text("Settings_LanguageHelp"));
+        Panel.End();
+
         Panel.Begin("channels");
 
         var style = ImGui.GetStyle();
@@ -45,6 +54,61 @@ internal static class SettingsCustomControls
             });
         }
         Panel.End();
+    }
+
+    private static void DrawLanguageCombo(Configuration configuration)
+    {
+        var languages = UiLanguage.Supported;
+        var current = Array.FindIndex(languages, language => language.Code == configuration.Language);
+        var automatic = SettingsPages.Text("Settings_LanguageAutomatic");
+        ImGui.SetNextItemWidth(180 * ImGuiHelpers.GlobalScale);
+        using var combo = ImRaii.Combo("##Language", current < 0 ? automatic : LanguageLabel(languages[current]));
+        if (!combo)
+        {
+            return;
+        }
+
+        if (ImGui.Selectable(automatic, current < 0))
+        {
+            SetLanguage(configuration, string.Empty);
+        }
+
+        foreach (var language in languages)
+        {
+            // Dalamud only loads Korean and Chinese glyphs when Dalamud itself uses that language; without them the window is boxes
+            if (CanDrawLanguage(language.Code, language.Name) && ImGui.Selectable(language.Name, language.Code == configuration.Language))
+            {
+                SetLanguage(configuration, language.Code);
+            }
+        }
+    }
+
+    private static void SetLanguage(Configuration configuration, string code)
+    {
+        configuration.Language = code;
+        configuration.Save();
+        TidyChatPlugin.Instance?.ApplyLanguage();
+    }
+
+    private static string LanguageLabel((string Code, string Name, string EnglishName) language) =>
+        CanDraw(language.Name) ? language.Name : language.EnglishName;
+
+    private static bool CanDrawLanguage(string code, string name) =>
+        CanDraw(name) && new[] { "Settings_Language", "Settings_LanguageAutomatic", "Page_Overview", "Settings_LanguageHelp" }
+            .All(key => CanDraw(Languages.ResourceManager.GetString(key, UiLanguage.CultureFor(code)) ?? string.Empty));
+
+    private static unsafe bool CanDraw(string text)
+    {
+        var font = ImGui.GetFont();
+        foreach (var character in text)
+        {
+            if (character > 0x7F && font.FindGlyphNoFallback(character) == null)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static void ServerAnnouncements(Configuration configuration)

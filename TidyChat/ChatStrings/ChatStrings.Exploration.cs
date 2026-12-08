@@ -12,12 +12,4 @@ public static partial class ChatStrings
         Fra = ["obtenu", "pouvez", "consulter"]
     };
 
-    public static readonly LocalizedStrings MarkBillObtain = new()
-    {
-        Jpn = ["受注"],
-        Eng = ["obtain", "mark bills"],
-        Deu = ["angenommen", "jagdlizenz"],
-        Fra = ["obtenu"]
-    };
-
 }

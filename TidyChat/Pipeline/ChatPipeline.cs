@@ -18,6 +18,10 @@ internal sealed partial class ChatPipeline
 
     internal Action<string> EmitBlockedXllog { get; set; } = static _ => { };
 
+    internal Func<string> CurrentDutyName { get; set; } = TidyChatPlugin.CurrentDutyName;
+
+    internal Func<uint, string> KeyItemName { get; set; } = TidyChatPlugin.KeyItemName;
+
     internal Func<SeString, Configuration, SeString> RewriteInstanceMessage { get; set; } =
         static (message, configuration) =>
         {

@@ -23,6 +23,28 @@ public class NumberRewriteTests
         return message.IsHandled;
     }
 
+    private static string Rewritten(Configuration config, GameMessage game)
+    {
+        L10N.Language = ClientLanguage.English;
+        var message = new FakeChatMessage { LogKind = XivChatType.SystemMessage, Message = new SeString(new TextPayload("anything")) };
+        new ChatPipeline
+        {
+            Configuration = config,
+            CurrentDutyName = static () => "the Aurum Vale",
+            KeyItemName = static id => id == 2001362 ? "Elite Mark Bill" : ""
+        }.HandleChat(message, "anything", "anything", game);
+        return message.Message.TextValue;
+    }
+
+    [Test]
+    public void Duty_start_and_mark_bills_take_their_names_from_the_game()
+    {
+        Assert.That(Rewritten(new Configuration { BetterDutyCommenceMessage = true, IncludeChatTag = false },
+            new GameMessage(1531, [], XivChatRelationKind.None, XivChatRelationKind.None)), Is.EqualTo("The Aurum Vale has begun."));
+        Assert.That(Rewritten(new Configuration { BetterMarkBillMessage = true, ShowMarkBillMessages = true, IncludeChatTag = false },
+            new GameMessage(4415, [2001362], XivChatRelationKind.None, XivChatRelationKind.None)), Is.EqualTo("You obtained Elite Mark Bill."));
+    }
+
     [TestCase(ClientLanguage.German, "Armband für 1.000 Gil verkauft.")]
     [TestCase(ClientLanguage.English, "Armband sold for 1,000 gil.")]
     public void Market_sales_shorten_in_every_language(ClientLanguage language, string expected)

@@ -179,15 +179,15 @@ public sealed partial class TidyChatPlugin
         if (printMessage && commendationChange is >= 1 and <= 7)
         {
             var commendations = commendationChange == 1
-                ? Languages.BetterStrings_CommendationSingular
-                : Languages.BetterStrings_CommendationsPlural;
+                ? UiLanguage.GameText(nameof(Languages.BetterStrings_CommendationSingular))
+                : UiLanguage.GameText(nameof(Languages.BetterStrings_CommendationsPlural));
 
             var dutyName =
-                $"{(Configuration.IncludeDutyNameInComms && TidyStrings.LastDuty.Length > 0 ? " " + Languages.BetterStrings_CommendationsFromCompletingDuty + " " + TidyStrings.LastDuty + "." : ".")}";
+                $"{(Configuration.IncludeDutyNameInComms && TidyStrings.LastDuty.Length > 0 ? " " + UiLanguage.GameText(nameof(Languages.BetterStrings_CommendationsFromCompletingDuty)) + " " + TidyStrings.LastDuty + "." : ".")}";
 
             var summaryText = string.Format(
                 CultureInfo.CurrentCulture,
-                Languages.BetterStrings_ReceivedCommendationsMessages,
+                UiLanguage.GameText(nameof(Languages.BetterStrings_ReceivedCommendationsMessages)),
                 commendationChange.ToString(CultureInfo.CurrentCulture),
                 commendations,
                 dutyName);
