@@ -1214,10 +1214,10 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Lines Tidy Chat shortened or rewrote start with [TidyChat].</value>
   </data>
   <data name="Setting_SilenceHiddenLines" xml:space="preserve">
-    <value>Hidden lines also stop their sound and flying text</value>
+    <value>Hidden lines also stop their sound and on-screen text</value>
   </data>
   <data name="Setting_SilenceHiddenLines_Help" xml:space="preserve">
-    <value>Party join and leave sounds, loot flying text and similar effects don't play for lines Tidy Chat hides.</value>
+    <value>Tidy Chat stops the whole message, so the sound, the loot flying text and any on-screen notice of a hidden line disappear too.</value>
   </data>
   <data name="Setting_EnableSmolMode" xml:space="preserve">
     <value>Tiny chat (all lowercase)</value>
@@ -1338,9 +1338,6 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Section_System_Other" xml:space="preserve">
     <value>Other</value>
-  </data>
-  <data name="Setting_ShowConfigChangeMessages" xml:space="preserve">
-    <value>Settings change confirmations</value>
   </data>
   <data name="Page_Progress" xml:space="preserve">
     <value>Progress</value>
@@ -1590,9 +1587,6 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Setting_ShowGatheringStartEnd" xml:space="preserve">
     <value>Begin and finish gathering</value>
-  </data>
-  <data name="Setting_ShowLocationAffects" xml:space="preserve">
-    <value>Location effects on gathering</value>
   </data>
   <data name="Setting_ShowGatheringYield" xml:space="preserve">
     <value>Location effects on yield</value>
@@ -1899,6 +1893,45 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Setting_ShowHostilePresence" xml:space="preserve">
     <value>Hostile presence</value>
+  </data>
+  <data name="Setting_ShowArenaSealing" xml:space="preserve">
+    <value>Boss arena sealing</value>
+  </data>
+  <data name="Setting_ShowDutyTimeRemaining" xml:space="preserve">
+    <value>Time left in a duty</value>
+  </data>
+  <data name="Setting_ShowChallengeLogComplete" xml:space="preserve">
+    <value>Challenge Log entries completed</value>
+  </data>
+  <data name="Setting_ShowChallengeLogProgress" xml:space="preserve">
+    <value>Challenge Log progress and new entries</value>
+  </data>
+  <data name="Setting_ShowQuestComplete" xml:space="preserve">
+    <value>Quests completed</value>
+  </data>
+  <data name="Setting_ShowQuestProgress" xml:space="preserve">
+    <value>Quests accepted, progressed and abandoned</value>
+  </data>
+  <data name="Setting_ShowLevequestObjectives" xml:space="preserve">
+    <value>Levequest objectives</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries" xml:space="preserve">
+    <value>Custom deliveries accepted</value>
+  </data>
+  <data name="Setting_ShowCustomDeliveries_Help" xml:space="preserve">
+    <value>A custom delivery client accepts the items you hand in.</value>
+  </data>
+  <data name="Setting_ShowFishGuideEntries" xml:space="preserve">
+    <value>New fish guide entries</value>
+  </data>
+  <data name="Setting_ShowBaitApplied" xml:space="preserve">
+    <value>Bait applied to your line</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages" xml:space="preserve">
+    <value>Messages that appear nowhere else</value>
+  </data>
+  <data name="Setting_ShowChatOnlyMessages_Help" xml:space="preserve">
+    <value>Rare notices the game only prints in chat, such as party leader changes, company chest entries and replies to your commands.</value>
   </data>
   <data name="Setting_ShowTreasureCofferSenses" xml:space="preserve">
     <value>Occult Crescent Treasuresight coffer counts</value>
@@ -2301,5 +2334,23 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Settings_SharedNumbersHint" xml:space="preserve">
     <value>A (shared) number also prints lines this option doesn't cover, such as other items or options. A custom filter on it catches those too.</value>
+  </data>
+  <data name="Command_SettingsHelp" xml:space="preserve">
+    <value>Open settings. Subcommands: debug [on|off|toggle]</value>
+  </data>
+  <data name="Command_ShorthandHelp" xml:space="preserve">
+    <value>Open settings. Subcommands: debug [on|off|toggle] (macro-friendly)</value>
+  </data>
+  <data name="Command_Usage" xml:space="preserve">
+    <value>Usage: /tidy | /tidychat - open settings. /tidy debug [on|off|toggle] - set or toggle debug mode.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageAutomatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>Automatic uses Dalamud's language. Korean and Chinese appear in this list when Dalamud itself is set to them. Lines TidyChat writes into chat always use the game's language.</value>
   </data>
 </root>
