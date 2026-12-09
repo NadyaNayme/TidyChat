@@ -16,7 +16,7 @@ public static partial class Rules
             Name = "ShowDutyFinder",
             Channel = ChatType.System,
             Setting = c => c.ShowDutyFinder,
-            LogMessageIds = [4670],
+            LogMessageIds = [4670, 883, 980, 982],
         },
         new()
         {
@@ -119,7 +119,7 @@ public static partial class Rules
             Channel = ChatType.System,
             Setting = c => c.BetterDutyCommenceMessage,
             Kind = RuleKind.Hide,
-            LogMessageIds = [618, 4224, 9602, 9606, 9795, 4217]
+            LogMessageIds = [618, 4224, 9602, 9606, 9795, 4217, 11374]
         },
         new()
         {

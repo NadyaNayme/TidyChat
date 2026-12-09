@@ -34,7 +34,7 @@ public static partial class Rules
             Name = "ShowInviteeJoins",
             Channel = ChatType.System,
             Setting = c => c.ShowInviteeJoins,
-            LogMessageIds = [60],
+            LogMessageIds = [60, 7446, 7455, 7456, 7465],
         },
         new()
         {
@@ -48,14 +48,14 @@ public static partial class Rules
             Name = "ShowPartyDisband",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDisband,
-            LogMessageIds = [73],
+            LogMessageIds = [73, 7448, 7469],
         },
         new()
         {
             Name = "ShowPartyDissolved",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyDissolved,
-            LogMessageIds = [72],
+            LogMessageIds = [72, 7468],
         },
         new()
         {
@@ -108,7 +108,7 @@ public static partial class Rules
             Name = "ShowPartyCountdown",
             Channel = ChatType.System,
             Setting = c => c.ShowPartyCountdown,
-            LogMessageIds = [5255, 5256, 5260, 5261, 5264],
+            LogMessageIds = [5255, 5256, 5260, 5261, 5264, 5262, 5263],
         }
     ];
 

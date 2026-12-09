@@ -85,14 +85,14 @@ public static partial class Rules
             Name = "ShowHostilePresence",
             Channel = ChatType.BattleSystem,
             Setting = c => c.ShowHostilePresence,
-            LogMessageIds = [3240],
+            LogMessageIds = [3240, 1553],
         },
         new()
         {
             Name = "ShowSpideySenses",
             Channel = ChatType.System,
             Setting = c => c.ShowSpideySenses,
-            LogMessageIds = [2600],
+            LogMessageIds = [2600, 2603, 2604, 2605],
         },
         new()
         {

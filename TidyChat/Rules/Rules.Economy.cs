@@ -59,7 +59,7 @@ public static partial class Rules
             Name = "ShowMarketBoardSellingStatus",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.MarketBoardSellingStatus,
-            LogMessageIds = [398],
+            LogMessageIds = [398, 498, 499],
         },
         new()
         {
@@ -73,7 +73,7 @@ public static partial class Rules
             Name = "ShowMarketItemSold",
             Channel = ChatType.RetainerSale,
             Setting = FilterMasterAccessors.MarketItemSold,
-            LogMessageIds = [748],
+            LogMessageIds = [748, 745],
         },
         new()
         {
@@ -101,7 +101,7 @@ public static partial class Rules
             Name = "ShowVendorPurchaseMessages",
             Channel = ChatType.System,
             Setting = c => c.ShowVendorPurchaseMessages,
-            LogMessageIds = [734],
+            LogMessageIds = [734, 735, 6043, 6079],
         },
         new()
         {
@@ -133,7 +133,7 @@ public static partial class Rules
             Name = "ShowCompletedVenture",
             Channel = ChatType.System,
             Setting = c => c.ShowCompletedVenture,
-            LogMessageIds = [4341],
+            LogMessageIds = [4341, 4333, 4459],
         },
         new()
         {

@@ -77,7 +77,7 @@ public static partial class Rules
             Name = "ShowTryOnGlamourPreview",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.TryOnGlamourPreview,
-            LogMessageIds = [3911],
+            LogMessageIds = [3911, 5787],
         },
         new()
         {
@@ -112,7 +112,7 @@ public static partial class Rules
             Name = "ShowGearsetGlamourRestoreFailed",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.GearsetGlamourRestoreFailed,
-            LogMessageIds = [1900],
+            LogMessageIds = [1900, 1910],
         },
         new()
         {
@@ -131,14 +131,14 @@ public static partial class Rules
             Name = "ShowGearsetEquipped",
             Channel = ChatType.System,
             Setting = c => c.ShowGearsetEquipped,
-            LogMessageIds = [700, 755],
+            LogMessageIds = [700, 755, 10569, 7980],
         },
         new()
         {
             Name = "ShowGearItemsRepaired",
             Channel = ChatType.System,
             Setting = c => c.ShowGearItemsRepaired,
-            LogMessageIds = [1385, 1388],
+            LogMessageIds = [1385, 1388, 10109],
         },
         new()
         {
@@ -152,7 +152,7 @@ public static partial class Rules
             Name = "ShowPortraitMessages",
             Channel = ChatType.System,
             Setting = c => c.ShowPortraitMessages,
-            LogMessageIds = [5865],
+            LogMessageIds = [5865, 5876],
         },
         new()
         {

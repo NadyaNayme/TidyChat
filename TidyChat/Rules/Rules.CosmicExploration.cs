@@ -12,7 +12,7 @@ public static partial class Rules
             LogMessageIds =
             [
                 631, 10764, 10766, 10769, 10770, 10771, 10779, 10781, 10804, 10815, 10822, 10827, 10828,
-                10878, 10879, 10946, 11154, 11165, 11197, 11200, 11379, 11383, 10784
+                10878, 10879, 10946, 11154, 11165, 11197, 11200, 11379, 11383, 10784, 10889, 10890
             ]
         },
         new()
@@ -195,7 +195,7 @@ public static partial class Rules
             Name = "ShowCosmicExplorationMessages",
             Channel = ChatType.System,
             Setting = c => c.ShowCosmicExplorationMessages,
-            LogMessageIds = [10830],
+            LogMessageIds = [10830, 10791],
         },
         new()
         {

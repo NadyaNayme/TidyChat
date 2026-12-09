@@ -23,7 +23,7 @@ public static partial class Rules
             Name = "ShowLoseBait",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowLoseBait,
-            LogMessageIds = [1117],
+            LogMessageIds = [1117, 3515, 3582, 3592],
         },
         new()
         {
@@ -118,14 +118,14 @@ public static partial class Rules
             Name = "ShowDiscoveredFishingHole",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowDiscoveredFishingHole,
-            LogMessageIds = [1130, 3513, 3579],
+            LogMessageIds = [1130, 3513, 3579, 1115],
         },
         new()
         {
             Name = "ShowMeasuringIlms",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowMeasuringIlms,
-            LogMessageIds = [3512, 3559],
+            LogMessageIds = [3512, 3559, 3576, 3577],
         },
         new()
         {

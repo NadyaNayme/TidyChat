@@ -73,7 +73,7 @@ public static partial class Rules
             Name = "ShowSubmarineAttainsRank",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.SubmarineAttainsRank,
-            LogMessageIds = [6062],
+            LogMessageIds = [6062, 4164],
         },
         new()
         {

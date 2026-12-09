@@ -9,7 +9,7 @@ public static partial class Rules
             Name = "ShowDutyEndedMessage",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.DutyEndedMessage,
-            LogMessageIds = [1534],
+            LogMessageIds = [1534, 1533, 9799],
         },
         new()
         {
@@ -271,7 +271,7 @@ public static partial class Rules
             Name = "ShowActiveHelpEntry",
             Channel = ChatType.System,
             Setting = c => c.ShowActiveHelpEntry,
-            LogMessageIds = [1286],
+            LogMessageIds = [1286, 1287],
         },
         new()
         {

@@ -65,7 +65,7 @@ public static partial class Rules
             Name = "ShowPvpZoneAnnouncements",
             Channel = ChatType.System,
             Setting = c => c.ShowPvpZoneAnnouncements,
-            LogMessageIds = [11308],
+            LogMessageIds = [11308, 11307, 11309, 11369],
         },
         new()
         {
@@ -154,7 +154,7 @@ public static partial class Rules
             Name = "ShowAbilityUnlock",
             Channel = ChatType.Progress,
             Setting = c => c.ShowAbilityUnlock,
-            LogMessageIds = [552],
+            LogMessageIds = [552, 446, 5211, 5222, 5223, 3992],
         },
         new()
         {
@@ -185,7 +185,7 @@ public static partial class Rules
             Name = "ShowSecondChanceAward",
             Channel = ChatType.System,
             Setting = c => c.ShowSecondChanceAward,
-            LogMessageIds = [7975],
+            LogMessageIds = [7975, 7978],
         }
     ];
 

@@ -44,7 +44,7 @@ public static partial class Rules
             Name = "ShowTransference",
             Channel = ChatType.System,
             Setting = c => c.ShowTransference,
-            LogMessageIds = [7246, 7247, 7248],
+            LogMessageIds = [7246, 7247, 7248, 2615, 2751],
         },
         new()
         {
@@ -107,7 +107,7 @@ public static partial class Rules
             Name = "ShowSenseAccursedHoard",
             Channel = ChatType.System,
             Setting = c => c.ShowSenseAccursedHoard,
-            LogMessageIds = [7272],
+            LogMessageIds = [7272, 7288],
         },
         new()
         {
@@ -121,7 +121,7 @@ public static partial class Rules
             Name = "ShowDiscoverAccursedHoard",
             Channel = ChatType.System,
             Setting = c => c.ShowDiscoverAccursedHoard,
-            LogMessageIds = [7274],
+            LogMessageIds = [7274, 7275, 7276],
         }
     ];
 }

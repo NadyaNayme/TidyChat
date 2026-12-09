@@ -9,7 +9,7 @@ public static partial class Rules
             Name = "ShowTrialMessages",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowTrialMessages,
-            LogMessageIds = [5902, 5904, 5906, 5907, 5908],
+            LogMessageIds = [5902, 5904, 5906, 5907, 5908, 5900, 5901, 5903, 5909, 5916, 5917],
         },
         new()
         {
@@ -32,7 +32,7 @@ public static partial class Rules
             Name = "ShowCraftingSynthesisComplete",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowCraftingSynthesisComplete,
-            LogMessageIds = [1178],
+            LogMessageIds = [1178, 1159],
         },
 
         new()
@@ -40,7 +40,7 @@ public static partial class Rules
             Name = "ShowAllOtherCrafting",
             Channel = ChatType.Crafting,
             Setting = c => c.ShowAllOtherCrafting,
-            LogMessageIds = [1150],
+            LogMessageIds = [1150, 1151],
         },
         new()
         {

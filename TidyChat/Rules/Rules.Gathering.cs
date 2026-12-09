@@ -16,7 +16,7 @@ public static partial class Rules
             Name = "ShowGatheringAttempts",
             Channel = ChatType.GatheringSystem,
             Setting = c => c.ShowGatheringAttempts,
-            LogMessageIds = [1098],
+            LogMessageIds = [1098, 3587],
         },
         new()
         {
@@ -44,7 +44,7 @@ public static partial class Rules
             Name = "ShowGatheringStartEnd",
             Channel = ChatType.Gathering,
             Setting = c => c.ShowGatheringStartEnd,
-            LogMessageIds = [1063, 1064, 1065, 1066],
+            LogMessageIds = [1063, 1064, 1065, 1066, 3571, 3598],
         },
         new()
         {
@@ -58,7 +58,7 @@ public static partial class Rules
             Name = "ShowGatheringSenses",
             Channel = ChatType.GatheringSystem,
             Setting = c => c.ShowGatheringSenses,
-            LogMessageIds = [1086, 3501, 3502, 3518, 3519]
+            LogMessageIds = [1086, 3501, 3502, 3518, 3519, 3561, 9540]
         },
         new()
         {
@@ -151,7 +151,7 @@ public static partial class Rules
             Name = "ShowAetherialReductionSands",
             Channel = ChatType.System,
             Setting = c => c.ShowAetherialReductionSands,
-            LogMessageIds = [3555],
+            LogMessageIds = [3555, 3554],
         },
         new()
         {
