@@ -56,7 +56,7 @@ public static partial class Rules
             Name = "ShowOnlineStatus",
             Channel = ChatType.System,
             Setting = c => c.ShowOnlineStatus,
-            LogMessageIds = [97]
+            LogMessageIds = [97, 98]
         },
         new()
         {

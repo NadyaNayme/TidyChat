@@ -132,6 +132,15 @@ public static partial class Rules
             Channel = ChatType.Progress,
             Setting = c => c.ShowLevelUps,
             LogMessageIds = [590],
+            When = m => !m.ByOther,
+        },
+        new()
+        {
+            Name = "ShowOtherLevelUps",
+            Channel = ChatType.Progress,
+            Setting = c => c.ShowOtherLevelUps,
+            LogMessageIds = [590],
+            When = m => m.ByOther,
         },
         new()
         {
