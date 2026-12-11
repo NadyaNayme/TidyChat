@@ -86,6 +86,11 @@ public class SharedNumberTests
     [TestCase("ShowPartyDissolved", 7468u, ChatType.System)]
     [TestCase("ShowInviteeJoins", 7455u, ChatType.System)]
     [TestCase("ShowSecondChanceAward", 7978u, ChatType.System)]
+    [TestCase("ShowMarketBoardSellingStatus", 740u, ChatType.System)]
+    [TestCase("ShowCompletedVenture", 4419u, ChatType.System)]
+    [TestCase("ShowLevequestObjectives", 1357u, ChatType.System)]
+    [TestCase("ShowAbilityUnlock", 553u, ChatType.Progress)]
+    [TestCase("ShowPomanderEffects", 7231u, ChatType.System)]
     public void Other_numbers_of_the_same_message_follow_its_option(string rule, uint id, ChatType channel) =>
         Assert.That(NumberDecider.Decide(new GameMessage(id, [], XivChatRelationKind.None, XivChatRelationKind.None), channel, new Configuration()).Rule,
             Does.StartWith(rule));

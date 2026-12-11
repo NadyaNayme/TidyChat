@@ -59,7 +59,7 @@ public static partial class Rules
             Name = "ShowMarketBoardSellingStatus",
             Channel = ChatType.System,
             Setting = FilterMasterAccessors.MarketBoardSellingStatus,
-            LogMessageIds = [398, 498, 499],
+            LogMessageIds = [398, 498, 499, 740],
         },
         new()
         {
@@ -133,7 +133,7 @@ public static partial class Rules
             Name = "ShowCompletedVenture",
             Channel = ChatType.System,
             Setting = c => c.ShowCompletedVenture,
-            LogMessageIds = [4341, 4333, 4459],
+            LogMessageIds = [4341, 4333, 4459, 4343, 4419],
         },
         new()
         {

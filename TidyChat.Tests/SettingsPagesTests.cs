@@ -1,8 +1,13 @@
+using ChatTwo.Code;
+using Dalamud.Game.Text;
+using Dalamud.Game.Text.SeStringHandling;
+using Dalamud.Game.Text.SeStringHandling.Payloads;
 using NUnit.Framework;
 using System.Globalization;
 using System.Reflection;
 using TidyChat.Data;
 using TidyChat.Localization.Resources;
+using TidyChat.Pipeline;
 using TidyChat.Settings;
 using TidyChat.Settings.UI;
 namespace TidyChat.Tests;
@@ -129,5 +134,76 @@ public class SettingsPagesTests
         LogMessageCatalog.LoadForTests(new Dictionary<uint, string> { [657] = "You obtain \u0001 point\u0001\u0001." });
         Assert.That(LogMessageCatalog.ExampleLine(657), Is.EqualTo("You obtain ... point...."));
         Assert.That(LogMessageCatalog.ExampleLine(1), Is.Null);
+    }
+
+    // two options own the same number, so unticking one alone leaves the line to the other
+    private static readonly HashSet<string> KnownOverlaps = new(StringComparer.Ordinal)
+    {
+        "ShowCraftingBuffEffectGain #603", "ShowGatheringBuffEffectGain #603",
+        "ShowCraftingAbleToExecute #5533", "ShowStellarAbleToExecute #5533"
+    };
+
+    [Test]
+    public void Every_option_shows_its_numbered_lines_when_ticked_and_hides_them_when_unticked()
+    {
+        var toggles = SettingsPages.AllToggles().Select(t => t.Toggle)
+            .Where(t => !t.Property.StartsWith("Better", StringComparison.Ordinal)).ToList();
+        // a party member, so "only party members' rolls" keeps other players' rolls
+        XivChatRelationKind[] sources = [XivChatRelationKind.LocalPlayer, XivChatRelationKind.PartyMember, XivChatRelationKind.None];
+        var wrong = new List<string>();
+        var skipped = new List<string>();
+        foreach (var toggle in toggles)
+        {
+            foreach (var rule in SettingsPages.RulesFor(toggle.Property).Where(rule => rule.LogMessageIds is not null))
+            {
+                foreach (var id in rule.LogMessageIds!)
+                {
+                    GameMessage? game = sources.Select(source => new GameMessage(id, [], source, XivChatRelationKind.None))
+                        .Where(message => rule.When is null || rule.When(message)).Cast<GameMessage?>().FirstOrDefault();
+                    if (game is null || rule.ObtainMarker is not ObtainMarker.None || KnownOverlaps.Contains($"{toggle.Property} #{id}"))
+                    {
+                        skipped.Add($"{toggle.Property} #{id}");
+                        continue;
+                    }
+                    foreach (var ticked in new[] { true, false })
+                    {
+                        var config = AllTicked(toggles);
+                        SettingsPages.SetTicked(config, toggle, ticked);
+                        var message = new FakeChatMessage
+                        {
+                            LogKind = (XivChatType)(int)rule.Channel,
+                            SourceKind = game.Value.Source,
+                            Message = new SeString(new TextPayload("a line from the game"))
+                        };
+                        new ChatPipeline { Configuration = config }.HandleChat(message, "a line from the game", "a line from the game", game);
+                        if (message.IsHandled == ticked)
+                        {
+                            wrong.Add($"{toggle.Property} #{id} ({rule.Channel}) {(ticked ? "hidden while ticked" : "shown while unticked")}");
+                        }
+                    }
+                }
+            }
+        }
+        TestContext.Out.WriteLine("Not covered (item rules or no matching sender): " + string.Join(", ", skipped));
+        Assert.That(wrong.Distinct().ToList(), Is.Empty, string.Join("\n", wrong.Distinct()));
+    }
+
+    private static Configuration AllTicked(List<SettingToggle> toggles)
+    {
+        var config = new Configuration();
+        foreach (var toggle in toggles)
+        {
+            SettingsPages.SetTicked(config, toggle, true);
+        }
+        foreach (var property in SettingsPages.All.SelectMany(page => page.Switches))
+        {
+            typeof(Configuration).GetProperty(property)!.SetValue(config, true);
+        }
+        foreach (var rewrite in typeof(Configuration).GetProperties().Where(p => p.PropertyType == typeof(bool) && p.Name.StartsWith("Better", StringComparison.Ordinal)))
+        {
+            rewrite.SetValue(config, false);
+        }
+        config.EnableDebugMode = false;
+        return config;
     }
 }

@@ -12,7 +12,7 @@ public static partial class Rules
         new() { Name = "ShowFirstClearAward", Channel = ChatType.System, Setting = c => c.ShowFirstClearAward, LogMessageIds = [4226] },
         new() { Name = "ShowFishingFlavorText", Channel = ChatType.Gathering, Setting = c => c.ShowFishingFlavorText, LogMessageIds = [3530, 3531, 5564, 5575, 5582, 5586] },
         new() { Name = "ShowObtainedQuestItems", Channel = ChatType.System, Setting = c => c.ShowObtainedQuestItems, LogMessageIds = [1422] },
-        new() { Name = "ShowObtainedItems", Channel = ChatType.System, Setting = c => c.ShowObtainedItems, LogMessageIds = [1422, 1495] },
+        new() { Name = "ShowObtainedItems", Channel = ChatType.System, Setting = c => c.ShowObtainedItems, LogMessageIds = [1495] },
         new() { Name = "ShowJobChange", Channel = ChatType.System, Setting = c => c.ShowJobChange, LogMessageIds = [10958] }
     ];
 
@@ -24,7 +24,7 @@ public static partial class Rules
         new() { Name = "ShowChallengeLogProgress", Channel = ChatType.System, Setting = c => c.ShowChallengeLogProgress, LogMessageIds = [3781, 3782, 3783] },
         new() { Name = "ShowQuestComplete", Channel = ChatType.System, Setting = c => c.ShowQuestComplete, LogMessageIds = [1602] },
         new() { Name = "ShowQuestProgress", Channel = ChatType.System, Setting = c => c.ShowQuestProgress, LogMessageIds = [1601, 1603, 1604, 1359, 1362, 1373] },
-        new() { Name = "ShowLevequestObjectives", Channel = ChatType.System, Setting = c => c.ShowLevequestObjectives, LogMessageIds = [1358, 1421, 1521, 3963] },
+        new() { Name = "ShowLevequestObjectives", Channel = ChatType.System, Setting = c => c.ShowLevequestObjectives, LogMessageIds = [1358, 1421, 1521, 3963, 1357] },
         new() { Name = "ShowCustomDeliveries", Channel = ChatType.System, Setting = c => c.ShowCustomDeliveries, LogMessageIds = [1788, 1793, 1796, 5392, 5502, 5509, 5511, 5524, 5540, 5547, 5554, 5587, 5590] },
         new() { Name = "ShowFishGuideEntries", Channel = ChatType.Gathering, Setting = c => c.ShowFishGuideEntries, LogMessageIds = [1114] },
         new() { Name = "ShowBaitApplied", Channel = ChatType.System, Setting = c => c.ShowBaitApplied, LogMessageIds = [3522] },

@@ -191,9 +191,9 @@ internal sealed partial class ChatPipeline
         };
     }
 
-    // 1425 repeats with every levequest step, 4742 and 4749 with every Triple Triad match
+    // 1425 repeats with every levequest step, 4742 and 4749 with every Triple Triad match, 640 with every pet or chocobo leaving
     private bool ShowsNowhereElse(GameMessage? game, ChatType chatType) =>
-        Configuration.ShowChatOnlyMessages && game is { Id: not (1425 or 4742 or 4749) } message &&
+        Configuration.ShowChatOnlyMessages && game is { Id: not (640 or 1425 or 4742 or 4749) } message &&
         chatType is ChatType.System or ChatType.Progress or ChatType.GlamourNotifications &&
         LogMessageCatalog.PrintsOnlyToChat(message.Id);
 

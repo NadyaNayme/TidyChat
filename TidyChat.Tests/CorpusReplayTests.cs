@@ -114,6 +114,7 @@ public class CorpusReplayTests
     [TestCase(64u, true, false)]
     [TestCase(64u, false, true)]
     [TestCase(1355u, true, true)]
+    [TestCase(640u, true, true)]
     public void Messages_without_an_option_show_only_when_they_appear_nowhere_else(uint id, bool option, bool hidden)
     {
         var pipeline = new ChatPipeline

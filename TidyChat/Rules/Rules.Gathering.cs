@@ -87,39 +87,11 @@ public static partial class Rules
             Channel = ChatType.Gathering,
             Setting = c => c.ShowGatheringCollectableObtains,
             LogMessageIds = [1051, 1052, 1055, 1056]
-        },
-        new()
-        {
-            Name = "ShowAllOtherGathering",
-            Channel = ChatType.Gathering,
-            Setting = c => c.ShowAllOtherGathering,
-            LogMessageIds = [3549],
-        },
-        new()
-        {
-            Name = "ShowAllOtherGathering",
-            Channel = ChatType.Gathering,
-            Setting = c => c.ShowAllOtherGathering,
-            LogMessageIds = [3569],
-        },
-        new()
-        {
-            Name = "ShowAllOtherGathering",
-            Channel = ChatType.Gathering,
-            Setting = c => c.ShowAllOtherGathering,
-            LogMessageIds = [3549, 3569],
         }
     ];
 
     private static readonly LocalizedFilterRule[] GatheringMiscRules =
     [
-        new()
-        {
-            Name = "ShowAllOtherGathering",
-            Channel = ChatType.Gathering,
-            Setting = c => c.ShowAllOtherGathering,
-            LogMessageIds = [1111, 3549, 3569]
-        },
         new()
         {
             Name = "ShowGatheringBuffEffectGain",
@@ -165,28 +137,7 @@ public static partial class Rules
             Name = "ShowAetherialReductionMinigame",
             Channel = ChatType.GatheringSystem,
             Setting = c => c.ShowAetherialReductionMinigame,
-            LogMessageIds = [5514, 5516, 5573, 5574, 5550, 3549, 3569]
-        },
-        new()
-        {
-            Name = "ShowAetherialReductionMinigame",
-            Channel = ChatType.GatheringSystem,
-            Setting = c => c.ShowAetherialReductionMinigame,
-            LogMessageIds = [5550],
-        },
-        new()
-        {
-            Name = "ShowAetherialReductionMinigame",
-            Channel = ChatType.Gathering,
-            Setting = c => c.ShowAetherialReductionMinigame,
-            LogMessageIds = [3549],
-        },
-        new()
-        {
-            Name = "ShowAetherialReductionMinigame",
-            Channel = ChatType.Gathering,
-            Setting = c => c.ShowAetherialReductionMinigame,
-            LogMessageIds = [3569],
+            LogMessageIds = [5514, 5516, 5573, 5574, 5550]
         },
         new()
         {

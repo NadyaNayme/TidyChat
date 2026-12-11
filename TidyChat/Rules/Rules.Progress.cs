@@ -154,7 +154,7 @@ public static partial class Rules
             Name = "ShowAbilityUnlock",
             Channel = ChatType.Progress,
             Setting = c => c.ShowAbilityUnlock,
-            LogMessageIds = [552, 446, 5211, 5222, 5223, 3992],
+            LogMessageIds = [552, 446, 5211, 5222, 5223, 3992, 553],
         },
         new()
         {

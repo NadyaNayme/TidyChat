@@ -65,7 +65,7 @@ public static partial class Rules
             Name = "ShowPomanderEffects",
             Channel = ChatType.System,
             Setting = c => c.ShowPomanderEffects,
-            LogMessageIds = [7254],
+            LogMessageIds = [7254, 7230, 7231, 7232, 7233, 7234, 7235, 7236],
         },
         new()
         {
