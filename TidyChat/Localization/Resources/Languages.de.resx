@@ -891,9 +891,6 @@
             PublicKeyToken=b77a5c561934e089
         </value>
   </resheader>
-  <data name="Group_Start" xml:space="preserve">
-    <value>Start</value>
-  </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>Chatkanäle</value>
   </data>
@@ -910,22 +907,22 @@
     <value>„{0}“ ist aus, daher wartet diese Option, bis es an ist.</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>Gilt, sobald die Option darüber angehakt ist.</value>
+    <value>Gilt, sobald die Option darüber eingeschaltet ist.</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>Beispielzeilen:</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>Angehakte Zeilen erscheinen im Chat, nicht angehakte werden ausgeblendet.</value>
+    <value>Eingeschaltete Zeilen erscheinen im Chat, ausgeschaltete werden ausgeblendet.</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>Öffnen:</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>{0} von {1} sichtbar</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>Nicht gefiltert</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>Keine passenden Einstellungen.</value>
-  </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>Übersicht</value>
   </data>
   <data name="Page_Look" xml:space="preserve">
     <value>Darstellung und Umschreibungen</value>
@@ -1068,6 +1065,9 @@
   <data name="Section_Exploration_Hunts" xml:space="preserve">
     <value>Hohe Jagd</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>Aufträge</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>Erkundung</value>
   </data>
@@ -1133,6 +1133,12 @@
   </data>
   <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
     <value>Benutzerdefinierte Emotes filtern</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>Dalamud-Design verwenden</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>Zeigt Tidy Chat in den Farben deines eigenen Dalamud-Designs statt in Anthrazit und Rot.</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>Umgeschriebene Zeilen mit [TidyChat] markieren</value>
@@ -1614,6 +1620,12 @@
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>Abgeschlossene Unternehmungen</value>
   </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>Ausrüstung und Funde des Gehilfen</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>Ob die Ausrüstung deines Gehilfen für bessere Funde gereicht hat.</value>
+  </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>Vergebene und bezahlte Unternehmungen</value>
   </data>
@@ -1974,7 +1986,7 @@ Funktioniert in allen unterstützten Spielsprachen (EN/DE/FR/JP).</value>
     <value>Kanäle</value>
   </data>
   <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
-    <value>Eigene Filter laufen nur in angehakten Kanälen. Ist keiner angehakt, greift die Zeile nie.
+    <value>Eigene Filter laufen nur in ausgewählten Kanälen. Ist keiner ausgewählt, greift die Zeile nie.
 
 System = System + Gehilfenverkauf. Sammeln = Sammeln + Sammel-System. Fortschritt = Fortschritt + Kampfsystem. Ein-/Ausloggen = Ein- und Ausloggen der Freien Gesellschaft.</value>
   </data>
@@ -2152,9 +2164,6 @@ LogMessage-ID - #588 oder #748,4578. Blockiert oder erlaubt diese Spielmeldung a
   </data>
   <data name="Setting_DebugIncludeChannel_Help" xml:space="preserve">
     <value>Ergänzt jedes Debug-Etikett um den Chatkanal.</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>Wähle, welche Chatkanäle Tidy Chat filtert. Auf der Seite jedes Kanals legst du fest, welche Zeilen weiterhin erscheinen.</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>Anzeigeoptionen und Umschreibungen, die häufige Zeilen kürzer machen.</value>

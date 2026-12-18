@@ -1,6 +1,7 @@
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
+using Genesis;
 namespace TidyChat.Settings.Tabs;
 
 internal static class WhitelistTab
@@ -26,35 +27,30 @@ internal static class WhitelistTab
 
     public static void DrawContent(Configuration configuration)
     {
-        Panel.Begin("whitelistOptions");
         var sentByWhitelistPlayer = configuration.SentByWhitelistPlayer;
-        if (ImGui.Checkbox(Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayer, ref sentByWhitelistPlayer))
+        if (Widgets.SwitchRow(Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayer, ref sentByWhitelistPlayer,
+                Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayerHelpMarker))
         {
             configuration.SentByWhitelistPlayer = sentByWhitelistPlayer;
             configuration.OnSettingChanged();
         }
-        ImGuiComponents.HelpMarker(Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayerHelpMarker);
 
         var targetingWhitelistPlayer = configuration.TargetingWhitelistPlayer;
-        if (ImGui.Checkbox(Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayer,
-                ref targetingWhitelistPlayer))
+        if (Widgets.SwitchRow(Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayer, ref targetingWhitelistPlayer,
+                Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker))
         {
             configuration.TargetingWhitelistPlayer = targetingWhitelistPlayer;
             configuration.OnSettingChanged();
         }
-        ImGuiComponents.HelpMarker(Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker);
-        Panel.End();
+        UiHelp.DrawDivider();
 
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Plus, SettingsPages.Text("Settings_AddFilter")))
         {
             configuration.Whitelist.Insert(0, new PlayerName());
             configuration.OnSettingChanged();
         }
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.WhitelistTab_FiltersHelpMarker);
-        ImGui.PushTextWrapPos();
+        Widgets.HelpMarker(Languages.WhitelistTab_FiltersHelpMarker);
         ImGui.TextDisabled(Languages.WhitelistTab_FilteringNote);
-        ImGui.PopTextWrapPos();
         ImGuiHelpers.ScaledDummy(0f, 4f);
 
         if (configuration.Whitelist.Count == 0)
@@ -65,17 +61,16 @@ internal static class WhitelistTab
         var list = configuration.Whitelist.ToList();
         for (var i = 0; i < list.Count; i++)
         {
+            UiHelp.DrawDivider();
             DrawFilter(configuration, list[i], i);
         }
 
-        ImGui.PushTextWrapPos();
+        UiHelp.DrawDivider();
         ImGui.TextDisabled(Languages.WhitelistTab_ExactNameMatchWhitelistExplanation);
-        ImGui.PopTextWrapPos();
     }
 
     private static void DrawFilter(Configuration configuration, PlayerName filter, int index)
     {
-        Panel.Begin($"filter{index}");
         var style = ImGui.GetStyle();
 
         var choiceWidth = Math.Max(ImGui.CalcTextSize(Languages.WhitelistTab_Allow).X,
@@ -99,7 +94,7 @@ internal static class WhitelistTab
         }
 
         ImGui.SameLine();
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - ImGui.GetFrameHeight() - style.ItemSpacing.X);
+        ImGui.SetNextItemWidth(Widgets.Available - ImGui.GetFrameHeight() - style.ItemSpacing.X);
         var text = PendingText.GetValueOrDefault(filter, filter.FirstName);
         if (ImGui.InputTextWithHint($"##filter{index}", SettingsPages.Text("Settings_FilterHint"), ref text, 120))
         {
@@ -151,10 +146,8 @@ internal static class WhitelistTab
         }
 
         ImGui.TextDisabled(Languages.WhitelistTab_ChannelsHeader);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.WhitelistTab_ChannelsHelpMarker);
+        Widgets.HelpMarker(Languages.WhitelistTab_ChannelsHelpMarker);
         UiHelp.DrawChannelChips(configuration, ref filter.WhitelistedChannels, $"filter{index}");
-        Panel.End();
     }
 
     private static void DrawLogMessageIdPreview(PlayerName filter)

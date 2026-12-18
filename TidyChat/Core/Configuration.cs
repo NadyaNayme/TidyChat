@@ -26,6 +26,7 @@ public class Configuration : IPluginConfiguration
     public bool NormalizeBlocks { get; set; } = false;
     public bool AlwaysNormalizeBlocks { get; set; } = false;
     public string Language { get; set; } = "";
+    public bool UseDalamudTheme { get; set; } = false;
     public bool IncludeChatTag { get; set; } = true;
     public bool SilenceHiddenLines { get; set; } = false;
     public string PlayerName { get; set; } = "";
@@ -115,6 +116,7 @@ public class Configuration : IPluginConfiguration
 
     public bool ShowCommendations { get; set; } = true;
     public bool ShowCompletedVenture { get; set; } = true;
+    public bool ShowRetainerGearMessages { get; set; } = true;
     public bool ShowRetainerVentureMessages { get; set; } = false;
 
     public bool ShowInstanceMessage { get; set; } = true;

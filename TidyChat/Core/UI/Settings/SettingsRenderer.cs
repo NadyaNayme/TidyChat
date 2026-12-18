@@ -1,5 +1,5 @@
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
+using Genesis;
 using System.Numerics;
 using System.Reflection;
 namespace TidyChat.Settings.UI;
@@ -7,7 +7,7 @@ namespace TidyChat.Settings.UI;
 internal sealed record SettingToggle(string Property, SettingToggle[]? Children = null, string? Mirror = null,
     Action<Configuration, bool>? OnChanged = null);
 
-internal sealed record SettingSection(string Key, SettingToggle[] Toggles, Action<Configuration>? Custom = null);
+internal sealed record SettingSection(string Key, SettingToggle[] Toggles, Action<Configuration>? Custom = null, Func<int>? CustomRows = null);
 
 internal sealed record SettingExample(uint Id, string Text);
 
@@ -15,11 +15,12 @@ internal sealed record SettingsPage(string Group, string Key, string[] Switches,
 
 internal static partial class SettingsPages
 {
-    public static readonly string[] Groups = ["Start", "Channels", "Content", "Tools"];
+    public static readonly string[] Groups = ["Channels", "Content", "Tools"];
 
     private const int MaxExamples = 6;
     private const double HighlightSeconds = 2.0;
-    private static readonly Vector4 Heading = new(0.85f, 0.72f, 0.35f, 1f);
+    private const float SwitchSpace = 46f;
+    private const float MinColumnWidth = 250f;
     private static readonly Vector4 Warning = new(1f, 0.78f, 0.25f, 1f);
 
     private static readonly Dictionary<string, PropertyInfo> BoolProperties =
@@ -146,83 +147,120 @@ internal static partial class SettingsPages
         return examples;
     }
 
-    public static void DrawPage(SettingsPage page, Configuration configuration)
-    {
-        DrawPageHeader(page);
+    public static bool IsFiltered(Configuration configuration, SettingsPage page) =>
+        page.Switches.Length == 0 || page.Switches.Any(property => IsTicked(configuration, property));
 
-        if (page.Switches.Length > 0)
+    public static (int Shown, int Total) CountLines(Configuration configuration, SettingsPage page)
+    {
+        var shown = 0;
+        var total = 0;
+        foreach (var toggle in page.Sections.SelectMany(section => section.Toggles))
         {
-            Panel.Begin("switches");
-            foreach (var property in page.Switches)
+            Count(toggle, true);
+        }
+        return (shown, total);
+
+        void Count(SettingToggle toggle, bool parentTicked)
+        {
+            var ticked = parentTicked && IsTicked(configuration, toggle.Property);
+            if (DecidesLines(toggle))
             {
-                DrawSwitch(configuration, property);
-                if (!IsTicked(configuration, property))
+                total++;
+                var (switches, allGated) = Gating(toggle);
+                if (ticked || (allGated && switches.All(property => !IsTicked(configuration, property))))
                 {
-                    using (ImRaii.PushColor(ImGuiCol.Text, Warning))
-                    {
-                        ImGui.TextWrapped(Text("Settings_SwitchOffNote"));
-                    }
+                    shown++;
                 }
             }
-            Panel.End();
-        }
 
-        foreach (var section in page.Sections)
-        {
-            var panels = section.Toggles.Length > 0 ||
-                         (page.Group is not "Tools" && !string.Equals(page.Key, "Overview", StringComparison.Ordinal));
-            if (panels)
+            foreach (var child in toggle.Children ?? [])
             {
-                Panel.Begin(section.Key);
-            }
-            if (OptionalText($"Section_{page.Key}_{section.Key}") is { } title)
-            {
-                ImGui.TextColored(Heading, title);
-                ImGuiHelpers.ScaledDummy(0f, 2f);
-            }
-
-            foreach (var toggle in section.Toggles)
-            {
-                DrawToggle(configuration, toggle, true);
-            }
-
-            section.Custom?.Invoke(configuration);
-            if (panels)
-            {
-                Panel.End();
+                Count(child, ticked);
             }
         }
     }
 
-    private static void DrawPageHeader(SettingsPage page)
+    private static bool DecidesLines(SettingToggle toggle) =>
+        (toggle.Property.StartsWith("Show", StringComparison.Ordinal) || IsInverted(toggle.Property)) &&
+        !string.Equals(toggle.Property, nameof(Configuration.ShowOnlyPartyMemberRolls), StringComparison.Ordinal) &&
+        (toggle.Children is null || RulesFor(toggle.Property).Length > 0);
+
+    public static void DrawPage(SettingsPage page, Configuration configuration)
     {
-        ImGui.SetWindowFontScale(1.2f);
-        ImGui.TextColored(RelicTheme.GoldBright, Text("Page_" + page.Key));
-        ImGui.SetWindowFontScale(1f);
-        if (OptionalText("PageInfo_" + page.Key) is { } info)
+        if (page.Switches.Length > 0)
         {
-            using (ImRaii.PushColor(ImGuiCol.Text, RelicTheme.Slate))
-            {
-                ImGui.TextWrapped(info);
-            }
+            Widgets.Columns(MinColumnWidth, [.. page.Switches.Select(property => (Action)(() => DrawChannelSwitch(configuration, property)))]);
+            UiHelp.DrawDivider();
         }
-        if (page.Group is "Channels" or "Content")
+
+        if (page.Sections is [{ Toggles.Length: 0, Custom: { } tool }])
         {
-            ImGui.TextDisabled(Text("Settings_TickMeansShows"));
+            tool(configuration);
+            return;
         }
-        ImGuiHelpers.ScaledDummy(0f, 6f);
+
+        (int Rows, Action Draw)[] blocks = page.Sections is [var single]
+            ? [.. single.Toggles.Select(toggle => (Rows(toggle), (Action)(() => DrawToggle(configuration, toggle, true))))]
+            : [.. page.Sections.Select(section => (Rows(section), (Action)(() => DrawSection(page, section, configuration))))];
+        var split = SplitAt([.. blocks.Select(block => block.Rows)]);
+        Widgets.Columns(MinColumnWidth, () => DrawBlocks(blocks[..split]), () => DrawBlocks(blocks[split..]));
     }
 
-    public static void DrawSwitch(Configuration configuration, string property)
+    public static int SplitAt(int[] rows) =>
+        Enumerable.Range(1, rows.Length).MinBy(split => Math.Max(rows[..split].Sum(), rows[split..].Sum()));
+
+    private static int Rows(SettingToggle toggle) => Flatten(toggle).Count() * 2;
+
+    private static int Rows(SettingSection section) =>
+        section.Toggles.Sum(Rows) + (section.CustomRows?.Invoke() ?? (section.Custom is null ? 0 : 1)) + 1;
+
+    private static void DrawBlocks((int Rows, Action Draw)[] blocks)
+    {
+        foreach (var (_, draw) in blocks)
+        {
+            draw();
+        }
+    }
+
+    private static string? SectionTitle(SettingsPage page, SettingSection section) =>
+        OptionalText($"Section_{page.Key}_{section.Key}");
+
+    private static void DrawSection(SettingsPage page, SettingSection section, Configuration configuration)
+    {
+        if (SectionTitle(page, section) is { } title)
+        {
+            ImGui.TextColored(Theme.Colors.Accent.Heading, title);
+        }
+        foreach (var toggle in section.Toggles)
+        {
+            DrawToggle(configuration, toggle, true);
+        }
+        section.Custom?.Invoke(configuration);
+        ImGuiHelpers.ScaledDummy(0f, 4f);
+    }
+
+    private static void DrawChannelSwitch(Configuration configuration, string property)
+    {
+        DrawSwitch(configuration, property);
+        if (!IsTicked(configuration, property))
+        {
+            ImGui.TextColored(Warning, Text("Settings_SwitchOffNote"));
+        }
+    }
+
+    private static void DrawSwitch(Configuration configuration, string property)
     {
         var ticked = IsTicked(configuration, property);
-        if (ImGui.Checkbox($"{Label(property)}##{property}", ref ticked))
+        using (ImRaii.PushId(property))
+        using (ImRaii.Group())
         {
-            SetTicked(configuration, new SettingToggle(property), ticked);
-            configuration.OnSettingChanged();
+            if (Widgets.SwitchRow(Label(property), ref ticked, OptionalText($"Setting_{property}_Help")))
+            {
+                SetTicked(configuration, new SettingToggle(property), ticked);
+                configuration.OnSettingChanged();
+            }
         }
         DrawHighlight(property);
-        DrawHelp(property);
     }
 
     private static void DrawToggle(Configuration configuration, SettingToggle toggle, bool parentTicked)
@@ -233,16 +271,16 @@ internal static partial class SettingsPages
         var dim = !parentTicked || (allGated && offSwitches.Length == switches.Length);
 
         using (ImRaii.PushStyle(ImGuiStyleVar.Alpha, ImGui.GetStyle().Alpha * 0.5f, dim))
+        using (ImRaii.PushId(toggle.Property))
+        using (ImRaii.Group())
         {
-            ImGui.BeginGroup();
-            if (ImGui.Checkbox($"{Label(toggle.Property)}##{toggle.Property}", ref ticked))
+            var line = InlineLine(toggle.Property) is { } text ? Fit(text, Widgets.Available - SwitchSpace * ImGuiHelpers.GlobalScale) : null;
+            if (Widgets.SwitchRow(Label(toggle.Property), ref ticked, warning: line))
             {
                 SetTicked(configuration, toggle, ticked);
                 configuration.OnSettingChanged();
                 toggle.OnChanged?.Invoke(configuration, ticked);
             }
-            DrawInlineLine(toggle.Property);
-            ImGui.EndGroup();
         }
 
         if (ImGui.IsItemHovered())
@@ -281,20 +319,6 @@ internal static partial class SettingsPages
         OptionalText($"Setting_{property}_Help") ??
         Examples(property).Lines.FirstOrDefault(line => !IsSharedNumber(property, line.Id))?.Text;
 
-    private static void DrawInlineLine(string property)
-    {
-        if (InlineLine(property) is not { } line)
-        {
-            return;
-        }
-
-        var style = ImGui.GetStyle();
-        var offset = ImGui.GetFrameHeight() + style.ItemInnerSpacing.X;
-        ImGui.SetCursorPosY(ImGui.GetCursorPosY() - style.ItemSpacing.Y * 0.5f);
-        ImGui.SetCursorPosX(ImGui.GetCursorPosX() + offset);
-        ImGui.TextDisabled(Fit(line, ImGui.GetContentRegionAvail().X - offset));
-    }
-
     private static string Fit(string text, float width)
     {
         text = text.ReplaceLineEndings(" ");
@@ -317,15 +341,6 @@ internal static partial class SettingsPages
             }
         }
         return text[..low].TrimEnd() + "...";
-    }
-
-    private static void DrawHelp(string property)
-    {
-        if (OptionalText($"Setting_{property}_Help") is { } help)
-        {
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(help);
-        }
     }
 
     private static void DrawTooltip(string property, string[] offSwitches, bool parentOff)
@@ -357,7 +372,7 @@ internal static partial class SettingsPages
             {
                 ImGui.Spacing();
             }
-            ImGui.TextColored(Heading, Text("Settings_ExamplesHeader"));
+            ImGui.TextColored(Theme.Colors.Accent.Heading, Text("Settings_ExamplesHeader"));
             foreach (var example in examples)
             {
                 ImGui.TextDisabled($"#{example.Id}");
@@ -403,7 +418,7 @@ internal static partial class SettingsPages
             return;
         }
 
-        var color = RelicTheme.GoldBright with { W = (float)(1 - elapsed / HighlightSeconds) };
+        var color = Theme.Colors.Accent.Bright with { W = (float)(1 - elapsed / HighlightSeconds) };
         var pad = new Vector2(3f, 1f);
         ImGui.GetWindowDrawList().AddRect(ImGui.GetItemRectMin() - pad, ImGui.GetItemRectMax() + pad,
             ImGui.ColorConvertFloat4ToU32(color), 3f, ImDrawFlags.None, 2f);

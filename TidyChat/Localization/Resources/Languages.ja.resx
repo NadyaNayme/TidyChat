@@ -845,9 +845,6 @@
             PublicKeyToken=b77a5c561934e089
         </value>
   </resheader>
-  <data name="Group_Start" xml:space="preserve">
-    <value>スタート</value>
-  </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>チャットチャンネル</value>
   </data>
@@ -864,22 +861,22 @@
     <value>「{0}」がオフのため、オンになるまでこの設定は待機します。</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>上の設定にチェックを入れると適用されます。</value>
+    <value>上の設定をオンにすると適用されます。</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>表示例：</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>チェックした項目はチャットに表示され、チェックを外した項目は非表示になります。</value>
+    <value>オンの項目はチャットに表示され、オフの項目は非表示になります。</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>開く：</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>{1}件中{0}件を表示</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>フィルターなし</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>一致する設定はありません。</value>
-  </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>概要</value>
   </data>
   <data name="Page_Look" xml:space="preserve">
     <value>表示と書き換え</value>
@@ -1022,6 +1019,9 @@
   <data name="Section_Exploration_Hunts" xml:space="preserve">
     <value>モブハント</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>クエスト</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>探索</value>
   </data>
@@ -1087,6 +1087,12 @@
   </data>
   <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
     <value>カスタムエモートをフィルター</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>Dalamudのテーマを使う</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>Tidy Chatをチャコールグレーと赤ではなく、お使いのDalamudテーマの色で表示します。</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>書き換えた行に[TidyChat]タグを付ける</value>
@@ -1568,6 +1574,12 @@
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>リテイナーベンチャーの完了</value>
   </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>リテイナーの装備とボーナス</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>リテイナーの装備性能でほりだしもののボーナスを得られたかどうか。</value>
+  </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>リテイナーベンチャーの依頼と支払い</value>
   </data>
@@ -1928,7 +1940,7 @@ FFXIV全体の歓迎文は、すべて表示・フィッシング警告のみ非
     <value>チャンネル</value>
   </data>
   <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
-    <value>カスタムフィルターはチェックしたチャンネルでのみ動作します。何もチェックしないと、その行は一致しません。
+    <value>カスタムフィルターは選択したチャンネルでのみ動作します。何も選択しないと、その行は一致しません。
 
 システム = システム＋リテイナー販売。採集 = 採集＋採集システム。進行 = 進行＋バトルシステム。ログイン/ログアウト = フリーカンパニーのログイン/ログアウト。</value>
   </data>
@@ -2106,9 +2118,6 @@ LogMessage ID - #588や#748,4578。そのゲームメッセージをIDでブロ�
   </data>
   <data name="Setting_DebugIncludeChannel_Help" xml:space="preserve">
     <value>各デバッグ表示にチャットチャンネルを加えます。</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>Tidy Chatでフィルターするチャットチャンネルを選びます。各チャンネルのページで、表示し続ける行を決められます。</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>表示の設定と、よく出る行を短くする書き換えです。</value>

@@ -845,9 +845,6 @@
             PublicKeyToken=b77a5c561934e089
         </value>
   </resheader>
-  <data name="Group_Start" xml:space="preserve">
-    <value>Accueil</value>
-  </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>Canaux de discussion</value>
   </data>
@@ -864,22 +861,22 @@
     <value>« {0} » est désactivé : cette option attend qu'il soit activé.</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>S'applique une fois l'option ci-dessus cochée.</value>
+    <value>S'applique une fois l'option ci-dessus activée.</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>Exemples de lignes :</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>Les lignes cochées s'affichent dans le chat ; les autres sont masquées.</value>
+    <value>Les lignes activées s'affichent dans le chat ; les autres sont masquées.</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>Ouvrir :</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>{0} sur {1} affichées</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>Non filtré</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>Aucun paramètre ne correspond.</value>
-  </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>Vue d'ensemble</value>
   </data>
   <data name="Page_Look" xml:space="preserve">
     <value>Apparence et reformulations</value>
@@ -1022,6 +1019,9 @@
   <data name="Section_Exploration_Hunts" xml:space="preserve">
     <value>Contrats de chasse</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>Quêtes</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>Exploration</value>
   </data>
@@ -1087,6 +1087,12 @@
   </data>
   <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
     <value>Filtrer les emotes personnalisées</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>Utiliser le thème de Dalamud</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>Affiche Tidy Chat avec les couleurs de votre thème Dalamud au lieu du gris anthracite et du rouge.</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>Ajouter la balise [TidyChat] aux lignes reformulées</value>
@@ -1568,6 +1574,12 @@
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>Tâches terminées</value>
   </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>Équipement et trouvailles du servant</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>Indique si l'équipement de votre servant a suffi pour de meilleures trouvailles.</value>
+  </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>Tâches confiées et payées</value>
   </data>
@@ -1928,7 +1940,7 @@ Fonctionne dans toutes les langues du jeu prises en charge (EN/DE/FR/JP).</value
     <value>Canaux</value>
   </data>
   <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
-    <value>Les filtres personnalisés ne s'appliquent qu'aux canaux cochés. Si aucun n'est coché, la ligne ne correspond jamais.
+    <value>Les filtres personnalisés ne s'appliquent qu'aux canaux sélectionnés. Si aucun n'est sélectionné, la ligne ne correspond jamais.
 
 Système = Système + Ventes des servants. Récolte = Récolte + Système de récolte. Progression = Progression + Système de combat. Connexion/Déconnexion = connexions de la compagnie libre.</value>
   </data>
@@ -2106,9 +2118,6 @@ ID LogMessage - #588 ou #748,4578. Bloque ou autorise ce message du jeu par son 
   </data>
   <data name="Setting_DebugIncludeChannel_Help" xml:space="preserve">
     <value>Ajoute le canal de discussion à chaque étiquette de débogage.</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>Choisissez les canaux de discussion que Tidy Chat filtre. La page de chaque canal détermine quelles lignes restent affichées.</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>Options d'affichage et reformulations qui raccourcissent les lignes courantes.</value>

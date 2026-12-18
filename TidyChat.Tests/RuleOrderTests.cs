@@ -28,9 +28,9 @@ public class RuleOrderTests
 internal static class RuleOrderSnapshot
 {
     // update both after changing the rule order on purpose
-    public const int ExpectedRuleCount = 383;
+    public const int ExpectedRuleCount = 384;
 
-    public const string ExpectedOrderHash = "25E25AB179D860A9142D27580F3009ADB54D9B4322E7E54CEB1E90FA623C5089";
+    public const string ExpectedOrderHash = "64B05A622779CF18F0230E01F012E9F94B6012FFAF17388F5A41B52260C93F05";
 
     public static string ComputeOrderHash(IReadOnlyList<LocalizedFilterRule> rules)
     {

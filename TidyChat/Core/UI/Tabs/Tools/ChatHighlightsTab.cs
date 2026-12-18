@@ -1,32 +1,29 @@
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
+using Genesis;
 namespace TidyChat.Settings.Tabs;
 
 internal static class ChatHighlightsTab
 {
     public static void DrawContent(Configuration configuration)
     {
-        Panel.Begin("highlightOptions");
         var enableChatHighlights = configuration.EnableChatHighlights;
-        if (ImGui.Checkbox(Languages.ChatHighlightsTab_EnableChatHighlights, ref enableChatHighlights))
+        if (Widgets.SwitchRow(Languages.ChatHighlightsTab_EnableChatHighlights, ref enableChatHighlights,
+                Languages.ChatHighlightsTab_EnableChatHighlightsHelpMarker))
         {
             configuration.EnableChatHighlights = enableChatHighlights;
             configuration.OnSettingChanged();
         }
-        ImGuiComponents.HelpMarker(Languages.ChatHighlightsTab_EnableChatHighlightsHelpMarker);
-        ImGui.PushTextWrapPos();
         ImGui.TextDisabled(Languages.ChatHighlightsTab_ExplanationMessage);
-        ImGui.PopTextWrapPos();
-        Panel.End();
+        UiHelp.DrawDivider();
 
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Plus, SettingsPages.Text("Settings_AddHighlight")))
         {
             configuration.ChatHighlights.Insert(0, new ChatHighlight());
             configuration.OnSettingChanged();
         }
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.ChatHighlightsTab_PatternHelpMarker);
+        Widgets.HelpMarker(Languages.ChatHighlightsTab_PatternHelpMarker);
         ImGuiHelpers.ScaledDummy(0f, 4f);
 
         if (configuration.ChatHighlights.Count == 0)
@@ -37,13 +34,13 @@ internal static class ChatHighlightsTab
         var list = configuration.ChatHighlights.ToList();
         for (var i = 0; i < list.Count; i++)
         {
+            UiHelp.DrawDivider();
             DrawHighlight(configuration, list[i], i);
         }
     }
 
     private static void DrawHighlight(Configuration configuration, ChatHighlight entry, int index)
     {
-        Panel.Begin($"highlight{index}");
         var style = ImGui.GetStyle();
 
         var color = ColourUtil.RgbaToVector3(entry.RgbaColor);
@@ -55,7 +52,7 @@ internal static class ChatHighlightsTab
         }
 
         ImGui.SameLine();
-        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - ImGui.GetFrameHeight() - style.ItemSpacing.X);
+        ImGui.SetNextItemWidth(Widgets.Available - ImGui.GetFrameHeight() - style.ItemSpacing.X);
         if (ImGui.InputTextWithHint($"##highlight{index}", SettingsPages.Text("Settings_HighlightHint"), ref entry.Pattern, 120))
         {
             configuration.OnSettingChanged();
@@ -72,9 +69,7 @@ internal static class ChatHighlightsTab
         }
 
         ImGui.TextDisabled(Languages.ChatHighlightsTab_SelectChannelsHeader);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.ChatHighlightsTab_ChannelsHelpMarker);
+        Widgets.HelpMarker(Languages.ChatHighlightsTab_ChannelsHelpMarker);
         UiHelp.DrawChannelChips(configuration, ref entry.Channels, $"highlight{index}");
-        Panel.End();
     }
 }

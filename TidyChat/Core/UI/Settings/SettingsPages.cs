@@ -4,33 +4,6 @@ internal static partial class SettingsPages
 {
     public static readonly SettingsPage[] All =
     [
-        new("Start", "Overview", [],
-        [
-            new("Main", [], SettingsCustomControls.Overview)
-        ]),
-        new("Start", "Look", [],
-        [
-            new("Display",
-                [
-                    new(nameof(Configuration.IncludeChatTag)),
-                    new(nameof(Configuration.SilenceHiddenLines)),
-                    new(nameof(Configuration.EnableSmolMode)),
-                    new(nameof(Configuration.NormalizeBlocks), Children:
-                        [
-                            new(nameof(Configuration.AlwaysNormalizeBlocks))
-                        ])
-                ]),
-            new("Rewrites",
-                [
-                    new(nameof(Configuration.BetterInstanceMessage)),
-                    new(nameof(Configuration.InstanceInDtrBar)),
-                    new(nameof(Configuration.BetterDutyCommenceMessage)),
-                    new(nameof(Configuration.BetterEnemyCastLog), Children:
-                        [
-                            new(nameof(Configuration.HideEnemyInstantCasts))
-                        ])
-                ])
-        ]),
         new("Channels", "System", [nameof(Configuration.FilterSystemMessages)],
         [
             new("Announcements", [], SettingsCustomControls.ServerAnnouncements),
@@ -140,12 +113,12 @@ internal static partial class SettingsPages
                     new(nameof(Configuration.HideObtainedClusters)),
                     new(nameof(Configuration.HideTomestoneWeeklyCap))
                 ]),
-            new("Tomestones", [], SettingsCustomControls.TomestoneList),
+            new("Tomestones", [], SettingsCustomControls.TomestoneList, () => TidyChatPlugin.Tomestones.Count),
             new("AlliedSocieties",
                 [
                     new(nameof(Configuration.HideObtainedMaterials)),
                     new(nameof(Configuration.HideObtainedTribalCurrency))
-                ], SettingsCustomControls.TribalCurrencyList)
+                ], SettingsCustomControls.TribalCurrencyList, () => TidyChatPlugin.TribalCurrencies.Count)
         ]),
         new("Channels", "Crafting", [nameof(Configuration.FilterCraftingSpam)],
         [
@@ -278,7 +251,7 @@ internal static partial class SettingsPages
                     new(nameof(Configuration.ShowMarkBillMessages)),
                     new(nameof(Configuration.BetterMarkBillMessage))
                 ]),
-            new("Exploration",
+            new("Quests",
                 [
                     new(nameof(Configuration.ShowQuestReminder)),
                     new(nameof(Configuration.BetterSayReminder), Children:
@@ -288,7 +261,10 @@ internal static partial class SettingsPages
                     new(nameof(Configuration.ShowQuestComplete)),
                     new(nameof(Configuration.ShowQuestProgress)),
                     new(nameof(Configuration.ShowLevequestObjectives)),
-                    new(nameof(Configuration.ShowCustomDeliveries)),
+                    new(nameof(Configuration.ShowCustomDeliveries))
+                ]),
+            new("Exploration",
+                [
                     new(nameof(Configuration.ShowLocationDiscovered)),
                     new(nameof(Configuration.ShowVistaMessages)),
                     new(nameof(Configuration.ShowAetherCompass)),
@@ -310,6 +286,7 @@ internal static partial class SettingsPages
             new("Retainers",
                 [
                     new(nameof(Configuration.ShowCompletedVenture)),
+                    new(nameof(Configuration.ShowRetainerGearMessages)),
                     new(nameof(Configuration.ShowRetainerVentureMessages)),
                     new(nameof(Configuration.ShowGilWithdrawnMessage)),
                     new(nameof(Configuration.ShowMarketGilEntrustedToRetainer))
@@ -434,6 +411,31 @@ internal static partial class SettingsPages
                     new(nameof(Configuration.ShowCosmicContainers)),
                     new(nameof(Configuration.ShowCosmicClassPointsAndDataset)),
                     new(nameof(Configuration.ShowCosmicDailyProgress))
+                ])
+        ]),
+        new("Tools", "Look", [],
+        [
+            new("Language", [], SettingsCustomControls.Language),
+            new("Display",
+                [
+                    new(nameof(Configuration.UseDalamudTheme)),
+                    new(nameof(Configuration.IncludeChatTag)),
+                    new(nameof(Configuration.SilenceHiddenLines)),
+                    new(nameof(Configuration.EnableSmolMode)),
+                    new(nameof(Configuration.NormalizeBlocks), Children:
+                        [
+                            new(nameof(Configuration.AlwaysNormalizeBlocks))
+                        ])
+                ]),
+            new("Rewrites",
+                [
+                    new(nameof(Configuration.BetterInstanceMessage)),
+                    new(nameof(Configuration.InstanceInDtrBar)),
+                    new(nameof(Configuration.BetterDutyCommenceMessage)),
+                    new(nameof(Configuration.BetterEnemyCastLog), Children:
+                        [
+                            new(nameof(Configuration.HideEnemyInstantCasts))
+                        ])
                 ])
         ]),
         new("Tools", "CustomFilters", [],

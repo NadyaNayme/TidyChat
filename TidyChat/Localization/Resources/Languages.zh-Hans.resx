@@ -1044,7 +1044,7 @@
     <value>频道</value>
   </data>
   <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
-    <value>自定义过滤器仅对勾选的频道生效。如果未勾选任何频道，此行将不会匹配。
+    <value>自定义过滤器仅对选中的频道生效。如果未选中任何频道，此行将不会匹配。
 
 系统 = 系统 + 雇员出售。采集 = 采集 + 采集系统。进度 = 进度 + 战斗系统。登录/登出 = 部队成员登录/登出。</value>
   </data>
@@ -1081,9 +1081,6 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   </data>
   <data name="WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker" xml:space="preserve">
     <value>当消息文本中出现发送者全名匹配的“允许”行时，跳过所有过滤器（不适用于正则表达式、#ID 或匹配发送者/消息内容的自定义过滤器行）。</value>
-  </data>
-  <data name="Group_Start" xml:space="preserve">
-    <value>开始</value>
   </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>聊天频道</value>
@@ -1125,16 +1122,19 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
     <value>{0}已关闭，此选项将在其开启后生效。</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>勾选上方选项后生效。</value>
+    <value>开启上方选项后生效。</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>示例行：</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>勾选的行会显示在聊天中；未勾选的行会被隐藏。</value>
+    <value>开启的行会显示在聊天中；关闭的行会被隐藏。</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>打开</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>显示 {0}/{1}</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>未过滤</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>没有匹配的设置。</value>
@@ -1147,9 +1147,6 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   </data>
   <data name="Settings_NumbersHint" xml:space="preserve">
     <value>在自定义过滤器中使用 #编号，可精准屏蔽或允许对应消息。</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>选择 Tidy Chat 要过滤的聊天频道。每个频道的页面可设置其中哪些行仍然显示。</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>显示选项，以及缩短常见消息的改写选项。</value>
@@ -1226,14 +1223,17 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   <data name="Settings_HighlightHint" xml:space="preserve">
     <value>词语或 /regex/</value>
   </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>概览</value>
-  </data>
   <data name="Page_Look" xml:space="preserve">
     <value>外观与改写</value>
   </data>
   <data name="Section_Look_Display" xml:space="preserve">
     <value>显示</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>使用 Dalamud 主题</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>用你自己的 Dalamud 主题颜色显示 Tidy Chat，而不是炭灰配红色。</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>为改写的行添加 [TidyChat] 标签</value>
@@ -1886,6 +1886,9 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   <data name="Setting_BetterMarkBillMessage_Help" xml:space="preserve">
     <value>缩短“获得了恶名精英通缉令。”并隐藏“可查看目标详情……”提示。</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>任务</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>探索</value>
   </data>
@@ -1999,6 +2002,12 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   </data>
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>完成的探险</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>雇员装备与额外报酬</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>雇员的装备是否足以获得更好的报酬。</value>
   </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>派遣和领取探险报酬</value>

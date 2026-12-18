@@ -1,6 +1,7 @@
 ﻿using Dalamud.Interface;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
+using Genesis;
 using System.Diagnostics;
 using System.Numerics;
 using System.Reflection;
@@ -8,20 +9,19 @@ using TidyChat.Settings.Search;
 using TidyChat.Settings.Tabs;
 namespace TidyChat.Settings.UI;
 
-internal class PluginUI : Window, IDisposable
+internal class PluginUI : ThemedWindow, IDisposable
 {
     private const float MinWindowHeight = 400f;
     private const float MinContentWidth = 380f;
-    private const float WindowChromePadding = 28f;
-    private const float SidebarExtraPadding = 12f;
+    private const float BarWidth = 90f;
+    private const float TopicGap = 8f;
 
     private const string WindowId = "TidyChat";
 
-    private static float IconColumnWidth => ImGui.GetFontSize() * 1.5f;
+    private static float ChevronWidth => ImGui.GetFontSize() * 1.4f;
 
     private static readonly Dictionary<string, FontAwesomeIcon> PageIcons = new(StringComparer.Ordinal)
     {
-        ["Overview"] = FontAwesomeIcon.Home,
         ["Look"] = FontAwesomeIcon.PaintBrush,
         ["System"] = FontAwesomeIcon.Cog,
         ["Progress"] = FontAwesomeIcon.ChartLine,
@@ -44,15 +44,17 @@ internal class PluginUI : Window, IDisposable
     };
 
     private readonly Configuration configuration;
-    private bool appliedDefaultWidth;
     private string? cachedCultureName;
 
     private float cachedLayoutScale = -1f;
-    private float? cachedMinWindowWidth;
-    private SettingsPage selectedPage = SettingsPages.All[0];
+    private float? cachedTopicWidth;
+    private SettingsPage? openPage;
+    private bool scrollToOpenPage;
     public PluginUI(Configuration configuration) : base($"Tidy Chat###{WindowId}")
     {
         this.configuration = configuration;
+        Theme.SetLook(TidyChatLook.Look);
+        Size = new Vector2(720f, 800f);
         SizeCondition = ImGuiCond.FirstUseEver;
 
         TitleBarButtons.Add(new()
@@ -73,7 +75,7 @@ internal class PluginUI : Window, IDisposable
     {
         cachedLayoutScale = -1f;
         cachedCultureName = null;
-        cachedMinWindowWidth = null;
+        cachedTopicWidth = null;
     }
 
     public override void OnClose()
@@ -83,44 +85,30 @@ internal class PluginUI : Window, IDisposable
         base.OnClose();
     }
 
-    public override void PostDraw() => RelicTheme.Pop();
-
     public override void PreDraw()
     {
-        RelicTheme.Push();
-        var minWidth = GetMinimumWindowWidth();
+        if (Theme.UseDalamudTheme != configuration.UseDalamudTheme)
+        {
+            Theme.UseDalamudTheme = configuration.UseDalamudTheme;
+            InvalidateLayoutCache();
+        }
 
+        base.PreDraw();
         SizeConstraints = new WindowSizeConstraints
         {
-            MinimumSize = new(minWidth, MinWindowHeight),
+            MinimumSize = new(GetMinimumWindowWidth(), MinWindowHeight),
             MaximumSize = new(10000f, 10000f)
         };
-
-        ImGui.SetNextWindowSizeConstraints(
-            new(minWidth, MinWindowHeight),
-            new(10000f, 10000f));
-
-        if (!appliedDefaultWidth && SizeCondition == ImGuiCond.FirstUseEver)
-        {
-            Size = new Vector2(minWidth, MinWindowHeight);
-            appliedDefaultWidth = true;
-        }
-
-        var size = Size ?? new Vector2(minWidth, MinWindowHeight);
-        if (size.X < minWidth)
-        {
-            Size = new Vector2(minWidth, Math.Max(size.Y, MinWindowHeight));
-        }
     }
 
-    public override void Draw()
+    protected override void DrawContent()
     {
         DrawTitleBarVersion(TitleBarButtons.Count, AllowPinning || AllowClickthrough);
 
         SettingsSearch.DrawSearchBar();
         ImGui.Spacing();
 
-        if (SettingsSearch.IsActive || !string.Equals(selectedPage.Key, "CustomFilters", StringComparison.Ordinal))
+        if (SettingsSearch.IsActive || !string.Equals(openPage?.Key, "CustomFilters", StringComparison.Ordinal))
         {
             WhitelistTab.CommitPending(configuration);
         }
@@ -133,91 +121,133 @@ internal class PluginUI : Window, IDisposable
 
         if (SettingsPages.RequestedPage is { } requested)
         {
-            selectedPage = SettingsPages.All.FirstOrDefault(page => string.Equals(page.Key, requested, StringComparison.Ordinal)) ?? selectedPage;
+            openPage = SettingsPages.All.FirstOrDefault(page => string.Equals(page.Key, requested, StringComparison.Ordinal)) ?? openPage;
+            scrollToOpenPage = true;
             SettingsPages.RequestedPage = null;
         }
 
-        var sidebarWidth = GetSidebarWidth();
-        var avail = ImGui.GetContentRegionAvail();
-
-        using (ImRaii.Child("##tidychatConfigSidebar", new(sidebarWidth, avail.Y), true))
+        using var topics = ImRaii.Child("##tidychatTopics");
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.Colors.Muted))
         {
-            using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0f, 2f)))
+            ImGui.TextWrapped(SettingsPages.Text("Settings_TickMeansShows"));
+        }
+        foreach (var group in SettingsPages.Groups)
+        {
+            DrawGroup(group);
+        }
+        SettingsCustomControls.Footer(configuration);
+    }
+
+    private void DrawGroup(string group)
+    {
+        using var card = Widgets.Card(SettingsPages.Text("Group_" + group));
+        foreach (var page in SettingsPages.All.Where(page => string.Equals(page.Group, group, StringComparison.Ordinal)))
+        {
+            var isOpen = page == openPage;
+            DrawTopic(page);
+            if (isOpen)
             {
-                foreach (var group in SettingsPages.Groups)
-                {
-                    if (!string.Equals(group, SettingsPages.Groups[0], StringComparison.Ordinal))
-                    {
-                        ImGuiHelpers.ScaledDummy(0f, 10f);
-                    }
-                    ImGui.TextDisabled(SettingsPages.Text("Group_" + group));
-                    foreach (var page in SettingsPages.All.Where(page => string.Equals(page.Group, group, StringComparison.Ordinal)))
-                    {
-                        var startX = ImGui.GetCursorPosX();
-                        if (ImGui.Selectable($"##page{page.Key}", selectedPage == page,
-                                ImGuiSelectableFlags.None, new(sidebarWidth - ImGui.GetStyle().WindowPadding.X * 2f, 0f)))
-                        {
-                            selectedPage = page;
-                        }
-                        if (PageIcons.TryGetValue(page.Key, out var icon))
-                        {
-                            ImGui.SameLine(startX);
-                            using (ImRaii.PushFont(UiBuilder.IconFont))
-                            {
-                                ImGui.TextColored(RelicTheme.Gold, icon.ToIconString());
-                            }
-                        }
-                        ImGui.SameLine(startX + IconColumnWidth);
-                        ImGui.TextUnformatted(SettingsPages.Text("Page_" + page.Key));
-                    }
-                }
+                using var indent = ImRaii.PushIndent(12f * ImGuiHelpers.GlobalScale, false);
+                ImGuiHelpers.ScaledDummy(0f, 2f);
+                SettingsPages.DrawPage(page, configuration);
+                ImGuiHelpers.ScaledDummy(0f, 8f);
             }
         }
-
-        ImGui.SameLine(0f, ImGui.GetStyle().ItemInnerSpacing.X);
-
-        using (ImRaii.Child("##tidychatConfigContent", new(0f, avail.Y)))
-        {
-            SettingsPages.DrawPage(selectedPage, configuration);
-        }
     }
 
-    private float GetSidebarWidth()
+    private void DrawTopic(SettingsPage page)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var isOpen = page == openPage;
+        var tile = ImGui.GetFrameHeight();
+        var height = tile + 4f * scale;
+        var start = ImGui.GetCursorPos();
+        var screen = ImGui.GetCursorScreenPos();
+        var width = Widgets.Available;
+
+        if (Widgets.ListRow(page.Key, height, false))
+        {
+            if (isOpen)
+            {
+                openPage = null;
+            }
+            else
+            {
+                SettingsPages.Focus(page.Key, null);
+            }
+        }
+        if (isOpen && scrollToOpenPage)
+        {
+            ImGui.SetScrollHereY(0f);
+            scrollToOpenPage = false;
+        }
+        if (!isOpen && ImGui.IsItemHovered() && SettingsPages.OptionalText("PageInfo_" + page.Key) is { } info)
+        {
+            using var tooltip = ImRaii.Tooltip();
+            ImGui.PushTextWrapPos(ImGui.GetFontSize() * 26f);
+            ImGui.TextUnformatted(info);
+            ImGui.PopTextWrapPos();
+        }
+        var next = ImGui.GetCursorPos();
+
+        var textY = start.Y + (height - ImGui.GetTextLineHeight()) / 2f;
+        var left = TopicGap * scale / 2f;
+        ImGui.SetCursorPos(new(start.X + left, textY));
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        {
+            ImGui.TextColored(isOpen ? Theme.Colors.Accent.Bright : Theme.Colors.Muted,
+                (isOpen ? FontAwesomeIcon.AngleDown : FontAwesomeIcon.AngleRight).ToIconString());
+        }
+        left += ChevronWidth;
+        Widgets.DrawIconTile(PageIcons[page.Key], screen + new Vector2(left, (height - tile) / 2f), tile, isOpen ? 1f : 0f);
+        left += tile + TopicGap * scale;
+        ImGui.SetCursorPos(new(start.X + left, textY));
+        ImGui.TextColored(isOpen ? Theme.Colors.Accent.Bright : Theme.Colors.Text, SettingsPages.Text("Page_" + page.Key));
+
+        if (!string.Equals(page.Group, "Tools", StringComparison.Ordinal))
+        {
+            DrawSummary(page, start.X + width, textY, width);
+        }
+        ImGui.SetCursorPos(next);
+    }
+
+    private void DrawSummary(SettingsPage page, float right, float textY, float width)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var filtered = SettingsPages.IsFiltered(configuration, page);
+        var (shown, total) = SettingsPages.CountLines(configuration, page);
+        right -= TopicGap * scale / 2f;
+        if (width >= GetTopicWidth() + (BarWidth + TopicGap) * scale)
+        {
+            right -= BarWidth * scale;
+            ImGui.SetCursorPos(new(right, textY + ImGui.GetTextLineHeight() / 2f - 2f * scale));
+            Widgets.Bar(filtered ? shown / (float)total : 0f, BarWidth * scale, Theme.Colors.Accent.Main);
+            right -= TopicGap * scale;
+        }
+
+        var summary = filtered ? CountText(shown, total) : SettingsPages.Text("Settings_NotFiltered");
+        ImGui.SetCursorPos(new(right - ImGui.CalcTextSize(summary).X, textY));
+        ImGui.TextColored(Theme.Colors.Muted, summary);
+    }
+
+    private static string CountText(int shown, int total) =>
+        string.Format(CultureInfo.CurrentCulture, SettingsPages.Text("Settings_LinesShown"), shown, total);
+
+    private float GetTopicWidth()
     {
         InvalidateLayoutCacheIfNeeded();
-
-        var style = ImGui.GetStyle();
-        var maxLabelWidth = SettingsPages.All.Select(page => SettingsPages.Text("Page_" + page.Key))
-            .Concat(SettingsPages.Groups.Select(group => SettingsPages.Text("Group_" + group)))
-            .Max(label => ImGui.CalcTextSize(label).X);
-
-        return maxLabelWidth + IconColumnWidth + style.FramePadding.X * 2f + style.WindowPadding.X * 2f + SidebarExtraPadding;
+        return cachedTopicWidth ??= ChevronWidth + ImGui.GetFrameHeight() + TopicGap * ImGuiHelpers.GlobalScale * 4f
+                                    + SettingsPages.All.Max(page => ImGui.CalcTextSize(SettingsPages.Text("Page_" + page.Key)).X)
+                                    + Math.Max(ImGui.CalcTextSize(CountText(88, 88)).X, ImGui.CalcTextSize(SettingsPages.Text("Settings_NotFiltered")).X);
     }
 
+    // Dalamud scales SizeConstraints itself
     private float GetMinimumWindowWidth()
     {
-        InvalidateLayoutCacheIfNeeded();
-
-        if (cachedMinWindowWidth is float width)
-        {
-            return width;
-        }
-
         var style = ImGui.GetStyle();
-        var scale = ImGuiHelpers.GlobalScale;
-
-        var searchWidth = ImGui.CalcTextSize(Languages.ConfigWindow_SearchPlaceholder).X
-                          + style.FramePadding.X * 2f
-                          + style.WindowPadding.X * 2f;
-
-        width = GetSidebarWidth()
-                + style.ItemInnerSpacing.X
-                + Math.Max(MinContentWidth, searchWidth)
-                + style.WindowPadding.X * 2f
-                + WindowChromePadding * scale;
-
-        cachedMinWindowWidth = width;
-        return width;
+        var search = ImGui.CalcTextSize(Languages.ConfigWindow_SearchPlaceholder).X + style.FramePadding.X * 2f;
+        var topics = GetTopicWidth() + Widgets.CardPadding * 2f + style.ScrollbarSize;
+        return Math.Max(MinContentWidth, (Math.Max(search, topics) + style.WindowPadding.X * 2f) / ImGuiHelpers.GlobalScale);
     }
 
     private void InvalidateLayoutCacheIfNeeded()
@@ -233,7 +263,7 @@ internal class PluginUI : Window, IDisposable
 
         cachedLayoutScale = layoutScale;
         cachedCultureName = cultureName;
-        cachedMinWindowWidth = null;
+        cachedTopicWidth = null;
     }
 
     private static void DrawTitleBarVersion(int customTitleBarButtonCount, bool showAdditionalOptionsButton)

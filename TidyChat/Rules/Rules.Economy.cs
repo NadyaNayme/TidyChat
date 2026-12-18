@@ -133,7 +133,14 @@ public static partial class Rules
             Name = "ShowCompletedVenture",
             Channel = ChatType.System,
             Setting = c => c.ShowCompletedVenture,
-            LogMessageIds = [4341, 4333, 4459, 4343, 4419],
+            LogMessageIds = [4341, 4333, 4459],
+        },
+        new()
+        {
+            Name = "ShowRetainerGearMessages",
+            Channel = ChatType.System,
+            Setting = c => c.ShowRetainerGearMessages,
+            LogMessageIds = [4343, 4419],
         },
         new()
         {

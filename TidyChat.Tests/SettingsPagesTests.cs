@@ -188,6 +188,51 @@ public class SettingsPagesTests
         Assert.That(wrong.Distinct().ToList(), Is.Empty, string.Join("\n", wrong.Distinct()));
     }
 
+    private static SettingsPage Page(string key) => SettingsPages.All.Single(page => string.Equals(page.Key, key, StringComparison.Ordinal));
+
+    [Test]
+    public void Counts_only_options_that_show_or_hide_a_line()
+    {
+        var config = new Configuration();
+        // 20 options, without "only from party members"
+        Assert.That(SettingsPages.CountLines(config, Page("Loot")), Is.EqualTo((12, 19)));
+
+        config.HideObtainedGil = true;
+        Assert.That(SettingsPages.CountLines(config, Page("Loot")), Is.EqualTo((11, 19)));
+
+        config.BetterMarketBoardSaleMessage = !config.BetterMarketBoardSaleMessage;
+        Assert.That(SettingsPages.CountLines(config, Page("Retainers")), Is.EqualTo(SettingsPages.CountLines(new Configuration(), Page("Retainers"))));
+    }
+
+    [Test]
+    public void Suboptions_count_as_hidden_while_the_option_above_is_off()
+    {
+        var config = new Configuration { ShowSubaquaticVoyage = true };
+        var (before, total) = SettingsPages.CountLines(config, Page("FreeCompany"));
+        config.ShowSubaquaticVoyage = false;
+        var (after, _) = SettingsPages.CountLines(config, Page("FreeCompany"));
+        Assert.That(before, Is.EqualTo(total));
+        Assert.That(before - after, Is.GreaterThanOrEqualTo(7));
+    }
+
+    [Test]
+    public void Lines_of_an_unfiltered_channel_count_as_shown()
+    {
+        var config = new Configuration { FilterCraftingSpam = false };
+        // the two buff options print on other channels, so they stay hidden
+        Assert.That(SettingsPages.CountLines(config, Page("Crafting")), Is.EqualTo((4, 6)));
+        Assert.That(SettingsPages.IsFiltered(config, Page("Crafting")), Is.False);
+
+        config = new Configuration { FilterLootSpam = false };
+        Assert.That(SettingsPages.IsFiltered(config, Page("Loot")), Is.True);
+    }
+
+    [TestCase(new[] { 5, 4, 9, 4, 2 }, 2)]
+    [TestCase(new[] { 10, 4, 14 }, 2)]
+    [TestCase(new[] { 3 }, 1)]
+    public void Columns_split_at_the_most_even_point(int[] rows, int split) =>
+        Assert.That(SettingsPages.SplitAt(rows), Is.EqualTo(split));
+
     private static Configuration AllTicked(List<SettingToggle> toggles)
     {
         var config = new Configuration();

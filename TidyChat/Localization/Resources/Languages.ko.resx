@@ -1082,9 +1082,6 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   <data name="WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker" xml:space="preserve">
     <value>보낸 사람 정확히 일치로 설정된 허용 행의 이름이 메시지에 포함되면 모든 필터를 건너뜁니다(정규식, #ID, 보낸 사람/메시지 포함 사용자 지정 필터 행 제외).</value>
   </data>
-  <data name="Group_Start" xml:space="preserve">
-    <value>시작</value>
-  </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>채팅 채널</value>
   </data>
@@ -1125,16 +1122,19 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
     <value>{0}이(가) 꺼져 있어 이 옵션은 해당 채널이 켜질 때까지 적용되지 않습니다.</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>위 옵션을 선택하면 적용됩니다.</value>
+    <value>위 옵션을 켜면 적용됩니다.</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>예시 줄:</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>선택한 줄은 채팅에 표시되고 선택하지 않은 줄은 숨겨집니다.</value>
+    <value>켜진 줄은 채팅에 표시되고 꺼진 줄은 숨겨집니다.</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>열기</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>{1}개 중 {0}개 표시</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>필터링 안 함</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>일치하는 설정이 없습니다.</value>
@@ -1147,9 +1147,6 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   </data>
   <data name="Settings_NumbersHint" xml:space="preserve">
     <value>사용자 지정 필터에 #번호를 입력하면 해당 메시지만 차단하거나 허용합니다.</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>Tidy Chat이 필터링할 채팅 채널을 선택합니다. 각 채널 페이지에서 표시할 줄을 정합니다.</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>표시 옵션과 자주 나오는 줄을 짧게 바꾸는 기능입니다.</value>
@@ -1226,14 +1223,17 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   <data name="Settings_HighlightHint" xml:space="preserve">
     <value>단어 또는 /regex/</value>
   </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>개요</value>
-  </data>
   <data name="Page_Look" xml:space="preserve">
     <value>표시 및 문구 변경</value>
   </data>
   <data name="Section_Look_Display" xml:space="preserve">
     <value>표시</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>Dalamud 테마 사용</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>Tidy Chat을 짙은 회색과 빨간색 대신 사용 중인 Dalamud 테마의 색으로 표시합니다.</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>바뀐 줄에 [TidyChat] 태그 추가</value>
@@ -1886,6 +1886,9 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   <data name="Setting_BetterMarkBillMessage_Help" xml:space="preserve">
     <value>"정예 마물 수배서를 획득했습니다." 대사를 줄이고 "마물 정보를 확인하려면..." 안내를 숨깁니다.</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>퀘스트</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>탐험</value>
   </data>
@@ -1999,6 +2002,12 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   </data>
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>완료한 집사 수행</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>집사 장비와 추가 보상</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>집사의 장비가 더 좋은 보상을 얻기에 충분했는지 알려 줍니다.</value>
   </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>집사 수행 지정 및 보상</value>

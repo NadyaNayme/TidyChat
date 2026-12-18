@@ -1044,7 +1044,7 @@
     <value>頻道</value>
   </data>
   <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
-    <value>自訂過濾器只會在勾選的頻道中執行。若未勾選任何頻道，該列永遠不會符合。
+    <value>自訂過濾器只會在選取的頻道中執行。若未選取任何頻道，該列永遠不會符合。
 
 系統 = 系統 + 僱員出售。採集 = 採集 + 採集系統。進度 = 進度 + 戰鬥系統。登入／登出 = 公會登入／登出。</value>
   </data>
@@ -1081,9 +1081,6 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
   </data>
   <data name="WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker" xml:space="preserve">
     <value>當訊息文字符合「完全符合寄件者」的允許列時，略過所有過濾器（不包含 Regex、#ID 或寄件者／訊息包含型自訂過濾器列）。</value>
-  </data>
-  <data name="Group_Start" xml:space="preserve">
-    <value>開始</value>
   </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>聊天頻道</value>
@@ -1125,16 +1122,19 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
     <value>{0} 已關閉，因此此選項會暫停，直到頻道重新開啟。</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>勾選上方選項後即會生效。</value>
+    <value>開啟上方選項後即會生效。</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>範例訊息：</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>勾選的訊息會顯示於聊天中；未勾選的訊息會隱藏。</value>
+    <value>開啟的訊息會顯示於聊天中；關閉的訊息會隱藏。</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>開啟</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>顯示 {0}/{1}</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>未過濾</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>沒有符合的設定。</value>
@@ -1147,9 +1147,6 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
   </data>
   <data name="Settings_NumbersHint" xml:space="preserve">
     <value>在自訂過濾器中使用 #編號，即可精確封鎖或允許該訊息。</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>選擇 Tidy Chat 要過濾哪些聊天頻道。各頻道頁面可設定仍要顯示哪些訊息。</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>顯示選項，以及縮短常見訊息的改寫功能。</value>
@@ -1226,14 +1223,17 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
   <data name="Settings_HighlightHint" xml:space="preserve">
     <value>詞語或 /regex/</value>
   </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>總覽</value>
-  </data>
   <data name="Page_Look" xml:space="preserve">
     <value>外觀與改寫</value>
   </data>
   <data name="Section_Look_Display" xml:space="preserve">
     <value>顯示</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>使用 Dalamud 主題</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>以你自己的 Dalamud 主題顏色顯示 Tidy Chat，而不是炭灰配紅色。</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>在改寫的訊息前加上 [TidyChat] 標籤</value>
@@ -1886,6 +1886,9 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
   <data name="Setting_BetterMarkBillMessage_Help" xml:space="preserve">
     <value>縮短「獲得了危險標的怪物通緝令。」並隱藏「可查看目標詳情……」提醒。</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>任務</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>探索</value>
   </data>
@@ -1999,6 +2002,12 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
   </data>
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>探險完成</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>僱員裝備與額外報酬</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>僱員的裝備是否足以獲得更好的報酬。</value>
   </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>指派與領取探險報酬</value>

@@ -1,51 +1,32 @@
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
+using Genesis;
 using System.Diagnostics;
 using TidyChat.Settings.Tabs;
 namespace TidyChat.Settings.UI;
 
 internal static class SettingsCustomControls
 {
-    public static void Overview(Configuration configuration)
+    public static void Footer(Configuration configuration)
     {
-        Panel.Begin("language");
+        var button = Languages.SettingsTabFooter_WikiPageButtonText;
+        var right = ImGui.GetCursorPosX() + Widgets.Available;
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(SettingsPages.Text("Settings_Language"));
+        ImGui.TextDisabled(string.Format(CultureInfo.CurrentCulture, Languages.GeneralTab_BlockedMessages,
+            configuration.TtlMessagesBlocked));
+        Widgets.HelpMarker(Languages.GeneralTab_BlockCountHelpMarker);
+
+        var buttonX = right - ImGui.CalcTextSize(button).X - ImGui.GetStyle().FramePadding.X * 2f;
         ImGui.SameLine();
-        DrawLanguageCombo(configuration);
-        ImGuiComponents.HelpMarker(SettingsPages.Text("Settings_LanguageHelp"));
-        Panel.End();
-
-        Panel.Begin("channels");
-
-        var style = ImGui.GetStyle();
-        var buttonColumn = ImGui.GetCursorPosX() + ImGui.GetFrameHeight() + style.ItemInnerSpacing.X +
-                           style.ItemSpacing.X * 3f + SettingsPages.All.SelectMany(page => page.Switches)
-                               .Max(property => ImGui.CalcTextSize(SettingsPages.Label(property)).X);
-        foreach (var page in SettingsPages.All.Where(page => page.Switches.Length > 0))
+        if (ImGui.GetCursorPosX() > buttonX)
         {
-            SettingsPages.DrawSwitch(configuration, page.Switches[0]);
-            ImGui.SameLine(buttonColumn);
-            if (ImGui.SmallButton($"{SettingsPages.Text("Settings_OpenPage")} {SettingsPages.Text("Page_" + page.Key)}##open{page.Key}"))
-            {
-                SettingsPages.Focus(page.Key, null);
-            }
-
-            foreach (var property in page.Switches.Skip(1))
-            {
-                SettingsPages.DrawSwitch(configuration, property);
-            }
+            ImGui.NewLine();
+        }
+        else
+        {
+            ImGui.SetCursorPosX(buttonX);
         }
 
-        Panel.End();
-
-        Panel.Begin("stats");
-        ImGui.TextUnformatted(string.Format(CultureInfo.CurrentCulture, Languages.GeneralTab_BlockedMessages,
-            configuration.TtlMessagesBlocked));
-        ImGuiComponents.HelpMarker(Languages.GeneralTab_BlockCountHelpMarker);
-        ImGui.SameLine(0f, style.ItemSpacing.X * 4f);
-
-        if (ImGui.Button(Languages.SettingsTabFooter_WikiPageButtonText))
+        if (ImGui.Button(button))
         {
             Process.Start(new ProcessStartInfo
             {
@@ -53,34 +34,29 @@ internal static class SettingsCustomControls
                 UseShellExecute = true
             });
         }
-        Panel.End();
     }
 
-    private static void DrawLanguageCombo(Configuration configuration)
+    public static void Language(Configuration configuration)
     {
         var languages = UiLanguage.Supported;
         var current = Array.FindIndex(languages, language => string.Equals(language.Code, configuration.Language, StringComparison.Ordinal));
         var automatic = SettingsPages.Text("Settings_LanguageAutomatic");
-        ImGui.SetNextItemWidth(180 * ImGuiHelpers.GlobalScale);
-        using var combo = ImRaii.Combo("##Language", current < 0 ? automatic : LanguageLabel(languages[current]));
-        if (!combo)
+        Widgets.ComboRow(SettingsPages.Text("Settings_Language"), current < 0 ? automatic : LanguageLabel(languages[current]), () =>
         {
-            return;
-        }
-
-        if (ImGui.Selectable(automatic, current < 0))
-        {
-            SetLanguage(configuration, string.Empty);
-        }
-
-        foreach (var language in languages)
-        {
-            // Dalamud loads Korean and Chinese glyphs only when it uses that language itself
-            if (CanDrawLanguage(language.Code, language.Name) && ImGui.Selectable(language.Name, string.Equals(language.Code, configuration.Language, StringComparison.Ordinal)))
+            if (ImGui.Selectable(automatic, current < 0))
             {
-                SetLanguage(configuration, language.Code);
+                SetLanguage(configuration, string.Empty);
             }
-        }
+
+            foreach (var language in languages)
+            {
+                // Dalamud loads Korean and Chinese glyphs only when it uses that language itself
+                if (CanDrawLanguage(language.Code, language.Name) && ImGui.Selectable(language.Name, string.Equals(language.Code, configuration.Language, StringComparison.Ordinal)))
+                {
+                    SetLanguage(configuration, language.Code);
+                }
+            }
+        }, SettingsPages.Text("Settings_LanguageHelp"));
     }
 
     private static void SetLanguage(Configuration configuration, string code)
@@ -94,7 +70,7 @@ internal static class SettingsCustomControls
         CanDraw(language.Name) ? language.Name : language.EnglishName;
 
     private static bool CanDrawLanguage(string code, string name) =>
-        CanDraw(name) && new[] { "Settings_Language", "Settings_LanguageAutomatic", "Page_Overview", "Settings_LanguageHelp" }
+        CanDraw(name) && new[] { "Settings_Language", "Settings_LanguageAutomatic", "Page_Look", "Settings_LanguageHelp" }
             .All(key => CanDraw(Languages.ResourceManager.GetString(key, UiLanguage.CultureFor(code)) ?? string.Empty));
 
     private static unsafe bool CanDraw(string text)
@@ -124,31 +100,22 @@ internal static class SettingsCustomControls
         ];
         var current = Math.Clamp((int)configuration.ServerAnnouncementMode, 0, modes.Length - 1);
 
-        ImGui.TextUnformatted(Languages.SystemTab_ServerAnnouncementsLabel);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(Languages.SystemTab_ServerAnnouncementsHelpMarker);
-
-        ImGui.SetNextItemWidth(modes.Max(mode => ImGui.CalcTextSize(mode).X) +
-                               ImGui.GetStyle().FramePadding.X * 2f + ImGui.GetFrameHeight());
-        using var combo = ImRaii.Combo("##serverAnnouncementMode", modes[current]);
-        if (!combo)
+        Widgets.ComboRow(Languages.SystemTab_ServerAnnouncementsLabel, modes[current], () =>
         {
-            return;
-        }
-
-        for (var i = 0; i < modes.Length; i++)
-        {
-            if (ImGui.Selectable(modes[i], current == i))
+            for (var i = 0; i < modes.Length; i++)
             {
-                configuration.ServerAnnouncementMode = (ServerAnnouncementMode)i;
-                configuration.OnSettingChanged();
-            }
+                if (ImGui.Selectable(modes[i], current == i))
+                {
+                    configuration.ServerAnnouncementMode = (ServerAnnouncementMode)i;
+                    configuration.OnSettingChanged();
+                }
 
-            if (current == i)
-            {
-                ImGui.SetItemDefaultFocus();
+                if (current == i)
+                {
+                    ImGui.SetItemDefaultFocus();
+                }
             }
-        }
+        }, Languages.SystemTab_ServerAnnouncementsHelpMarker);
     }
 
     public static void TomestoneList(Configuration configuration)
@@ -188,7 +155,8 @@ internal static class SettingsCustomControls
     {
         hiddenById.TryGetValue(id, out var hidden);
         var shown = !hidden;
-        if (ImGui.Checkbox($"{name}##shown{id}", ref shown))
+        using var pushedId = ImRaii.PushId((int)id);
+        if (Widgets.SwitchRow(name, ref shown))
         {
             hiddenById[id] = !shown;
             configuration.OnSettingChanged();
