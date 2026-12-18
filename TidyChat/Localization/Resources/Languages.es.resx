@@ -998,7 +998,7 @@ Uses localized matching for all supported client languages (EN/DE/FR/JP).</value
     <value>Channels</value>
   </data>
   <data name="WhitelistTab_ChannelsHelpMarker" xml:space="preserve">
-    <value>Custom filters only run on checked channels. If none are checked, the row never matches.
+    <value>Custom filters only run on selected channels. If none are selected, the row never matches.
 
 System = System + Retainer Sale. Gathering = Gathering + Gathering System. Progress = Progress + Battle System. Login/Logout = FC login/logout.</value>
   </data>
@@ -1035,9 +1035,6 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker" xml:space="preserve">
     <value>Bypass all filters when an Allow row set to exact sender match appears in the message text (not regex, #ID, or sender/message-contains custom filter rows).</value>
-  </data>
-  <data name="Group_Start" xml:space="preserve">
-    <value>Start</value>
   </data>
   <data name="Group_Channels" xml:space="preserve">
     <value>Chat channels</value>
@@ -1079,16 +1076,19 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>{0} is off, so this option waits until it is on.</value>
   </data>
   <data name="Settings_ParentOffNote" xml:space="preserve">
-    <value>Applies once the option above is ticked.</value>
+    <value>Applies once the option above is on.</value>
   </data>
   <data name="Settings_ExamplesHeader" xml:space="preserve">
     <value>Example lines:</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>Ticked lines show in chat; unticked lines are hidden.</value>
+    <value>Lines that are switched on show in chat; the rest are hidden.</value>
   </data>
-  <data name="Settings_OpenPage" xml:space="preserve">
-    <value>Open</value>
+  <data name="Settings_LinesShown" xml:space="preserve">
+    <value>{0} of {1} shown</value>
+  </data>
+  <data name="Settings_NotFiltered" xml:space="preserve">
+    <value>Not filtered</value>
   </data>
   <data name="Settings_SearchNoResults" xml:space="preserve">
     <value>No settings match.</value>
@@ -1101,9 +1101,6 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Settings_NumbersHint" xml:space="preserve">
     <value>Use a #number in a custom filter to block or allow exactly that message.</value>
-  </data>
-  <data name="PageInfo_Overview" xml:space="preserve">
-    <value>Choose which chat channels Tidy Chat filters. Each channel's page decides which of its lines still show.</value>
   </data>
   <data name="PageInfo_Look" xml:space="preserve">
     <value>Display options, and rewrites that make common lines shorter.</value>
@@ -1180,14 +1177,17 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Settings_HighlightHint" xml:space="preserve">
     <value>Word or /regex/</value>
   </data>
-  <data name="Page_Overview" xml:space="preserve">
-    <value>Overview</value>
-  </data>
   <data name="Page_Look" xml:space="preserve">
     <value>Look and rewrites</value>
   </data>
   <data name="Section_Look_Display" xml:space="preserve">
     <value>Display</value>
+  </data>
+  <data name="Setting_UseDalamudTheme" xml:space="preserve">
+    <value>Use Dalamud theme</value>
+  </data>
+  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
+    <value>Shows Tidy Chat in the colors of your own Dalamud theme instead of its charcoal and red.</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>Add a [TidyChat] tag to lines it rewrites</value>
@@ -1840,6 +1840,9 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Setting_BetterMarkBillMessage_Help" xml:space="preserve">
     <value>Shortens "You obtain a stack of elite hunt bills." and hides the "Mark details can be viewed..." reminder.</value>
   </data>
+  <data name="Section_Exploration_Quests" xml:space="preserve">
+    <value>Quests</value>
+  </data>
   <data name="Section_Exploration_Exploration" xml:space="preserve">
     <value>Exploration</value>
   </data>
@@ -1953,6 +1956,12 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Setting_ShowCompletedVenture" xml:space="preserve">
     <value>Ventures completed</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages" xml:space="preserve">
+    <value>Retainer gear and rewards</value>
+  </data>
+  <data name="Setting_ShowRetainerGearMessages_Help" xml:space="preserve">
+    <value>Whether your retainer's gear was good enough for a greater reward.</value>
   </data>
   <data name="Setting_ShowRetainerVentureMessages" xml:space="preserve">
     <value>Ventures assigned and paid</value>
