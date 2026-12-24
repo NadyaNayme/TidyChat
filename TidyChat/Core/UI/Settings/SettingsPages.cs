@@ -110,6 +110,7 @@ internal static partial class SettingsPages
                     new(nameof(Configuration.HideObtainedAlliedSeals)),
                     new(nameof(Configuration.HideObtainedCenturioSeals)),
                     new(nameof(Configuration.HideObtainedNuts)),
+                    new(nameof(Configuration.HideObtainedOccultCurrency)),
                     new(nameof(Configuration.HideObtainedClusters)),
                     new(nameof(Configuration.HideTomestoneWeeklyCap))
                 ]),
@@ -418,7 +419,6 @@ internal static partial class SettingsPages
             new("Language", [], SettingsCustomControls.Language),
             new("Display",
                 [
-                    new(nameof(Configuration.UseDalamudTheme)),
                     new(nameof(Configuration.IncludeChatTag)),
                     new(nameof(Configuration.SilenceHiddenLines)),
                     new(nameof(Configuration.EnableSmolMode)),

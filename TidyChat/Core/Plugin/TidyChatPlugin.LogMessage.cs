@@ -38,6 +38,7 @@ public sealed partial class TidyChatPlugin
         if (_chat.SilencesAtSource(game, chatType, verdict))
         {
             message.PreventOriginal();
+            _chat.Recent.Add(game, chatType, "", LogMessageCatalog.ExampleLine(id) ?? $"#{id}");
             Interlocked.Increment(ref _chat._sessionBlockedMessages);
         }
 

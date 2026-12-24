@@ -16,6 +16,8 @@ internal sealed partial class ChatPipeline
 
     internal Configuration Configuration { get; set; } = null!;
 
+    internal RecentLines Recent { get; } = new();
+
     internal Action<string> EmitBlockedXllog { get; set; } = static _ => { };
 
     internal Func<string> CurrentDutyName { get; set; } = TidyChatPlugin.CurrentDutyName;
@@ -64,6 +66,11 @@ internal sealed partial class ChatPipeline
         if (Configuration.PlayerName != "")
         {
             normalizedText = NormalizeInput.ReplaceName(normalizedText, Configuration);
+        }
+
+        if (game is { } printed)
+        {
+            Recent.Add(printed, chatType, message.Sender.TextValue, rawTextValue);
         }
 
         TryRewriteMarketBoardSaleMessage(message, game);
@@ -189,6 +196,44 @@ internal sealed partial class ChatPipeline
             _ => (game is not null || chatType is ChatType.StandardEmote or ChatType.CustomEmote) &&
                  RuleLadder.HiddenByDefault(chatType) && !ShowsNowhereElse(game, chatType)
         };
+    }
+
+    internal bool HidesNow(RecentLine line)
+    {
+        var (game, chatType, text) = (line.Game, line.Channel, line.Text);
+        var filter = DecidingFilter(line);
+        if (filter is { AllowMessage: true, IsLogMessageId: false } || chatType is ChatType.Echo)
+        {
+            return false;
+        }
+
+        var verdict = NumberDecider.Decide(game, chatType, Configuration);
+        var switchOff = ChannelSwitchOff(chatType, Configuration.FilterSystemMessages);
+        if (verdict.Action is VerdictAction.Block)
+        {
+            if (verdict.Source is VerdictSource.CustomFilterId || !switchOff)
+            {
+                return true;
+            }
+            verdict = default;
+        }
+        if (verdict.Action is not VerdictAction.Allow && !ChannelCanBeFiltered(chatType))
+        {
+            return false;
+        }
+        if (filter is { AllowMessage: false })
+        {
+            return true;
+        }
+        if (switchOff || (verdict.Action is not VerdictAction.Allow && chatType is ChatType.StandardEmote && !Configuration.FilterEmoteChannel))
+        {
+            return false;
+        }
+
+        var hidden = verdict.Action is not VerdictAction.Allow && !ChannelFilterPolicy.IsCombatLogChannel(chatType) &&
+                     HidesWithoutVerdict(game, chatType, text.ToLower(CultureInfo.CurrentCulture), out _);
+        ApplyFilterOverrides(line.Sender, chatType, ref hidden, game);
+        return hidden;
     }
 
     // 1425 repeats with every levequest step, 4742 and 4749 with every Triple Triad match, 640 with every pet or chocobo leaving

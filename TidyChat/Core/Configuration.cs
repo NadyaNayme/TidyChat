@@ -26,6 +26,7 @@ public class Configuration : IPluginConfiguration
     public bool NormalizeBlocks { get; set; } = false;
     public bool AlwaysNormalizeBlocks { get; set; } = false;
     public string Language { get; set; } = "";
+    public Genesis.ThemeChoice? SelectedTheme { get; set; }
     public bool UseDalamudTheme { get; set; } = false;
     public bool IncludeChatTag { get; set; } = true;
     public bool SilenceHiddenLines { get; set; } = false;
@@ -275,6 +276,7 @@ public class Configuration : IPluginConfiguration
     public bool HideObtainedAlliedSeals { get; set; } = false;
     public bool HideObtainedCenturioSeals { get; set; } = false;
     public bool HideObtainedNuts { get; set; } = false;
+    public bool HideObtainedOccultCurrency { get; set; } = false;
     public bool HideObtainedVenture { get; set; } = false;
     public bool HideObtainedMaterials { get; set; } = false;
     public bool HideObtainedTribalCurrency { get; set; } = false;

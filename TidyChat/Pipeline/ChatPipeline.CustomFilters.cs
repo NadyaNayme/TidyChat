@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Dalamud.Game.Text.SeStringHandling.Payloads;
 using static TidyChat.TidyChatPlugin;
 using Flags = TidyChat.Utility.ChatFlags;
 namespace TidyChat.Pipeline;
@@ -42,12 +43,32 @@ internal sealed partial class ChatPipeline
         }
     }
 
+    internal PlayerName? DecidingFilter(RecentLine line)
+    {
+        if (Configuration.Whitelist.Count == 0)
+        {
+            return null;
+        }
+
+        var sender = new SeString(new TextPayload(line.Sender));
+        var message = new SeString(new TextPayload(line.Text));
+        var matches = Configuration.Whitelist.Where(entry =>
+            CustomFilterMatches(sender, entry, line.Channel, line.Text, line.Text, line.Text.ToLower(CultureInfo.CurrentCulture)) ||
+            AllowsPlayer(entry, sender, message)).ToList();
+        return matches.Find(entry => entry.AllowMessage) ??
+               Configuration.Whitelist.FirstOrDefault(entry => entry.IsLogMessageId && entry.GetLogMessageIds().Contains(line.Game.Id)) ??
+               matches.FirstOrDefault();
+    }
+
     private bool IsAboutAllowedPlayer(SeString sender, SeString message) =>
-        Configuration.Whitelist.Any(entry => entry.IsGlobalWhitelistPlayerEntry &&
-            ((Configuration.SentByWhitelistPlayer &&
-              string.Equals(sender.TextValue, entry.FirstName, StringComparison.Ordinal)) ||
-             (Configuration.TargetingWhitelistPlayer &&
-              message.TextValue.Contains(entry.FirstName, StringComparison.Ordinal))));
+        Configuration.Whitelist.Any(entry => AllowsPlayer(entry, sender, message));
+
+    private bool AllowsPlayer(PlayerName entry, SeString sender, SeString message) =>
+        entry.IsGlobalWhitelistPlayerEntry &&
+        ((Configuration.SentByWhitelistPlayer &&
+          string.Equals(sender.TextValue, entry.FirstName, StringComparison.Ordinal)) ||
+         (Configuration.TargetingWhitelistPlayer &&
+          message.TextValue.Contains(entry.FirstName, StringComparison.Ordinal)));
 
     internal static bool CustomFilterMatches(SeString sender, PlayerName entry, ChatType chatType,
         string rawTextValue, string extractedTextValue, string normalizedText)

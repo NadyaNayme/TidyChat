@@ -12,6 +12,14 @@ internal static partial class GameItems
     public const uint Venture = 21072;
     public const uint Nuts = 26533;
 
+    public static readonly uint[] OccultCrescentCurrencies =
+    [
+        45043, // Enlightenment Silver Piece
+        45044, // Enlightenment Gold Piece
+        51975, // Enlightenment Silver Obol
+        51976 // Enlightenment Gold Obol
+    ];
+
     private static Dictionary<uint, int> s_itemPosition = [];
 
     public static IReadOnlySet<uint> AetheryteTickets { get; private set; } = new HashSet<uint>();

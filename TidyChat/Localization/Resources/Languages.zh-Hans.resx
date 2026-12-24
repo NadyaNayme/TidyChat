@@ -1229,11 +1229,50 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   <data name="Section_Look_Display" xml:space="preserve">
     <value>显示</value>
   </data>
-  <data name="Setting_UseDalamudTheme" xml:space="preserve">
-    <value>使用 Dalamud 主题</value>
+  <data name="Preview_Title" xml:space="preserve">
+    <value>最近的消息</value>
   </data>
-  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
-    <value>用你自己的 Dalamud 主题颜色显示 Tidy Chat，而不是炭灰配红色。</value>
+  <data name="Preview_Examples" xml:space="preserve">
+    <value>尚无消息，先显示示例</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>点击一行可查看由什么决定它。带删除线的行已隐藏。</value>
+  </data>
+  <data name="Preview_Hidden" xml:space="preserve">
+    <value>已隐藏</value>
+  </data>
+  <data name="Preview_Shown" xml:space="preserve">
+    <value>已显示</value>
+  </data>
+  <data name="Preview_AlsoCovers" xml:space="preserve">
+    <value>同一选项还适用于：</value>
+  </data>
+  <data name="Preview_NoOption" xml:space="preserve">
+    <value>没有选项适用于此行。</value>
+  </data>
+  <data name="Preview_AlwaysShow" xml:space="preserve">
+    <value>始终显示此行</value>
+  </data>
+  <data name="Preview_AlwaysHide" xml:space="preserve">
+    <value>始终隐藏此行</value>
+  </data>
+  <data name="Preview_RemoveFilter" xml:space="preserve">
+    <value>移除我为此行添加的过滤器</value>
+  </data>
+  <data name="Preview_ByFilter" xml:space="preserve">
+    <value>此行由自定义过滤器决定。</value>
+  </data>
+  <data name="Preview_ByHistory" xml:space="preserve">
+    <value>最后一条因聊天记录设置被视为重复而隐藏。</value>
+  </data>
+  <data name="Preview_Open" xml:space="preserve">
+    <value>打开{0}</value>
+  </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0} 主题</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud 主题：使用你在 Dalamud 中设置的颜色</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>为改写的行添加 [TidyChat] 标签</value>
@@ -1416,7 +1455,7 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
     <value>PvP目标、胜利和计量条</value>
   </data>
   <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
-    <value>PvP击败和复活消息</value>
+    <value>击败和复活消息</value>
   </data>
   <data name="Section_Progress_DutyRewards" xml:space="preserve">
     <value>任务奖励</value>
@@ -1546,6 +1585,12 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
   </data>
   <data name="Setting_HideObtainedNuts_Help" xml:space="preserve">
     <value>你获得的怪物狩猎的战利品。</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency" xml:space="preserve">
+    <value>蜃景幻界新月岛银币和金币</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency_Help" xml:space="preserve">
+    <value>你在新月岛获得的银币和金币。</value>
   </data>
   <data name="Setting_HideObtainedClusters" xml:space="preserve">
     <value>惰性晶簇</value>

@@ -25,6 +25,7 @@ public enum ObtainMarker
     Materials,
     Elemental,
     Clusters,
+    OccultCrescent,
     OtherPlayer
 }
 

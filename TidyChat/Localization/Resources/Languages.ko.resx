@@ -1229,11 +1229,50 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   <data name="Section_Look_Display" xml:space="preserve">
     <value>표시</value>
   </data>
-  <data name="Setting_UseDalamudTheme" xml:space="preserve">
-    <value>Dalamud 테마 사용</value>
+  <data name="Preview_Title" xml:space="preserve">
+    <value>최근 메시지</value>
   </data>
-  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
-    <value>Tidy Chat을 짙은 회색과 빨간색 대신 사용 중인 Dalamud 테마의 색으로 표시합니다.</value>
+  <data name="Preview_Examples" xml:space="preserve">
+    <value>아직 표시된 메시지가 없어 예시를 보여줍니다</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>메시지를 클릭하면 무엇이 결정하는지 볼 수 있습니다. 취소선이 그어진 메시지는 숨겨집니다.</value>
+  </data>
+  <data name="Preview_Hidden" xml:space="preserve">
+    <value>숨김</value>
+  </data>
+  <data name="Preview_Shown" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="Preview_AlsoCovers" xml:space="preserve">
+    <value>같은 옵션이 적용되는 메시지:</value>
+  </data>
+  <data name="Preview_NoOption" xml:space="preserve">
+    <value>이 메시지에 해당하는 옵션이 없습니다.</value>
+  </data>
+  <data name="Preview_AlwaysShow" xml:space="preserve">
+    <value>이 메시지 항상 표시</value>
+  </data>
+  <data name="Preview_AlwaysHide" xml:space="preserve">
+    <value>이 메시지 항상 숨기기</value>
+  </data>
+  <data name="Preview_RemoveFilter" xml:space="preserve">
+    <value>이 메시지의 내 필터 제거</value>
+  </data>
+  <data name="Preview_ByFilter" xml:space="preserve">
+    <value>사용자 지정 필터가 이 메시지를 결정합니다.</value>
+  </data>
+  <data name="Preview_ByHistory" xml:space="preserve">
+    <value>마지막 메시지는 채팅 기록 설정에 따라 중복으로 숨겨졌습니다.</value>
+  </data>
+  <data name="Preview_Open" xml:space="preserve">
+    <value>{0} 열기</value>
+  </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0} 테마</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud 테마: Dalamud에서 설정한 색상</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>바뀐 줄에 [TidyChat] 태그 추가</value>
@@ -1416,7 +1455,7 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
     <value>PvP 목표, 승리 및 계기판</value>
   </data>
   <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
-    <value>PvP에서 쓰러뜨림 및 부활</value>
+    <value>쓰러뜨림 및 부활</value>
   </data>
   <data name="Section_Progress_DutyRewards" xml:space="preserve">
     <value>임무 보상</value>
@@ -1546,6 +1585,12 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
   </data>
   <data name="Setting_HideObtainedNuts_Help" xml:space="preserve">
     <value>획득한 마물 사냥 전리품입니다.</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency" xml:space="preserve">
+    <value>초승달 섬 은화와 금화</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency_Help" xml:space="preserve">
+    <value>초승달 섬에서 획득한 은화와 금화입니다.</value>
   </data>
   <data name="Setting_HideObtainedClusters" xml:space="preserve">
     <value>비활성 클러스터</value>

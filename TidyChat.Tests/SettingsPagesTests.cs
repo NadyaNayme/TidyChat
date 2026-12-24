@@ -31,7 +31,8 @@ public class SettingsPagesTests
         nameof(Configuration.DisableSelfChatHistory),
         nameof(Configuration.EnableChatHighlights),
         nameof(Configuration.SentByWhitelistPlayer),
-        nameof(Configuration.TargetingWhitelistPlayer)
+        nameof(Configuration.TargetingWhitelistPlayer),
+        nameof(Configuration.UseDalamudTheme)
     };
 
     private static string? Neutral(string key) => Languages.ResourceManager.GetString(key, CultureInfo.InvariantCulture);
@@ -194,11 +195,11 @@ public class SettingsPagesTests
     public void Counts_only_options_that_show_or_hide_a_line()
     {
         var config = new Configuration();
-        // 20 options, without "only from party members"
-        Assert.That(SettingsPages.CountLines(config, Page("Loot")), Is.EqualTo((12, 19)));
+        // 21 options, without "only from party members"
+        Assert.That(SettingsPages.CountLines(config, Page("Loot")), Is.EqualTo((13, 20)));
 
         config.HideObtainedGil = true;
-        Assert.That(SettingsPages.CountLines(config, Page("Loot")), Is.EqualTo((11, 19)));
+        Assert.That(SettingsPages.CountLines(config, Page("Loot")), Is.EqualTo((12, 20)));
 
         config.BetterMarketBoardSaleMessage = !config.BetterMarketBoardSaleMessage;
         Assert.That(SettingsPages.CountLines(config, Page("Retainers")), Is.EqualTo(SettingsPages.CountLines(new Configuration(), Page("Retainers"))));

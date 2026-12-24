@@ -153,7 +153,7 @@ internal static class SettingsSearch
 
     public static void Clear() => s_clearNextFrame = true;
 
-    public static void DrawSearchBar()
+    public static void DrawSearchBar(float width)
     {
         if (s_clearNextFrame)
         {
@@ -163,7 +163,7 @@ internal static class SettingsSearch
 
         var showClear = s_query.Length > 0;
 
-        ImGui.SetNextItemWidth(-1f);
+        ImGui.SetNextItemWidth(width);
         ImGui.InputTextWithHint("##settingsSearch", Languages.ConfigWindow_SearchPlaceholder, ref s_query, 256);
 
         if (!showClear)

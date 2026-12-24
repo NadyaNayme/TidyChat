@@ -2,6 +2,7 @@ using Dalamud.Interface.Utility;
 using Genesis;
 using System.Numerics;
 using System.Reflection;
+using TidyChat.Pipeline;
 namespace TidyChat.Settings.UI;
 
 internal sealed record SettingToggle(string Property, SettingToggle[]? Children = null, string? Mirror = null,
@@ -13,15 +14,27 @@ internal sealed record SettingExample(uint Id, string Text);
 
 internal sealed record SettingsPage(string Group, string Key, string[] Switches, SettingSection[] Sections);
 
+internal sealed record PageOptions(SettingToggle[] Toggles, string[] Properties);
+
 internal static partial class SettingsPages
 {
+    private static readonly string[] ExampleOptions =
+    [
+        nameof(Configuration.ShowLevelUps), nameof(Configuration.ShowEarnAchievement), nameof(Configuration.ShowQuestComplete),
+        nameof(Configuration.ShowOnlineStatus), nameof(Configuration.ShowCompletedVenture), nameof(Configuration.ShowLocationDiscovered),
+        nameof(Configuration.ShowVolumeControlMessages), nameof(Configuration.ShowGainPvpRank), nameof(Configuration.ShowJoinParty),
+        nameof(Configuration.ShowTrialMessages)
+    ];
+
+    private static readonly Dictionary<string, List<PageOptions>> OptionsByKind = new(StringComparer.Ordinal);
+    private static RecentLine[] s_exampleLines = [];
+
     public static readonly string[] Groups = ["Channels", "Content", "Tools"];
 
     private const int MaxExamples = 6;
     private const double HighlightSeconds = 2.0;
     private const float SwitchSpace = 46f;
     private const float MinColumnWidth = 250f;
-    private static readonly Vector4 Warning = new(1f, 0.78f, 0.25f, 1f);
 
     private static readonly Dictionary<string, PropertyInfo> BoolProperties =
         typeof(Configuration).GetProperties(BindingFlags.Instance | BindingFlags.Public)
@@ -71,7 +84,7 @@ internal static partial class SettingsPages
         }
     }
 
-    private static IEnumerable<SettingToggle> Flatten(SettingToggle toggle) =>
+    public static IEnumerable<SettingToggle> Flatten(SettingToggle toggle) =>
         new[] { toggle }.Concat((toggle.Children ?? []).SelectMany(Flatten));
 
     public static void Focus(string pageKey, string? property)
@@ -145,6 +158,63 @@ internal static partial class SettingsPages
             ExampleCache[property] = examples;
         }
         return examples;
+    }
+
+    public static IReadOnlyList<RecentLine> ExampleLines()
+    {
+        if (s_exampleLines.Length == 0 && LogMessageCatalog.IsLoaded)
+        {
+            s_exampleLines = [.. ExampleOptions.Select(ExampleLineOf).OfType<RecentLine>()];
+        }
+        return s_exampleLines;
+    }
+
+    private static RecentLine? ExampleLineOf(string property)
+    {
+        foreach (var rule in RulesFor(property).Where(rule => rule.When is null && rule.ObtainMarker is ObtainMarker.None))
+        {
+            foreach (var id in rule.LogMessageIds ?? [])
+            {
+                var game = new GameMessage(id, [], XivChatRelationKind.LocalPlayer, XivChatRelationKind.None);
+                if (LogMessageCatalog.IsDistinctive(id) && LogMessageCatalog.ExampleLine(id) is { } text &&
+                    NumberDecider.OptionNames(game, rule.Channel, text) is [var only] && string.Equals(only, rule.Name, StringComparison.Ordinal))
+                {
+                    return new(game, rule.Channel, string.Empty, text, RecentLines.KindOf(game, rule.Channel, [only]));
+                }
+            }
+        }
+        return null;
+    }
+
+    public static List<PageOptions> OptionsFor(RecentLine line)
+    {
+        if (OptionsByKind.TryGetValue(line.Kind, out var known))
+        {
+            return known;
+        }
+
+        var names = NumberDecider.OptionNames(line.Game, line.Channel, line.Text)
+            .SelectMany(name => new[] { name, name.StartsWith("Show", StringComparison.Ordinal) ? "Hide" + name[4..] : name })
+            .ToHashSet(StringComparer.Ordinal);
+        List<PageOptions> options = [];
+        foreach (var page in All)
+        {
+            SettingToggle[] toggles = [.. page.Sections.SelectMany(section => section.Toggles).Select(toggle => Only(toggle, names)).OfType<SettingToggle>()];
+            if (toggles.Length > 0)
+            {
+                options.Add(new(toggles, [.. toggles.SelectMany(Flatten).Select(toggle => toggle.Property).Where(names.Contains)]));
+            }
+        }
+        OptionsByKind[line.Kind] = options;
+        return options;
+    }
+
+    private static SettingToggle? Only(SettingToggle toggle, HashSet<string> names)
+    {
+        SettingToggle[] children = [.. (toggle.Children ?? []).Select(child => Only(child, names)).OfType<SettingToggle>()];
+        return children.Length > 0 ? toggle with { Children = children }
+            : names.Contains(toggle.Property) ? toggle with { Children = null }
+            : null;
     }
 
     public static bool IsFiltered(Configuration configuration, SettingsPage page) =>
@@ -239,12 +309,12 @@ internal static partial class SettingsPages
         ImGuiHelpers.ScaledDummy(0f, 4f);
     }
 
-    private static void DrawChannelSwitch(Configuration configuration, string property)
+    public static void DrawChannelSwitch(Configuration configuration, string property)
     {
         DrawSwitch(configuration, property);
         if (!IsTicked(configuration, property))
         {
-            ImGui.TextColored(Warning, Text("Settings_SwitchOffNote"));
+            ImGui.TextColored(Theme.Warning, Text("Settings_SwitchOffNote"));
         }
     }
 
@@ -263,7 +333,7 @@ internal static partial class SettingsPages
         DrawHighlight(property);
     }
 
-    private static void DrawToggle(Configuration configuration, SettingToggle toggle, bool parentTicked)
+    public static void DrawToggle(Configuration configuration, SettingToggle toggle, bool parentTicked)
     {
         var ticked = IsTicked(configuration, toggle.Property);
         var (switches, allGated) = Gating(toggle);
@@ -319,7 +389,7 @@ internal static partial class SettingsPages
         OptionalText($"Setting_{property}_Help") ??
         Examples(property).Lines.FirstOrDefault(line => !IsSharedNumber(property, line.Id))?.Text;
 
-    private static string Fit(string text, float width)
+    public static string Fit(string text, float width)
     {
         text = text.ReplaceLineEndings(" ");
         if (ImGui.CalcTextSize(text).X <= width)
@@ -364,7 +434,7 @@ internal static partial class SettingsPages
         }
         foreach (var off in offSwitches)
         {
-            ImGui.TextColored(Warning, string.Format(CultureInfo.CurrentCulture, Text("Settings_ChannelOffNote"), Label(off)));
+            ImGui.TextColored(Theme.Warning, string.Format(CultureInfo.CurrentCulture, Text("Settings_ChannelOffNote"), Label(off)));
         }
         if (examples.Length > 0)
         {
@@ -391,7 +461,7 @@ internal static partial class SettingsPages
             ImGui.TextDisabled(Text("Settings_NumbersHint"));
             if (examples.Select(example => example.Id).Concat(otherIds).Any(id => IsSharedNumber(property, id)))
             {
-                ImGui.TextColored(Warning, Text("Settings_SharedNumbersHint"));
+                ImGui.TextColored(Theme.Warning, Text("Settings_SharedNumbersHint"));
             }
         }
         ImGui.PopTextWrapPos();

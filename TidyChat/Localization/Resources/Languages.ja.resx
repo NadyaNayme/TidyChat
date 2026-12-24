@@ -1088,11 +1088,50 @@
   <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
     <value>カスタムエモートをフィルター</value>
   </data>
-  <data name="Setting_UseDalamudTheme" xml:space="preserve">
-    <value>Dalamudのテーマを使う</value>
+  <data name="Preview_Title" xml:space="preserve">
+    <value>最近の行</value>
   </data>
-  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
-    <value>Tidy Chatをチャコールグレーと赤ではなく、お使いのDalamudテーマの色で表示します。</value>
+  <data name="Preview_Examples" xml:space="preserve">
+    <value>まだ何も表示されていないため、例を表示しています</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>行をクリックすると、何で決まっているかが分かります。取り消し線の行は非表示です。</value>
+  </data>
+  <data name="Preview_Hidden" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="Preview_Shown" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Preview_AlsoCovers" xml:space="preserve">
+    <value>同じ設定が適用される行:</value>
+  </data>
+  <data name="Preview_NoOption" xml:space="preserve">
+    <value>この行に対応する設定はありません。</value>
+  </data>
+  <data name="Preview_AlwaysShow" xml:space="preserve">
+    <value>この行を常に表示</value>
+  </data>
+  <data name="Preview_AlwaysHide" xml:space="preserve">
+    <value>この行を常に非表示</value>
+  </data>
+  <data name="Preview_RemoveFilter" xml:space="preserve">
+    <value>この行のフィルターを削除</value>
+  </data>
+  <data name="Preview_ByFilter" xml:space="preserve">
+    <value>この行はカスタムフィルターで決まっています。</value>
+  </data>
+  <data name="Preview_ByHistory" xml:space="preserve">
+    <value>最後の行は、チャット履歴の設定により重複として非表示になりました。</value>
+  </data>
+  <data name="Preview_Open" xml:space="preserve">
+    <value>{0}を開く</value>
+  </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0}テーマ</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamudテーマ：Dalamudで設定した色</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>書き換えた行に[TidyChat]タグを付ける</value>
@@ -1191,7 +1230,7 @@
     <value>PvPの目標・戦略目標地・ゲージ</value>
   </data>
   <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
-    <value>PvPの撃破と復活</value>
+    <value>撃破と復活</value>
   </data>
   <data name="Setting_ShowFirstClearAward" xml:space="preserve">
     <value>未制覇メンバーのボーナス</value>
@@ -1264,6 +1303,12 @@
   </data>
   <data name="Setting_HideObtainedNuts" xml:space="preserve">
     <value>モブハントの戦利品</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency" xml:space="preserve">
+    <value>クレセントアイルの銀貨と金貨</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency_Help" xml:space="preserve">
+    <value>入手した十二都市の銀貨、金貨、白銀貨、白金貨です。</value>
   </data>
   <data name="Setting_HideObtainedClusters" xml:space="preserve">
     <value>不活性クラスター</value>

@@ -1088,11 +1088,50 @@
   <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
     <value>Filtrer les emotes personnalisées</value>
   </data>
-  <data name="Setting_UseDalamudTheme" xml:space="preserve">
-    <value>Utiliser le thème de Dalamud</value>
+  <data name="Preview_Title" xml:space="preserve">
+    <value>Lignes récentes</value>
   </data>
-  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
-    <value>Affiche Tidy Chat avec les couleurs de votre thème Dalamud au lieu du gris anthracite et du rouge.</value>
+  <data name="Preview_Examples" xml:space="preserve">
+    <value>Exemples en attendant une ligne</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>Cliquez sur une ligne pour voir ce qui la contrôle. Les lignes barrées sont masquées.</value>
+  </data>
+  <data name="Preview_Hidden" xml:space="preserve">
+    <value>Masquée</value>
+  </data>
+  <data name="Preview_Shown" xml:space="preserve">
+    <value>Affichée</value>
+  </data>
+  <data name="Preview_AlsoCovers" xml:space="preserve">
+    <value>La même option concerne aussi :</value>
+  </data>
+  <data name="Preview_NoOption" xml:space="preserve">
+    <value>Aucune option ne concerne cette ligne.</value>
+  </data>
+  <data name="Preview_AlwaysShow" xml:space="preserve">
+    <value>Toujours afficher cette ligne</value>
+  </data>
+  <data name="Preview_AlwaysHide" xml:space="preserve">
+    <value>Toujours masquer cette ligne</value>
+  </data>
+  <data name="Preview_RemoveFilter" xml:space="preserve">
+    <value>Retirer mon filtre pour cette ligne</value>
+  </data>
+  <data name="Preview_ByFilter" xml:space="preserve">
+    <value>Un filtre personnalisé contrôle cette ligne.</value>
+  </data>
+  <data name="Preview_ByHistory" xml:space="preserve">
+    <value>La dernière a été masquée comme répétition, par votre réglage d'historique du chat.</value>
+  </data>
+  <data name="Preview_Open" xml:space="preserve">
+    <value>Ouvrir {0}</value>
+  </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>Thème {0}</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Thème Dalamud : les couleurs choisies dans Dalamud</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>Ajouter la balise [TidyChat] aux lignes reformulées</value>
@@ -1191,7 +1230,7 @@
     <value>Objectifs, points névralgiques et jauges JcJ</value>
   </data>
   <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
-    <value>Défaites et réanimations en JcJ</value>
+    <value>Défaites et réanimations</value>
   </data>
   <data name="Setting_ShowFirstClearAward" xml:space="preserve">
     <value>Bonus de première réussite d'un équipier</value>
@@ -1264,6 +1303,12 @@
   </data>
   <data name="Setting_HideObtainedNuts" xml:space="preserve">
     <value>Insignes de chasse</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency" xml:space="preserve">
+    <value>Pièces de l'île de Lunule</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency_Help" xml:space="preserve">
+    <value>Les pièces d'argent, d'or, de nickel et de platine des douze cités que vous recevez.</value>
   </data>
   <data name="Setting_HideObtainedClusters" xml:space="preserve">
     <value>Agrégats inactifs</value>

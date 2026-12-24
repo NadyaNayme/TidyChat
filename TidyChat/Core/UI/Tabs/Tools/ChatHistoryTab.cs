@@ -1,5 +1,4 @@
 using Genesis;
-using System.Numerics;
 namespace TidyChat.Settings.Tabs;
 
 internal static class ChatHistoryTab
@@ -33,7 +32,7 @@ internal static class ChatHistoryTab
 
         if (configuration.ChatHistoryLength > 50)
         {
-            ImGui.TextColored(new Vector4(1f, 0.78f, 0.25f, 1f), Languages.ChatHistoryTab_LengthOfChatHistoryWarningMessage);
+            ImGui.TextColored(Theme.Warning, Languages.ChatHistoryTab_LengthOfChatHistoryWarningMessage);
         }
 
         var chatHistoryTimer = configuration.ChatHistoryTimer;

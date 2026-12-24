@@ -14,6 +14,7 @@ using System.Text.Json.Nodes;
 using TidyChat.Data;
 using TidyChat.Pipeline;
 using TidyChat.Settings;
+using TidyChat.Settings.UI;
 using TidyChat.Utility;
 namespace TidyChat.Tests;
 
@@ -28,6 +29,7 @@ public class CorpusReplayTests
 
     private static Lumina.Excel.ExcelSheet<LogMessage>? s_messages;
     private static GameMessage? s_lastMessage;
+    private static ChatPipeline? s_pipeline;
     private static Configuration s_config = new();
     private ClientLanguage _language;
     private Func<long> _clock = null!;
@@ -111,6 +113,24 @@ public class CorpusReplayTests
             NumberDecider.Decide(new GameMessage(id, values, source, XivChatRelationKind.None), channel, config).Action;
     }
 
+    [TestCase(45043)]
+    [TestCase(45044)]
+    [TestCase(51975)]
+    [TestCase(51976)]
+    public void Occult_Crescent_currency_follows_its_option(int item)
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(Decide(item, new Configuration { HideObtainedOccultCurrency = true }), Is.EqualTo(VerdictAction.Block), "hidden");
+            Assert.That(Decide(item, new Configuration { ShowObtainedItems = false }), Is.EqualTo(VerdictAction.Allow), "shown");
+            Assert.That(Decide(18812, new Configuration { HideObtainedOccultCurrency = true }), Is.EqualTo(VerdictAction.Allow), "other loot");
+        });
+
+        static VerdictAction Decide(int item, Configuration config) =>
+            NumberDecider.Decide(new GameMessage(751, [item, 17], XivChatRelationKind.LocalPlayer, XivChatRelationKind.None),
+                ChatType.LootNotice, config).Action;
+    }
+
     [TestCase(64u, true, false)]
     [TestCase(64u, false, true)]
     [TestCase(1355u, true, true)]
@@ -179,6 +199,135 @@ public class CorpusReplayTests
                      (p.Name.StartsWith("Show", StringComparison.Ordinal) || p.Name.StartsWith("Hide", StringComparison.Ordinal))))
         {
             option.SetValue(config, new Random(option.Name.Aggregate(seed, (hash, c) => unchecked((hash * 31) + c))).Next(2) == 0);
+        }
+    }
+
+    [Test]
+    public void The_preview_crosses_out_what_chat_hides()
+    {
+        var wrong = new List<string>();
+        var compared = 0;
+        foreach (var seed in new[] { 0, 1, 2, 3 })
+        {
+            foreach (var path in CorpusFiles())
+            {
+                ReplayChat(path, config =>
+                {
+                    Shuffle(config, seed);
+                    config.ChatHistoryFilter = false;
+                    foreach (var channelSwitch in seed == 0 ? [] : SettingsPages.All.SelectMany(page => page.Switches))
+                    {
+                        typeof(Configuration).GetProperty(channelSwitch)!.SetValue(config, new Random(seed + channelSwitch.Length).Next(3) > 0);
+                    }
+                    foreach (var rewrite in typeof(Configuration).GetProperties().Where(p => p.PropertyType == typeof(bool) && p.Name.StartsWith("Better", StringComparison.Ordinal)))
+                    {
+                        rewrite.SetValue(config, false);
+                    }
+                }, (row, _, message) =>
+                {
+                    if (s_lastMessage is not { } game || s_pipeline!.Recent.Newest is not [var newest, ..] ||
+                        !ReferenceEquals(newest.Game.Values, game.Values))
+                    {
+                        return;
+                    }
+                    compared++;
+                    if (s_pipeline.HidesNow(newest) != message.IsHandled)
+                    {
+                        wrong.Add($"seed={seed} #{game.Id} {newest.Channel} hidden={message.IsHandled} {(string)row["text"]!}");
+                    }
+                });
+            }
+        }
+        Assert.That(compared, Is.GreaterThan(1000));
+        Assert.That(wrong, Is.Empty, $"{wrong.Count} of {compared}\n{string.Join("\n", wrong.Distinct().Take(30))}");
+    }
+
+    [Test]
+    public void The_options_shown_for_a_line_decide_it()
+    {
+        Dictionary<string, RecentLine> lines = new(StringComparer.Ordinal);
+        foreach (var path in CorpusFiles())
+        {
+            ReplayChat(path, null, (_, _, _) =>
+            {
+                foreach (var line in s_pipeline!.Recent.Newest.Take(1))
+                {
+                    lines.TryAdd(line.Kind, line);
+                }
+            });
+        }
+
+        var wrong = new List<string>();
+        var covered = 0;
+        foreach (var line in lines.Values)
+        {
+            var options = SettingsPages.OptionsFor(line).SelectMany(page => page.Toggles).ToList();
+            if (options.Count == 0)
+            {
+                continue;
+            }
+            covered++;
+            var switches = options.SelectMany(SettingsPages.Flatten).ToList();
+            foreach (var property in SettingsPages.OptionsFor(line).SelectMany(page => page.Properties))
+            {
+                var matters = new[] { true, false }.Any(rest =>
+                {
+                    var on = new Configuration();
+                    var off = new Configuration();
+                    foreach (var option in switches)
+                    {
+                        var isIt = string.Equals(option.Property, property, StringComparison.Ordinal);
+                        SettingsPages.SetTicked(on, option, isIt || rest || option.Children is not null);
+                        SettingsPages.SetTicked(off, option, !isIt && (rest || option.Children is not null));
+                    }
+                    return new ChatPipeline { Configuration = on }.HidesNow(line) != new ChatPipeline { Configuration = off }.HidesNow(line);
+                });
+                if (!matters)
+                {
+                    wrong.Add($"{line.Kind} {property} changes nothing: {line.Text}");
+                }
+            }
+            foreach (var ticked in new[] { true, false })
+            {
+                var config = new Configuration { BetterCommendationMessage = false };
+                foreach (var option in options)
+                {
+                    Set(config, option, ticked);
+                }
+                if (new ChatPipeline { Configuration = config }.HidesNow(line) == ticked)
+                {
+                    wrong.Add($"{line.Kind} {(ticked ? "hidden while ticked" : "shown while unticked")}: {line.Text}");
+                }
+            }
+        }
+        TestContext.Out.WriteLine($"{covered} of {lines.Count} kinds have an option");
+        Assert.That(covered, Is.GreaterThan(50));
+        Assert.That(wrong, Is.Empty, string.Join("\n", wrong));
+
+        static void Set(Configuration config, SettingToggle toggle, bool ticked)
+        {
+            SettingsPages.SetTicked(config, toggle, ticked && !toggle.Property.StartsWith("Better", StringComparison.Ordinal));
+            foreach (var child in toggle.Children ?? [])
+            {
+                Set(config, child, ticked);
+            }
+        }
+    }
+
+    [Test]
+    public void Example_lines_follow_their_option()
+    {
+        var lines = SettingsPages.ExampleLines();
+        Assert.That(lines, Has.Count.GreaterThanOrEqualTo(6), string.Join("\n", lines.Select(line => line.Text)));
+        foreach (var line in lines)
+        {
+            var toggle = SettingsPages.OptionsFor(line).Single().Toggles.Single();
+            foreach (var ticked in new[] { true, false })
+            {
+                var config = new Configuration();
+                SettingsPages.SetTicked(config, toggle, ticked);
+                Assert.That(new ChatPipeline { Configuration = config }.HidesNow(line), Is.EqualTo(!ticked), $"{toggle.Property}: {line.Text}");
+            }
         }
     }
 
@@ -272,6 +421,7 @@ public class CorpusReplayTests
             plugin._serverAnnouncementLoginGraceEnd =
                 (bool?)row["loginWindow"] == true ? DateTime.MaxValue : DateTime.MinValue;
             s_lastMessage = NextMessage(queue, message, text);
+            s_pipeline = plugin;
             plugin.HandleChat(message, text, extracted, s_lastMessage);
             onChat(row, lineNumber, message);
         }

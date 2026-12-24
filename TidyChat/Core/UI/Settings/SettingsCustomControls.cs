@@ -1,6 +1,7 @@
 using Dalamud.Interface.Utility;
 using Genesis;
 using System.Diagnostics;
+using TidyChat.Pipeline;
 using TidyChat.Settings.Tabs;
 namespace TidyChat.Settings.UI;
 
@@ -148,6 +149,21 @@ internal static class SettingsCustomControls
                 DrawShownById(configuration, configuration.HideTribalCurrencyById, currency.RowId, currency.Name);
             }
             ImGui.Unindent();
+        }
+    }
+
+    public static bool IsCurrency(RecentLine line) =>
+        NumberDecider.TomestoneIn(line.Game, line.Channel) is not null || NumberDecider.TribalCurrencyIn(line.Game, line.Channel) is not null;
+
+    public static void Currency(Configuration configuration, RecentLine line)
+    {
+        if (NumberDecider.TomestoneIn(line.Game, line.Channel) is { } tomestone)
+        {
+            DrawShownById(configuration, configuration.HideTomestoneById, tomestone.RowId, tomestone.Name);
+        }
+        else if (NumberDecider.TribalCurrencyIn(line.Game, line.Channel) is { } tribal)
+        {
+            DrawShownById(configuration, configuration.HideTribalCurrencyById, tribal.RowId, tribal.Name);
         }
     }
 

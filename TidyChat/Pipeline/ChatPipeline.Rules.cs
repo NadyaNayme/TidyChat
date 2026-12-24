@@ -22,9 +22,13 @@ internal sealed partial class ChatPipeline
     {
         if (!ChannelFilterOff(chatType))
         {
-            ApplyFilterOverrides(message, chatType, ref isHandled, game);
+            ApplyFilterOverrides(message.Sender.TextValue, chatType, ref isHandled, game);
         }
         CheckChatHistory(message, chatType, ref isHandled, rulesMatched);
+        if (game is not null && rulesMatched.Contains("ChatHistory", StringComparer.Ordinal) && Recent.Newest is [var newest, ..])
+        {
+            newest.HiddenAsRepeat = true;
+        }
         var handledBeforeWhitelist = isHandled;
         ApplyWhitelist(message, chatType, rawTextValue, extractedTextValue, normalizedText, ref isHandled);
         if (handledBeforeWhitelist != isHandled)
@@ -70,13 +74,13 @@ internal sealed partial class ChatPipeline
         (chatType is ChatType.Gathering or ChatType.GatheringSystem && !Configuration.FilterGatheringSpam) ||
         (chatType is ChatType.Crafting && !Configuration.FilterCraftingSpam);
 
-    private void ApplyFilterOverrides(IHandleableChatMessage message, ChatType chatType, ref bool isHandled, GameMessage? game)
+    private void ApplyFilterOverrides(string sender, ChatType chatType, ref bool isHandled, GameMessage? game)
     {
         // custom emotes have no message behind them, only the name
         var isMine = game is { } emote
             ? emote.Source is XivChatRelationKind.LocalPlayer
             : Configuration.PlayerName.Length > 0 &&
-              string.Equals(message.Sender.TextValue, Configuration.PlayerName, StringComparison.Ordinal);
+              string.Equals(sender, Configuration.PlayerName, StringComparison.Ordinal);
         if (chatType is ChatType.StandardEmote or ChatType.CustomEmote && isMine)
         {
             isHandled = !Configuration.ShowSelfUsedEmotes;

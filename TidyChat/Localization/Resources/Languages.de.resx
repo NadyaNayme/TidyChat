@@ -1134,11 +1134,50 @@
   <data name="Setting_FilterCustomEmoteChannel" xml:space="preserve">
     <value>Benutzerdefinierte Emotes filtern</value>
   </data>
-  <data name="Setting_UseDalamudTheme" xml:space="preserve">
-    <value>Dalamud-Design verwenden</value>
+  <data name="Preview_Title" xml:space="preserve">
+    <value>Letzte Zeilen</value>
   </data>
-  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
-    <value>Zeigt Tidy Chat in den Farben deines eigenen Dalamud-Designs statt in Anthrazit und Rot.</value>
+  <data name="Preview_Examples" xml:space="preserve">
+    <value>Beispiele, bis etwas erscheint</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>Klicke auf eine Zeile, um zu sehen, was über sie entscheidet. Durchgestrichene Zeilen sind ausgeblendet.</value>
+  </data>
+  <data name="Preview_Hidden" xml:space="preserve">
+    <value>Ausgeblendet</value>
+  </data>
+  <data name="Preview_Shown" xml:space="preserve">
+    <value>Angezeigt</value>
+  </data>
+  <data name="Preview_AlsoCovers" xml:space="preserve">
+    <value>Dieselbe Option gilt auch für:</value>
+  </data>
+  <data name="Preview_NoOption" xml:space="preserve">
+    <value>Für diese Zeile gibt es keine Option.</value>
+  </data>
+  <data name="Preview_AlwaysShow" xml:space="preserve">
+    <value>Diese Zeile immer anzeigen</value>
+  </data>
+  <data name="Preview_AlwaysHide" xml:space="preserve">
+    <value>Diese Zeile immer ausblenden</value>
+  </data>
+  <data name="Preview_RemoveFilter" xml:space="preserve">
+    <value>Meinen Filter für diese Zeile entfernen</value>
+  </data>
+  <data name="Preview_ByFilter" xml:space="preserve">
+    <value>Ein eigener Filter entscheidet über diese Zeile.</value>
+  </data>
+  <data name="Preview_ByHistory" xml:space="preserve">
+    <value>Die letzte wurde als Wiederholung ausgeblendet, durch deine Chatverlauf-Einstellung.</value>
+  </data>
+  <data name="Preview_Open" xml:space="preserve">
+    <value>{0} öffnen</value>
+  </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0}-Design</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud-Design: deine Farben aus Dalamud</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>Umgeschriebene Zeilen mit [TidyChat] markieren</value>
@@ -1237,7 +1276,7 @@
     <value>PvP-Ziele, Triumphpunkte und Anzeigen</value>
   </data>
   <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
-    <value>PvP-Niederlagen und Wiederbelebungen</value>
+    <value>Niederlagen und Wiederbelebungen</value>
   </data>
   <data name="Setting_ShowFirstClearAward" xml:space="preserve">
     <value>Bonus für den Erstabschluss eines Mitglieds</value>
@@ -1310,6 +1349,12 @@
   </data>
   <data name="Setting_HideObtainedNuts" xml:space="preserve">
     <value>Kupo-Trophäen</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency" xml:space="preserve">
+    <value>Silber- und Goldmünzen aus Kreszentia</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency_Help" xml:space="preserve">
+    <value>Silber-, Gold-, Weißsilber- und Weißgoldmünzen der Zwölf Städte, die du erhältst.</value>
   </data>
   <data name="Setting_HideObtainedClusters" xml:space="preserve">
     <value>Zerbrochene Polykristalle</value>

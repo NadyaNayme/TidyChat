@@ -1201,11 +1201,50 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   <data name="Section_Look_Display" xml:space="preserve">
     <value>Display</value>
   </data>
-  <data name="Setting_UseDalamudTheme" xml:space="preserve">
-    <value>Use Dalamud theme</value>
+  <data name="Preview_Title" xml:space="preserve">
+    <value>Recent lines</value>
   </data>
-  <data name="Setting_UseDalamudTheme_Help" xml:space="preserve">
-    <value>Shows Tidy Chat in the colors of your own Dalamud theme instead of its charcoal and red.</value>
+  <data name="Preview_Examples" xml:space="preserve">
+    <value>Examples until something prints</value>
+  </data>
+  <data name="Preview_Hint" xml:space="preserve">
+    <value>Click a line to see what decides it. Crossed-out lines are hidden.</value>
+  </data>
+  <data name="Preview_Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Preview_Shown" xml:space="preserve">
+    <value>Shown</value>
+  </data>
+  <data name="Preview_AlsoCovers" xml:space="preserve">
+    <value>The same option also covers:</value>
+  </data>
+  <data name="Preview_NoOption" xml:space="preserve">
+    <value>No option covers this line.</value>
+  </data>
+  <data name="Preview_AlwaysShow" xml:space="preserve">
+    <value>Always show this line</value>
+  </data>
+  <data name="Preview_AlwaysHide" xml:space="preserve">
+    <value>Always hide this line</value>
+  </data>
+  <data name="Preview_RemoveFilter" xml:space="preserve">
+    <value>Remove my filter for this line</value>
+  </data>
+  <data name="Preview_ByFilter" xml:space="preserve">
+    <value>A custom filter decides this line.</value>
+  </data>
+  <data name="Preview_ByHistory" xml:space="preserve">
+    <value>The last one was hidden as a repeat, by your chat history setting.</value>
+  </data>
+  <data name="Preview_Open" xml:space="preserve">
+    <value>Open {0}</value>
+  </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0} theme</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud theme: the colors you set in Dalamud</value>
   </data>
   <data name="Setting_IncludeChatTag" xml:space="preserve">
     <value>Add a [TidyChat] tag to lines it rewrites</value>
@@ -1388,7 +1427,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>PvP objectives, triumphs and gauges</value>
   </data>
   <data name="Setting_ShowPvpCombatMessages" xml:space="preserve">
-    <value>PvP defeats and revivals</value>
+    <value>Defeats and revivals</value>
   </data>
   <data name="Section_Progress_DutyRewards" xml:space="preserve">
     <value>Duty rewards</value>
@@ -1518,6 +1557,12 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
   </data>
   <data name="Setting_HideObtainedNuts_Help" xml:space="preserve">
     <value>Sacks of Nuts you receive.</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency" xml:space="preserve">
+    <value>Occult Crescent silver and gold</value>
+  </data>
+  <data name="Setting_HideObtainedOccultCurrency_Help" xml:space="preserve">
+    <value>Enlightenment silver and gold pieces and obols you receive.</value>
   </data>
   <data name="Setting_HideObtainedClusters" xml:space="preserve">
     <value>Cracked clusters</value>

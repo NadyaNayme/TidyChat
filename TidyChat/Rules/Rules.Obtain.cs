@@ -226,6 +226,15 @@ public static partial class Rules
             Setting = c => c.HideObtainedNuts,
             Kind = RuleKind.Hide,
             LogMessageIds = [5202],
+        },
+        new()
+        {
+            Name = "HideObtainedOccultCurrency",
+            Channel = ChatType.LootNotice,
+            Setting = c => c.HideObtainedOccultCurrency,
+            Kind = RuleKind.Hide,
+            LogMessageIds = LogMessageCatalog.SharedObtainTemplateIds,
+            ObtainMarker = ObtainMarker.OccultCrescent
         }
     ];
 

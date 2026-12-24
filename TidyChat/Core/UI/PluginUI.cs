@@ -3,6 +3,7 @@ using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using Genesis;
 using System.Diagnostics;
+using System.Globalization;
 using System.Numerics;
 using System.Reflection;
 using TidyChat.Settings.Search;
@@ -15,6 +16,7 @@ internal class PluginUI : ThemedWindow, IDisposable
     private const float MinContentWidth = 380f;
     private const float BarWidth = 90f;
     private const float TopicGap = 8f;
+    private const float MinTopicsHeight = 120f;
 
     private const string WindowId = "TidyChat";
 
@@ -44,6 +46,7 @@ internal class PluginUI : ThemedWindow, IDisposable
     };
 
     private readonly Configuration configuration;
+    private readonly ChatPreview preview;
     private string? cachedCultureName;
 
     private float cachedLayoutScale = -1f;
@@ -53,7 +56,8 @@ internal class PluginUI : ThemedWindow, IDisposable
     public PluginUI(Configuration configuration) : base($"Tidy Chat###{WindowId}")
     {
         this.configuration = configuration;
-        Theme.SetLook(TidyChatLook.Look);
+        preview = new(configuration);
+        Theme.SetPunishLook(null);
         Size = new Vector2(720f, 800f);
         SizeCondition = ImGuiCond.FirstUseEver;
 
@@ -87,9 +91,10 @@ internal class PluginUI : ThemedWindow, IDisposable
 
     public override void PreDraw()
     {
-        if (Theme.UseDalamudTheme != configuration.UseDalamudTheme)
+        var theme = configuration.SelectedTheme ?? (configuration.UseDalamudTheme ? ThemeChoice.Dalamud : ThemeChoice.Kage);
+        if (Theme.Choice != theme)
         {
-            Theme.UseDalamudTheme = configuration.UseDalamudTheme;
+            Theme.Choice = theme;
             InvalidateLayoutCache();
         }
 
@@ -105,18 +110,13 @@ internal class PluginUI : ThemedWindow, IDisposable
     {
         DrawTitleBarVersion(TitleBarButtons.Count, AllowPinning || AllowClickthrough);
 
-        SettingsSearch.DrawSearchBar();
+        DrawThemeDots();
+        SettingsSearch.DrawSearchBar(Widgets.Available - Widgets.ThemeDotsWidth - (ImGui.GetStyle().ItemSpacing.X * 2f));
         ImGui.Spacing();
 
         if (SettingsSearch.IsActive || !string.Equals(openPage?.Key, "CustomFilters", StringComparison.Ordinal))
         {
             WhitelistTab.CommitPending(configuration);
-        }
-
-        if (SettingsSearch.IsActive)
-        {
-            SettingsSearchIndex.DrawResults();
-            return;
         }
 
         if (SettingsPages.RequestedPage is { } requested)
@@ -126,7 +126,15 @@ internal class PluginUI : ThemedWindow, IDisposable
             SettingsPages.RequestedPage = null;
         }
 
-        using var topics = ImRaii.Child("##tidychatTopics");
+        preview.Draw(TidyChatPlugin.Instance!._chat, SettingsSearch.IsActive, openPage?.Key);
+
+        if (SettingsSearch.IsActive)
+        {
+            SettingsSearchIndex.DrawResults();
+            return;
+        }
+
+        using var topics = ImRaii.Child("##tidychatTopics", new Vector2(0f, Math.Max(ImGui.GetContentRegionAvail().Y, MinTopicsHeight * ImGuiHelpers.GlobalScale)));
         using (ImRaii.PushColor(ImGuiCol.Text, Theme.Colors.Muted))
         {
             ImGui.TextWrapped(SettingsPages.Text("Settings_TickMeansShows"));
@@ -136,6 +144,22 @@ internal class PluginUI : ThemedWindow, IDisposable
             DrawGroup(group);
         }
         SettingsCustomControls.Footer(configuration);
+    }
+
+    private void DrawThemeDots()
+    {
+        var start = ImGui.GetCursorPos();
+        ImGui.SetCursorPos(new(start.X + Widgets.Available - Widgets.ThemeDotsWidth, start.Y + (5f * ImGuiHelpers.GlobalScale)));
+        if (Widgets.ThemeDots(choice => choice == ThemeChoice.Dalamud
+                ? SettingsPages.Text("DalamudThemeTooltip")
+                : string.Format(CultureInfo.CurrentCulture, SettingsPages.Text("ThemeTooltip"), choice)))
+        {
+            configuration.SelectedTheme = Theme.Choice;
+            configuration.OnSettingChanged();
+            InvalidateLayoutCache();
+        }
+
+        ImGui.SetCursorPos(start);
     }
 
     private void DrawGroup(string group)
@@ -195,14 +219,14 @@ internal class PluginUI : ThemedWindow, IDisposable
         ImGui.SetCursorPos(new(start.X + left, textY));
         using (ImRaii.PushFont(UiBuilder.IconFont))
         {
-            ImGui.TextColored(isOpen ? Theme.Colors.Accent.Bright : Theme.Colors.Muted,
+            ImGui.TextColored(isOpen ? Theme.Colors.Accent.Main : Theme.Colors.Muted,
                 (isOpen ? FontAwesomeIcon.AngleDown : FontAwesomeIcon.AngleRight).ToIconString());
         }
         left += ChevronWidth;
         Widgets.DrawIconTile(PageIcons[page.Key], screen + new Vector2(left, (height - tile) / 2f), tile, isOpen ? 1f : 0f);
         left += tile + TopicGap * scale;
         ImGui.SetCursorPos(new(start.X + left, textY));
-        ImGui.TextColored(isOpen ? Theme.Colors.Accent.Bright : Theme.Colors.Text, SettingsPages.Text("Page_" + page.Key));
+        ImGui.TextColored(isOpen ? Theme.Colors.Accent.Main : Theme.Colors.Text, SettingsPages.Text("Page_" + page.Key));
 
         if (!string.Equals(page.Group, "Tools", StringComparison.Ordinal))
         {
@@ -221,7 +245,7 @@ internal class PluginUI : ThemedWindow, IDisposable
         {
             right -= BarWidth * scale;
             ImGui.SetCursorPos(new(right, textY + ImGui.GetTextLineHeight() / 2f - 2f * scale));
-            Widgets.Bar(filtered ? shown / (float)total : 0f, BarWidth * scale, Theme.Colors.Accent.Main);
+            Widgets.Bar(filtered ? shown / (float)total : 0f, BarWidth * scale, page == openPage ? Theme.Colors.Accent.Main : Theme.Colors.Muted);
             right -= TopicGap * scale;
         }
 
@@ -245,7 +269,7 @@ internal class PluginUI : ThemedWindow, IDisposable
     private float GetMinimumWindowWidth()
     {
         var style = ImGui.GetStyle();
-        var search = ImGui.CalcTextSize(Languages.ConfigWindow_SearchPlaceholder).X + style.FramePadding.X * 2f;
+        var search = ImGui.CalcTextSize(Languages.ConfigWindow_SearchPlaceholder).X + style.FramePadding.X * 2f + Widgets.ThemeDotsWidth + style.ItemSpacing.X * 2f;
         var topics = GetTopicWidth() + Widgets.CardPadding * 2f + style.ScrollbarSize;
         return Math.Max(MinContentWidth, (Math.Max(search, topics) + style.WindowPadding.X * 2f) / ImGuiHelpers.GlobalScale);
     }
@@ -305,7 +329,7 @@ internal class PluginUI : ThemedWindow, IDisposable
             ImGui.GetFont(),
             ImGui.GetFontSize(),
             position,
-            ImGui.ColorConvertFloat4ToU32(new(0.75f, 0.75f, 0.75f, 1f)),
+            ImGui.ColorConvertFloat4ToU32(Theme.Colors.Muted),
             text);
         drawList.PopClipRect();
     }
