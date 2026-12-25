@@ -172,7 +172,7 @@ internal static class SettingsCustomControls
         hiddenById.TryGetValue(id, out var hidden);
         var shown = !hidden;
         using var pushedId = ImRaii.PushId((int)id);
-        if (Widgets.SwitchRow(name, ref shown))
+        if (Widgets.CheckRow(name, ref shown))
         {
             hiddenById[id] = !shown;
             configuration.OnSettingChanged();

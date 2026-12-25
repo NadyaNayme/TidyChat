@@ -33,7 +33,7 @@ internal static partial class SettingsPages
 
     private const int MaxExamples = 6;
     private const double HighlightSeconds = 2.0;
-    private const float SwitchSpace = 46f;
+    private const float TickBoxSpace = 26f;
     private const float MinColumnWidth = 250f;
 
     private static readonly Dictionary<string, PropertyInfo> BoolProperties =
@@ -260,7 +260,10 @@ internal static partial class SettingsPages
         if (page.Switches.Length > 0)
         {
             Widgets.Columns(MinColumnWidth, [.. page.Switches.Select(property => (Action)(() => DrawChannelSwitch(configuration, property)))]);
-            UiHelp.DrawDivider();
+            if (page.Sections.Length == 1)
+            {
+                UiHelp.DrawDivider();
+            }
         }
 
         if (page.Sections is [{ Toggles.Length: 0, Custom: { } tool }])
@@ -299,7 +302,7 @@ internal static partial class SettingsPages
     {
         if (SectionTitle(page, section) is { } title)
         {
-            ImGui.TextColored(Theme.Colors.Accent.Heading, title);
+            Widgets.Section(title);
         }
         foreach (var toggle in section.Toggles)
         {
@@ -324,7 +327,7 @@ internal static partial class SettingsPages
         using (ImRaii.PushId(property))
         using (ImRaii.Group())
         {
-            if (Widgets.SwitchRow(Label(property), ref ticked, OptionalText($"Setting_{property}_Help")))
+            if (Widgets.CheckRow(Label(property), ref ticked, OptionalText($"Setting_{property}_Help")))
             {
                 SetTicked(configuration, new SettingToggle(property), ticked);
                 configuration.OnSettingChanged();
@@ -344,8 +347,8 @@ internal static partial class SettingsPages
         using (ImRaii.PushId(toggle.Property))
         using (ImRaii.Group())
         {
-            var line = InlineLine(toggle.Property) is { } text ? Fit(text, Widgets.Available - SwitchSpace * ImGuiHelpers.GlobalScale) : null;
-            if (Widgets.SwitchRow(Label(toggle.Property), ref ticked, warning: line))
+            var line = InlineLine(toggle.Property) is { } text ? Fit(text, Widgets.Available - TickBoxSpace * ImGuiHelpers.GlobalScale) : null;
+            if (Widgets.CheckRow(Label(toggle.Property), ref ticked, warning: line))
             {
                 SetTicked(configuration, toggle, ticked);
                 configuration.OnSettingChanged();
@@ -491,6 +494,6 @@ internal static partial class SettingsPages
         var color = Theme.Colors.Accent.Bright with { W = (float)(1 - elapsed / HighlightSeconds) };
         var pad = new Vector2(3f, 1f);
         ImGui.GetWindowDrawList().AddRect(ImGui.GetItemRectMin() - pad, ImGui.GetItemRectMax() + pad,
-            ImGui.ColorConvertFloat4ToU32(color), 3f, ImDrawFlags.None, 2f);
+            ImGui.ColorConvertFloat4ToU32(color), 2f, ImDrawFlags.None, 2f);
     }
 }

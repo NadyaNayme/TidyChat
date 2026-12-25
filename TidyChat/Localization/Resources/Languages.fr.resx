@@ -867,7 +867,7 @@
     <value>Exemples de lignes :</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>Les lignes activées s'affichent dans le chat ; les autres sont masquées.</value>
+    <value>Les lignes cochées s'affichent dans le chat ; les autres sont masquées.</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>{0} sur {1} affichées</value>

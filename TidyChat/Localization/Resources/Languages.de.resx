@@ -913,7 +913,7 @@
     <value>Beispielzeilen:</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>Eingeschaltete Zeilen erscheinen im Chat, ausgeschaltete werden ausgeblendet.</value>
+    <value>Zeilen mit Häkchen erscheinen im Chat, die übrigen werden ausgeblendet.</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>{0} von {1} sichtbar</value>

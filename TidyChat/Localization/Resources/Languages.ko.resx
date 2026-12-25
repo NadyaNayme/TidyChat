@@ -1128,7 +1128,7 @@ LogMessage ID - #588 또는 #748,4578을 입력합니다. 채팅에 표시되기
     <value>예시 줄:</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>켜진 줄은 채팅에 표시되고 꺼진 줄은 숨겨집니다.</value>
+    <value>체크한 줄은 채팅에 표시되고 나머지는 숨겨집니다.</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>{1}개 중 {0}개 표시</value>

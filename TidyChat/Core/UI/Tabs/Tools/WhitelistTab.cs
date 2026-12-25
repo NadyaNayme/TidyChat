@@ -28,7 +28,7 @@ internal static class WhitelistTab
     public static void DrawContent(Configuration configuration)
     {
         var sentByWhitelistPlayer = configuration.SentByWhitelistPlayer;
-        if (Widgets.SwitchRow(Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayer, ref sentByWhitelistPlayer,
+        if (Widgets.CheckRow(Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayer, ref sentByWhitelistPlayer,
                 Languages.WhitelistTab_ShowAllMessagesByWhitelistedPlayerHelpMarker))
         {
             configuration.SentByWhitelistPlayer = sentByWhitelistPlayer;
@@ -36,7 +36,7 @@ internal static class WhitelistTab
         }
 
         var targetingWhitelistPlayer = configuration.TargetingWhitelistPlayer;
-        if (Widgets.SwitchRow(Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayer, ref targetingWhitelistPlayer,
+        if (Widgets.CheckRow(Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayer, ref targetingWhitelistPlayer,
                 Languages.WhitelistTab_ShowAllMessagesTargetingWhitelistedPlayerHelpMarker))
         {
             configuration.TargetingWhitelistPlayer = targetingWhitelistPlayer;

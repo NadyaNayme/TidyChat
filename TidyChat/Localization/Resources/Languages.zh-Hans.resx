@@ -1128,7 +1128,7 @@ LogMessage ID - 使用 #588 或 #748,4578。按游戏日志行的 ID 屏蔽或�
     <value>示例行：</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>开启的行会显示在聊天中；关闭的行会被隐藏。</value>
+    <value>勾选的行会显示在聊天中；其余的行会被隐藏。</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>显示 {0}/{1}</value>

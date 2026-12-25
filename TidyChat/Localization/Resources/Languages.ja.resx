@@ -867,7 +867,7 @@
     <value>表示例：</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>オンの項目はチャットに表示され、オフの項目は非表示になります。</value>
+    <value>チェックを入れた項目はチャットに表示され、それ以外は非表示になります。</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>{1}件中{0}件を表示</value>

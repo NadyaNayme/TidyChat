@@ -22,29 +22,6 @@ internal class PluginUI : ThemedWindow, IDisposable
 
     private static float ChevronWidth => ImGui.GetFontSize() * 1.4f;
 
-    private static readonly Dictionary<string, FontAwesomeIcon> PageIcons = new(StringComparer.Ordinal)
-    {
-        ["Look"] = FontAwesomeIcon.PaintBrush,
-        ["System"] = FontAwesomeIcon.Cog,
-        ["Progress"] = FontAwesomeIcon.ChartLine,
-        ["Loot"] = FontAwesomeIcon.Coins,
-        ["Crafting"] = FontAwesomeIcon.Hammer,
-        ["Gathering"] = FontAwesomeIcon.Leaf,
-        ["Emotes"] = FontAwesomeIcon.Smile,
-        ["Party"] = FontAwesomeIcon.Users,
-        ["DeepDungeons"] = FontAwesomeIcon.Dungeon,
-        ["Exploration"] = FontAwesomeIcon.Compass,
-        ["Retainers"] = FontAwesomeIcon.Store,
-        ["FreeCompany"] = FontAwesomeIcon.Flag,
-        ["Gear"] = FontAwesomeIcon.Tshirt,
-        ["GoldSaucer"] = FontAwesomeIcon.Dice,
-        ["Cosmic"] = FontAwesomeIcon.Rocket,
-        ["CustomFilters"] = FontAwesomeIcon.Filter,
-        ["Highlights"] = FontAwesomeIcon.Highlighter,
-        ["ChatHistory"] = FontAwesomeIcon.History,
-        ["Troubleshooting"] = FontAwesomeIcon.Bug
-    };
-
     private readonly Configuration configuration;
     private readonly ChatPreview preview;
     private string? cachedCultureName;
@@ -164,7 +141,7 @@ internal class PluginUI : ThemedWindow, IDisposable
 
     private void DrawGroup(string group)
     {
-        using var card = Widgets.Card(SettingsPages.Text("Group_" + group));
+        Widgets.Section(SettingsPages.Text("Group_" + group));
         foreach (var page in SettingsPages.All.Where(page => string.Equals(page.Group, group, StringComparison.Ordinal)))
         {
             var isOpen = page == openPage;
@@ -172,6 +149,7 @@ internal class PluginUI : ThemedWindow, IDisposable
             if (isOpen)
             {
                 using var indent = ImRaii.PushIndent(12f * ImGuiHelpers.GlobalScale, false);
+                using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + Widgets.Available);
                 ImGuiHelpers.ScaledDummy(0f, 2f);
                 SettingsPages.DrawPage(page, configuration);
                 ImGuiHelpers.ScaledDummy(0f, 8f);
@@ -183,10 +161,8 @@ internal class PluginUI : ThemedWindow, IDisposable
     {
         var scale = ImGuiHelpers.GlobalScale;
         var isOpen = page == openPage;
-        var tile = ImGui.GetFrameHeight();
-        var height = tile + 4f * scale;
+        var height = ImGui.GetFrameHeight() + 4f * scale;
         var start = ImGui.GetCursorPos();
-        var screen = ImGui.GetCursorScreenPos();
         var width = Widgets.Available;
 
         if (Widgets.ListRow(page.Key, height, false))
@@ -223,8 +199,6 @@ internal class PluginUI : ThemedWindow, IDisposable
                 (isOpen ? FontAwesomeIcon.AngleDown : FontAwesomeIcon.AngleRight).ToIconString());
         }
         left += ChevronWidth;
-        Widgets.DrawIconTile(PageIcons[page.Key], screen + new Vector2(left, (height - tile) / 2f), tile, isOpen ? 1f : 0f);
-        left += tile + TopicGap * scale;
         ImGui.SetCursorPos(new(start.X + left, textY));
         ImGui.TextColored(isOpen ? Theme.Colors.Accent.Main : Theme.Colors.Text, SettingsPages.Text("Page_" + page.Key));
 
@@ -260,7 +234,7 @@ internal class PluginUI : ThemedWindow, IDisposable
     private float GetTopicWidth()
     {
         InvalidateLayoutCacheIfNeeded();
-        return cachedTopicWidth ??= ChevronWidth + ImGui.GetFrameHeight() + TopicGap * ImGuiHelpers.GlobalScale * 4f
+        return cachedTopicWidth ??= ChevronWidth + TopicGap * ImGuiHelpers.GlobalScale * 3f
                                     + SettingsPages.All.Max(page => ImGui.CalcTextSize(SettingsPages.Text("Page_" + page.Key)).X)
                                     + Math.Max(ImGui.CalcTextSize(CountText(88, 88)).X, ImGui.CalcTextSize(SettingsPages.Text("Settings_NotFiltered")).X);
     }
@@ -270,7 +244,7 @@ internal class PluginUI : ThemedWindow, IDisposable
     {
         var style = ImGui.GetStyle();
         var search = ImGui.CalcTextSize(Languages.ConfigWindow_SearchPlaceholder).X + style.FramePadding.X * 2f + Widgets.ThemeDotsWidth + style.ItemSpacing.X * 2f;
-        var topics = GetTopicWidth() + Widgets.CardPadding * 2f + style.ScrollbarSize;
+        var topics = GetTopicWidth() + style.ScrollbarSize;
         return Math.Max(MinContentWidth, (Math.Max(search, topics) + style.WindowPadding.X * 2f) / ImGuiHelpers.GlobalScale);
     }
 

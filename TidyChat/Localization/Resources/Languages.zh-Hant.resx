@@ -1128,7 +1128,7 @@ LogMessage ID - #588 或 #748,4578。依遊戲記錄訊息 ID 封鎖或允許該
     <value>範例訊息：</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>開啟的訊息會顯示於聊天中；關閉的訊息會隱藏。</value>
+    <value>勾選的訊息會顯示於聊天中；其餘的訊息會隱藏。</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>顯示 {0}/{1}</value>

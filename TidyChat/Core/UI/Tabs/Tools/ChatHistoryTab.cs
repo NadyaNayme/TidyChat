@@ -15,7 +15,7 @@ internal static class ChatHistoryTab
         }
 
         var disableSelfChatHistory = configuration.DisableSelfChatHistory;
-        if (Widgets.SwitchRow(Languages.ChatHistoryTab_IgnoreMessagesSentByPlayer, ref disableSelfChatHistory,
+        if (Widgets.CheckRow(Languages.ChatHistoryTab_IgnoreMessagesSentByPlayer, ref disableSelfChatHistory,
                 Languages.ChatHistoryTab_IgnoreMessagesSentByPlayerHelpMarker))
         {
             configuration.DisableSelfChatHistory = disableSelfChatHistory;
@@ -42,9 +42,8 @@ internal static class ChatHistoryTab
             configuration.ChatHistoryTimer = chatHistoryTimer;
             configuration.OnSettingChanged();
         }
-        UiHelp.DrawDivider();
 
-        ImGui.TextColored(Theme.Colors.Accent.Heading, Languages.ChatHistoryTab_SelectChannels);
+        Widgets.Section(Languages.ChatHistoryTab_SelectChannels);
         var chatHistoryChannels = configuration.ChatHistoryChannels;
         UiHelp.DrawChannelChips(configuration, ref chatHistoryChannels, "chatHistory");
         if (chatHistoryChannels != configuration.ChatHistoryChannels)

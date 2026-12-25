@@ -1,4 +1,3 @@
-using Dalamud.Interface;
 using Dalamud.Interface.Utility;
 using Genesis;
 using System.Numerics;
@@ -11,9 +10,9 @@ internal sealed class ChatPreview(Configuration configuration)
     private const int MaxOtherLines = 3;
     private const float MaxHeightShare = 0.4f;
     private const float Gap = 8f;
+    private const string TitleId = "###preview";
 
     private string? selected;
-    private bool folded;
     private bool wasBusy;
     private string? openPageKey;
 
@@ -24,7 +23,7 @@ internal sealed class ChatPreview(Configuration configuration)
         if (wasBusy != busy)
         {
             wasBusy = busy;
-            folded = busy;
+            ImGui.GetStateStorage().SetBool(ImGui.GetID(TitleId), !busy);
         }
 
         var examples = pipeline.Recent.Newest.Count == 0;
@@ -34,9 +33,13 @@ internal sealed class ChatPreview(Configuration configuration)
             return;
         }
 
-        DrawTitle(examples);
-        if (!folded)
+        if (Widgets.FoldSection(SettingsPages.Text("Preview_Title") + TitleId, true))
         {
+            if (examples)
+            {
+                Widgets.TextWrapped(SettingsPages.Text("Preview_Examples"), Theme.Colors.Muted);
+            }
+
             DrawRows(pipeline, lines);
             ImGui.Spacing();
             if (lines.FirstOrDefault(line => string.Equals(line.Kind, selected, StringComparison.Ordinal)) is { } line)
@@ -51,37 +54,6 @@ internal sealed class ChatPreview(Configuration configuration)
             }
         }
         ImGui.Spacing();
-    }
-
-    private void DrawTitle(bool examples)
-    {
-        var scale = ImGuiHelpers.GlobalScale;
-        var height = ImGui.GetFrameHeight();
-        var start = ImGui.GetCursorPos();
-        var width = Widgets.Available;
-        if (Widgets.ListRow("##previewTitle", height, false))
-        {
-            folded = !folded;
-        }
-        var next = ImGui.GetCursorPos();
-
-        var textY = start.Y + (height - ImGui.GetTextLineHeight()) / 2f;
-        ImGui.SetCursorPos(new(start.X + Gap * scale / 2f, textY));
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-        {
-            ImGui.TextColored(Theme.Colors.Muted, (folded ? FontAwesomeIcon.AngleRight : FontAwesomeIcon.AngleDown).ToIconString());
-        }
-        var title = SettingsPages.Text("Preview_Title");
-        var titleX = start.X + Gap * scale / 2f + ImGui.GetFontSize() * 1.4f;
-        ImGui.SetCursorPos(new(titleX, textY));
-        ImGui.TextColored(Theme.Colors.Accent.Heading, title);
-        if (examples)
-        {
-            var left = titleX + ImGui.CalcTextSize(title).X + Gap * scale;
-            ImGui.SetCursorPos(new(left, textY));
-            ImGui.TextColored(Theme.Colors.Muted, SettingsPages.Fit(SettingsPages.Text("Preview_Examples"), start.X + width - left));
-        }
-        ImGui.SetCursorPos(next);
     }
 
     private void DrawRows(ChatPipeline pipeline, IReadOnlyList<RecentLine> lines)
