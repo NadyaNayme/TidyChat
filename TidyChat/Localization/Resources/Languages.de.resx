@@ -1082,7 +1082,7 @@ LogMessage ID - #588 or #748,4578. Blocks or allows that game log line by ID (be
     <value>Example lines:</value>
   </data>
   <data name="Settings_TickMeansShows" xml:space="preserve">
-    <value>Lines that are switched on show in chat; the rest are hidden.</value>
+    <value>Ticked lines show in chat; the rest are hidden.</value>
   </data>
   <data name="Settings_LinesShown" xml:space="preserve">
     <value>{0} of {1} shown</value>
